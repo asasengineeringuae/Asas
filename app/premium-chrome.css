@@ -296,7 +296,27 @@ html[dir='rtl'] .asas-nav-submenu.is-open {
   }
 
   .asas-nav {
-    gap: clamp(28px, 2.2vw, 34px);
+    gap: clamp(18px, 1.6vw, 28px);
+  }
+}
+
+@media (max-width: 1280px) and (min-width: 901px) {
+  .asas-header-inner {
+    gap: 16px;
+    padding-inline: 24px;
+  }
+
+  .asas-nav a {
+    font-size: 14px;
+  }
+
+  .asas-header-search {
+    display: none;
+  }
+
+  .asas-cta {
+    padding-inline: 14px;
+    font-size: 13px;
   }
 }
 

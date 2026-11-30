@@ -411,6 +411,26 @@ html[dir='rtl'] .asas-scroll-top {
   }
 }
 
+/* Desktop: keep floats in the side gutter so they never cover cards */
+@media (min-width: 901px) {
+  :root {
+    --asas-float-clear: 72px;
+  }
+
+  .atlas-home .home-shell,
+  main .home-shell,
+  main .container {
+    padding-inline: max(72px, 5vw);
+  }
+
+  main .insp-tab-panel,
+  main .insp-tab-media,
+  main .hp-card {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --asas-float-size: 42px;

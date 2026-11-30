@@ -365,13 +365,20 @@ html[dir='rtl'] .atlas-home .insp-ticker-track {
 
 .atlas-home .insp-tabs {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+  overflow: visible;
   padding: 6px;
   margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .atlas-home .insp-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
 }
 
 .atlas-home .insp-tabs button {

@@ -332,21 +332,21 @@ html[data-theme='dark'] {
   --hp-white: var(--bg-surface);
   --hp-muted: var(--text-secondary);
 
-  --contact-navy: var(--asas-navy);
+  --contact-navy: #ffffff;
   --contact-orange: var(--asas-rust);
   --contact-ink: var(--text-primary);
   --contact-muted: var(--text-secondary);
   --contact-line: var(--border-default);
   --contact-paper: var(--bg-page);
 
-  --a-navy: var(--asas-navy);
+  --a-navy: #ffffff;
   --a-orange: var(--asas-rust);
   --a-ink: var(--text-primary);
   --a-muted: var(--text-secondary);
   --a-line: var(--border-default);
   --a-paper: var(--bg-page);
 
-  --e-navy: var(--asas-navy);
+  --e-navy: #ffffff;
   --e-orange: var(--asas-rust);
   --e-ink: var(--text-primary);
   --e-muted: var(--text-secondary);

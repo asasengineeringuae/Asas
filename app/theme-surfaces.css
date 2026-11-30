@@ -2285,6 +2285,51 @@ html[data-theme='light'] .sc-expertise-item strong {
   color: var(--asas-navy) !important;
 }
 
+/* Dark: navy is for brand fills only — body copy and titles stay white */
+html[data-theme='dark'] .pl {
+  --pl-navy: #ffffff;
+  --pl-muted: rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+}
+
+html[data-theme='dark'] main h1,
+html[data-theme='dark'] main h2,
+html[data-theme='dark'] main h3,
+html[data-theme='dark'] main h4,
+html[data-theme='dark'] main h5,
+html[data-theme='dark'] main h6,
+html[data-theme='dark'] main label,
+html[data-theme='dark'] main dt,
+html[data-theme='dark'] main strong,
+html[data-theme='dark'] main .pl-found,
+html[data-theme='dark'] main .pl-mobile-filter,
+html[data-theme='dark'] main .pl-card-copy h3,
+html[data-theme='dark'] main .pl-card-link,
+html[data-theme='dark'] main .enquiry-direct a,
+html[data-theme='dark'] main .enquiry-direct h3,
+html[data-theme='dark'] .asas-header .asas-nav a,
+html[data-theme='dark'] .asas-header .asas-lang {
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] main p,
+html[data-theme='dark'] main li,
+html[data-theme='dark'] main dd,
+html[data-theme='dark'] main .pl-card-copy p,
+html[data-theme='dark'] main .pl-place {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html[data-theme='dark'] main .atlas-kicker,
+html[data-theme='dark'] main .pl-kind,
+html[data-theme='dark'] main .tm-kicker,
+html[data-theme='dark'] main .sv-kicker,
+html[data-theme='dark'] main .pd-kicker,
+html[data-theme='dark'] main [class*='-kicker'],
+html[data-theme='dark'] main [class*='eyebrow'] {
+  color: #a02315 !important;
+}
+
 
 
 

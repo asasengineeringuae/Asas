@@ -102,7 +102,7 @@
       "id": "enquiry",
       "titleEn": "Project enquiry",
       "titleAr": "استفسار مشروع",
-      "href": "/en/project-enquiry",
+      "href": "https://www.asasengg.ae/en/project-enquiry",
       "hidden": false,
       "order": 110,
       "clicks": 0
@@ -111,7 +111,7 @@
       "id": "profile-pdf",
       "titleEn": "Company profile",
       "titleAr": "الملف التعريفي",
-      "href": "/downloads/asas-company-profile.pdf",
+      "href": "https://www.asasengg.ae/downloads/asas-company-profile.pdf",
       "hidden": false,
       "order": 120,
       "clicks": 0

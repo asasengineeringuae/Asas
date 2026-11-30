@@ -88,8 +88,7 @@ export async function POST(request) {
         type: cv.type || null,
         storedAt: cvPath,
       },
-      routingNote:
-        'Application captured for ASAS hiring review. Connect SMTP/ATS later to auto-forward to HR.',
+      routingNote: 'Application emailed to staff via Resend and stored in Admin → CRM → Applications.',
     };
 
     await writeFile(path.join(root, 'application.json'), JSON.stringify(record, null, 2));
@@ -113,6 +112,10 @@ export async function POST(request) {
     await notifyStaff(
       `Career application — ${positionLabel || position}`,
       `${name} <${email}>\n${phone}\n${positionLabel || position}\n${portfolio}\n${message}`,
+      {
+        replyTo: email,
+        attachments: [{filename: original, content: bytes}],
+      },
     );
     await sendMail({
       to: email,
@@ -121,6 +124,7 @@ export async function POST(request) {
         locale === 'ar'
           ? 'شكرًا لتقديمك. فريق التوظيف سيراجع الملف.'
           : 'Thank you for applying. HR will review your CV.',
+      replyTo: company.email,
     });
 
     // Optional webhook / email bridge when configured.

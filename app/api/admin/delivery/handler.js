@@ -51,7 +51,7 @@ export async function POST(request) {
       const result = await sendMail({
         to: body.to || session.user.email,
         subject: 'ASAS delivery mail test',
-        text: 'Mail queue is working. Configure RESEND_API_KEY to send live email.',
+        text: 'ASAS Resend test. If you received this, website forms can email staff.',
       });
       return NextResponse.json(result);
     }

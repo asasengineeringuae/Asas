@@ -39,12 +39,21 @@ export async function POST(request) {
       status: 'new',
     });
 
-    const staffMail = await notifyStaff(
-      `New enquiry — ${name}`,
-      `${name} <${email}>\n${phone}\n${serviceLabel || service}\n${location}\n\n${message}`,
-      {replyTo: email},
-    );
-    await sendMail({
+    const staffBody = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      phone ? `Phone: ${phone}` : '',
+      serviceLabel || service ? `Service: ${serviceLabel || service}` : '',
+      location ? `Location: ${location}` : '',
+      `Source: ${source}`,
+      '',
+      message,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const staffMail = await notifyStaff(`New enquiry — ${name}`, staffBody, {replyTo: email});
+    const ack = await sendMail({
       to: email,
       subject: locale === 'ar' ? 'استلمنا استفسارك — أساس للهندسة' : 'We received your enquiry — ASAS Engineering',
       text:
@@ -54,7 +63,12 @@ export async function POST(request) {
       replyTo: STAFF_INBOX,
     });
 
-    return NextResponse.json({ok: true, id: record.id, emailed: Boolean(staffMail.sent)});
+    return NextResponse.json({
+      ok: true,
+      id: record.id,
+      emailed: Boolean(staffMail.sent && ack.sent),
+      mail: staffMail.reason || ack.reason || null,
+    });
   } catch (error) {
     console.error('public enquiry error', error);
     return NextResponse.json({error: 'Server error'}, {status: 500});

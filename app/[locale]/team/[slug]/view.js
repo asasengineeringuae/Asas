@@ -83,8 +83,9 @@ export default async function TeamMemberPage({params}) {
     sameAs: [member.linkedin_url, ...(member.social_links || []).map((item) => item.url)].filter(Boolean),
   };
 
-  const hasCredentials =
-    local.education?.length || local.qualifications?.length || local.certifications?.length;
+  const hasCredentials = Boolean(
+    local.education?.length || local.qualifications?.length || local.certifications?.length,
+  );
 
   return (
     <div className="tm">

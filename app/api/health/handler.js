@@ -9,6 +9,6 @@ export async function GET() {
     service: 'asas-platform',
     time: new Date().toISOString(),
     erp: Boolean(process.env.ASAS_ERP_DB || true),
-    mail: Boolean(process.env.RESEND_API_KEY || process.env.STAFF_NOTIFY_EMAIL),
+    mail: Boolean(String(process.env.RESEND_API_KEY || '').trim()),
   });
 }

@@ -17,7 +17,7 @@ export default async function AdminLinkPage() {
       user={user}
       navItems={navItems}
       title={adminText('Link page')}
-      subtitle={adminText('Public link-in-bio page at /en/links — same idea as Linktree, fully editable here.')}
+      subtitle={adminText('Manage the public links page. Use full URLs such as https://www.asasengg.ae/downloads/asas-company-profile.pdf')}
     >
       <LinkInBioEditor initialValue={document} canWrite={canWrite} />
     </AdminShell>

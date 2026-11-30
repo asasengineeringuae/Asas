@@ -13,7 +13,7 @@ html {
 
 .atlas-home {
   overflow-x: clip !important;
-  overflow-y: visible !important;
+  max-width: 100%;
 }
 
 .atlas-home .atlas-hero-photo {
@@ -1765,7 +1765,7 @@ html[dir='rtl'] .site-footer .footer-column a:hover {
   min-width: 100%;
   display: flex;
   gap: 16px;
-  padding-inline: max(52px, calc((100vw - 1320px) / 2 + 52px));
+  padding-inline: max(52px, calc((100% - 1320px) / 2 + 52px));
   padding-bottom: 8px;
 }
 
@@ -1882,7 +1882,7 @@ html[dir='rtl'] .site-footer .footer-column a:hover {
   }
 
   .atlas-home .hp-testimonial-card {
-    width: calc(100vw - 54px);
+    width: calc(100% - 54px);
     min-height: 260px;
     padding: 22px;
   }

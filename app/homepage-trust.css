@@ -9,6 +9,7 @@
   background: #fff;
   border-block: 1px solid rgba(7, 4, 99, 0.06);
   overflow: hidden;
+  max-width: 100%;
 }
 
 .asas-clients-head {
@@ -42,6 +43,7 @@
 .asas-clients-marquee {
   position: relative;
   overflow: hidden;
+  max-width: 100%;
   direction: ltr;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }

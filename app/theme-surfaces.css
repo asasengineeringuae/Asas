@@ -2285,11 +2285,39 @@ html[data-theme='light'] .sc-expertise-item strong {
   color: var(--asas-navy) !important;
 }
 
-/* Dark: navy is for brand fills only — body copy and titles stay white */
+/* Dark: navy is for brand fills only — every page title/body is white */
 html[data-theme='dark'] .pl {
   --pl-navy: #ffffff;
+  --pl-deep: #ffffff;
   --pl-muted: rgba(255, 255, 255, 0.72);
   color: #ffffff;
+}
+
+html[data-theme='dark'] .pd {
+  --pd-navy: #ffffff;
+  --pd-ink: #ffffff;
+  --pd-muted: rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .pd-hero-copy h1,
+html[data-theme='dark'] .pd-hero-copy h1 span,
+html[data-theme='dark'] .pd-lede,
+html[data-theme='dark'] .pd-meta dd,
+html[data-theme='dark'] .pd-meta ul,
+html[data-theme='dark'] .pd-meta li,
+html[data-theme='dark'] .pd-hero-pager,
+html[data-theme='dark'] .pd-hero-pager a,
+html[data-theme='dark'] .pd-hero-pager button,
+html[data-theme='dark'] .pd-discipline-grid h3,
+html[data-theme='dark'] .pd-discipline-grid p,
+html[data-theme='dark'] .pd-tech-intro h2,
+html[data-theme='dark'] .pd-tech-facts dd,
+html[data-theme='dark'] .pd-section h2,
+html[data-theme='dark'] .pd-section h3,
+html[data-theme='dark'] .pd-design-copy h2,
+html[data-theme='dark'] .pd-cta h2 {
+  color: #ffffff !important;
 }
 
 html[data-theme='dark'] main h1,
@@ -2301,23 +2329,24 @@ html[data-theme='dark'] main h6,
 html[data-theme='dark'] main label,
 html[data-theme='dark'] main dt,
 html[data-theme='dark'] main strong,
-html[data-theme='dark'] main .pl-found,
-html[data-theme='dark'] main .pl-mobile-filter,
-html[data-theme='dark'] main .pl-card-copy h3,
-html[data-theme='dark'] main .pl-card-link,
-html[data-theme='dark'] main .enquiry-direct a,
-html[data-theme='dark'] main .enquiry-direct h3,
+html[data-theme='dark'] main span,
+html[data-theme='dark'] main a,
+html[data-theme='dark'] main button,
 html[data-theme='dark'] .asas-header .asas-nav a,
-html[data-theme='dark'] .asas-header .asas-lang {
+html[data-theme='dark'] .asas-header .asas-lang,
+html[data-theme='dark'] .asas-footer,
+html[data-theme='dark'] .asas-footer a,
+html[data-theme='dark'] .asas-footer h2,
+html[data-theme='dark'] .asas-footer h3,
+html[data-theme='dark'] .asas-footer p,
+html[data-theme='dark'] .asas-footer li {
   color: #ffffff !important;
 }
 
 html[data-theme='dark'] main p,
 html[data-theme='dark'] main li,
-html[data-theme='dark'] main dd,
-html[data-theme='dark'] main .pl-card-copy p,
-html[data-theme='dark'] main .pl-place {
-  color: rgba(255, 255, 255, 0.78) !important;
+html[data-theme='dark'] main dd {
+  color: rgba(255, 255, 255, 0.82) !important;
 }
 
 html[data-theme='dark'] main .atlas-kicker,
@@ -2325,8 +2354,19 @@ html[data-theme='dark'] main .pl-kind,
 html[data-theme='dark'] main .tm-kicker,
 html[data-theme='dark'] main .sv-kicker,
 html[data-theme='dark'] main .pd-kicker,
+html[data-theme='dark'] main .pd-hero-kicker,
 html[data-theme='dark'] main [class*='-kicker'],
 html[data-theme='dark'] main [class*='eyebrow'] {
+  color: #a02315 !important;
+}
+
+html[data-theme='dark'] .pd-btn-navy,
+html[data-theme='dark'] .pd-btn-light {
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] main a.atlas-link,
+html[data-theme='dark'] .careers-page .atlas-link {
   color: #a02315 !important;
 }
 

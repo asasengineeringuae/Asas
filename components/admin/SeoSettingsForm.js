@@ -169,14 +169,20 @@ export default function SeoSettingsForm({initialSettings, canWrite}) {
             />
           </div>
           <div className="cms-field">
-            <label htmlFor="googleTagManagerId">{adminText("Google Tag Manager ID")}</label>
-            <input
+            <label htmlFor="googleTagManagerId">{adminText("Google Tag Manager")}</label>
+            <textarea
               id="googleTagManagerId"
+              rows={4}
               value={settings.googleTagManagerId || ''}
               onChange={(e) => setField('googleTagManagerId', e.target.value)}
               disabled={!canWrite}
-              placeholder={adminText("GTM-XXXXXXX")}
+              placeholder={adminText("GTM-MQM3NPBB or paste the full GTM script")}
             />
+            <small>
+              {adminText(
+                'Paste GTM-XXXXXXX or the full script. It is stored as the container ID and injected site-wide.',
+              )}
+            </small>
           </div>
           <div className="cms-field">
             <label htmlFor="searchConsoleVerification">{adminText("Search Console verification")}</label>

@@ -21,6 +21,7 @@ import {normalizeBranding} from '@/lib/cms/branding';
 import {getSeoSettings} from '@/lib/cms/seo-store';
 import {buildOrganizationJsonLd, buildWebSiteJsonLd} from '@/lib/cms/seo/schema-builders';
 import CookieConsent from '@/components/cookies/CookieConsent';
+import TrackingTags from '@/components/TrackingTags';
 
 export const dynamic = 'force-dynamic';
 
@@ -78,6 +79,7 @@ export default async function LocaleLayout({children, params}) {
 
   return (
     <div dir={ar ? 'rtl' : 'ltr'} lang={locale} data-locale={locale}>
+      <TrackingTags gtmId={gtmId} />
       {schemas.map((schema, index) => (
         <Script
           key={`asas-schema-${index}`}

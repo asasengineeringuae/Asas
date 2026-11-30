@@ -215,14 +215,20 @@ function DefaultsForm({initialSettings, canWrite, onSaved}) {
             />
           </div>
           <div className="cms-field">
-            <label htmlFor="googleTagManagerId">{adminText("Google Tag Manager ID")}</label>
-            <input
+            <label htmlFor="googleTagManagerId">{adminText("Google Tag Manager")}</label>
+            <textarea
               id="googleTagManagerId"
+              rows={4}
               value={settings.googleTagManagerId || ''}
               onChange={(e) => setField('googleTagManagerId', e.target.value)}
               disabled={!canWrite}
-              placeholder={adminText("GTM-XXXXXXX")}
+              placeholder={adminText("GTM-MQM3NPBB or paste the full GTM script")}
             />
+            <small>
+              {adminText(
+                'Admin → SEO. Paste GTM-XXXXXXX or the full Google script. Saved as the container ID and loaded on every public page.',
+              )}
+            </small>
           </div>
           <div className="cms-field">
             <label htmlFor="searchConsoleVerification">{adminText("Search Console verification")}</label>

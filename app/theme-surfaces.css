@@ -1543,7 +1543,14 @@ html[data-theme='dark'] .pl-featured-stats dt {
 html[data-theme='dark'] .pl-visual,
 html[data-theme='dark'] .pl-card .pl-visual,
 html[data-theme='dark'] .pl-featured-media .pl-visual {
-  background: #141414 !important;
+  background-color: #141414 !important;
+}
+
+html[data-theme='dark'] .pl-visual--photo,
+html[data-theme='dark'] .pl-card .pl-visual--photo,
+html[data-theme='dark'] .pl-featured-media .pl-visual--photo {
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
 }
 
 html[data-theme='dark'] .pl-card-copy {

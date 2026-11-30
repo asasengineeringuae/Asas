@@ -389,14 +389,40 @@ html[dir='rtl'] .atlas-home .insp-ticker-track {
 }
 
 .atlas-home .insp-tab-panel {
-  gap: 32px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 0;
   align-items: stretch;
+  overflow: hidden;
+  direction: ltr;
 }
 
-.atlas-home .insp-tab-media,
+html[dir='rtl'] .atlas-home .insp-tab-copy {
+  direction: rtl;
+  text-align: right;
+}
+
+.atlas-home .insp-tab-media {
+  min-height: 420px;
+  border-radius: 0;
+}
+
 .atlas-home .insp-tab-media img {
-  min-height: 380px;
-  border-radius: var(--asas-radius-lg);
+  min-height: 420px;
+  height: 100%;
+  border-radius: 0;
+}
+
+.atlas-home .insp-tab-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 40px;
+}
+
+@media (max-width: 980px) {
+  .atlas-home .insp-tab-panel {
+    direction: inherit;
+  }
 }
 
 .atlas-home .insp-tab-copy h3 {

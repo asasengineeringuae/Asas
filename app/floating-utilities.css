@@ -411,23 +411,17 @@ html[dir='rtl'] .asas-scroll-top {
   }
 }
 
-/* Desktop: keep floats in the side gutter so they never cover cards */
-@media (min-width: 901px) {
-  :root {
-    --asas-float-clear: 72px;
+/* Desktop: left socials only when a real side gutter exists */
+@media (min-width: 901px) and (max-width: 1599px) {
+  .asas-float-social {
+    display: none !important;
   }
+}
 
-  .atlas-home .home-shell,
-  main .home-shell,
-  main .container {
-    padding-inline: max(72px, 5vw);
-  }
-
-  main .insp-tab-panel,
-  main .insp-tab-media,
-  main .hp-card {
-    position: relative;
-    z-index: 1;
+@media (min-width: 1600px) {
+  .asas-float-social {
+    left: max(16px, calc((100vw - 1320px) / 2 - 56px));
+    right: auto;
   }
 }
 

@@ -2,7 +2,6 @@
 
 import {
   CompanyBrand,
-  CompanyResources,
   ContactActions,
   CoverBand,
   EmployeeBio,
@@ -61,7 +60,6 @@ function CommonFooter({vm, handlers, compact = false}) {
         onSaveContact={handlers.onSaveContact}
         compact={compact}
       />
-      <CompanyResources vm={vm} onTrack={handlers.onTrack} compact={compact} />
       {vm.showQrOnCard ? (
         <QrBlock qrDataUrl={vm.qrDataUrl} label={vm.ar ? 'امسح للحفظ' : 'Scan to save'} />
       ) : null}
@@ -334,7 +332,6 @@ export function TemplateProfessionalId({vm, handlers}) {
             onSaveContact={handlers.onSaveContact}
             compact
           />
-          <CompanyResources vm={vm} onTrack={handlers.onTrack} compact />
         </div>
       </div>
     </Shell>

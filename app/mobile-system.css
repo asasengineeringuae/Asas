@@ -387,11 +387,14 @@
     .sv-card-grid,
     .sectors-grid,
     .tm-directory-grid,
-    .pl-grid,
     .download-grid,
     .hp-portfolio-grid,
     .hp-why-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .pl-grid {
+      grid-template-columns: 1fr !important;
     }
   }
 

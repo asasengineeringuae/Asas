@@ -376,9 +376,22 @@ html[dir='rtl'] .asas-scroll-top {
 
 /* Tablet: keep left socials if space allows; shrink */
 @media (max-width: 900px) {
-  /* OPTION A — hide floating socials on mobile/narrow tablet; footer covers socials */
-  .asas-float-social {
-    display: none !important;
+  .asas-float-social,
+  .asas-float-social.is-hidden,
+  .asas-float-social.is-visible {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none;
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: auto;
+    top: 58%;
+    transform: translateY(-50%);
+  }
+
+  .asas-social-btn--float {
+    width: 40px;
+    height: 40px;
   }
 
   /* Keep right utility stack physical-right (don't mirror under RTL) */

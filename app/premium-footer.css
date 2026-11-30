@@ -415,6 +415,7 @@ html[dir='rtl'] .site-footer.asas-footer .footer-action-link svg.reverse-arrow {
 
 @media (max-width: 900px) {
   .site-footer.asas-footer {
+    overflow: visible;
     padding-top: 72px !important;
   }
 

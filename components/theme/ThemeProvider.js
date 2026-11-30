@@ -4,7 +4,7 @@ import {createContext, useCallback, useContext, useEffect, useMemo, useState} fr
 import {THEME_STORAGE_KEY, applyThemeDom, resolveTheme} from '@/lib/theme';
 
 const ThemeContext = createContext({
-  preference: 'system',
+  preference: 'light',
   resolved: 'light',
   setPreference: () => {},
   cyclePreference: () => {},
@@ -18,7 +18,7 @@ function readStoredPreference() {
   } catch {
     /* ignore */
   }
-  return 'system';
+  return 'light';
 }
 
 function getSystemDark() {
@@ -27,7 +27,7 @@ function getSystemDark() {
 }
 
 export function ThemeProvider({children}) {
-  const [preference, setPreferenceState] = useState('system');
+  const [preference, setPreferenceState] = useState('light');
   const [systemDark, setSystemDark] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -51,7 +51,7 @@ export function ThemeProvider({children}) {
   }, []);
 
   const setPreference = useCallback((next) => {
-    const pref = next === 'light' || next === 'dark' || next === 'system' ? next : 'system';
+    const pref = next === 'light' || next === 'dark' || next === 'system' ? next : 'light';
     try {
       localStorage.setItem(THEME_STORAGE_KEY, pref);
     } catch {

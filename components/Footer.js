@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import {useRef} from 'react';
-import {motion, useInView, useReducedMotion} from 'motion/react';
+import {motion, useReducedMotion} from 'motion/react';
 import {ArrowRight, Mail, MapPin, MessageCircle, Phone} from 'lucide-react';
 import {company, offices} from '@/data/company';
 import {services} from '@/data/services';
@@ -59,14 +59,13 @@ export default function Footer({
   const ar = locale === 'ar';
   const reduced = useReducedMotion();
   const rootRef = useRef(null);
-  const inView = useInView(rootRef, {once: true, amount: 0.18});
   const companyInfo = companyData || company;
   const footerServices =
     Array.isArray(featuredServices) && featuredServices.length
       ? featuredServices
       : services.filter((service) => service.featured).slice(0, 7);
   const links = normalizeFooterLinks(companyLinks);
-  const show = inView || reduced;
+  const show = true;
 
   const reveal = (delay = 0) =>
     reduced

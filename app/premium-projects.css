@@ -824,7 +824,29 @@ html[dir='rtl'] .pl-card:hover .pl-card-link {
   }
 
   .pl-layout {
-    grid-template-columns: 1fr !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: 22px;
+    grid-template-columns: none !important;
+  }
+
+  .pl-sidebar {
+    display: none !important;
+  }
+
+  .pl-results,
+  .pl-grid {
+    display: flex !important;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pl-grid-item,
+  .pl-card {
+    margin: 0 !important;
+    transform: none !important;
+    left: auto !important;
+    right: auto !important;
   }
 
   .pl-results-bar {

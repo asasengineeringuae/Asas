@@ -320,23 +320,13 @@ export default function ProjectsExplorer({locale, items}) {
           )}
         </AnimatePresence>
 
-        <motion.div className="pl-grid" layout={false}>
-          <AnimatePresence mode="popLayout">
-            {visible.map((project, i) => (
-              <motion.div
-                key={project.slug}
-                className="pl-grid-item"
-                layout={false}
-                initial={reduced ? false : {opacity: 0, y: 20}}
-                animate={{opacity: 1, y: 0}}
-                exit={{opacity: 0, y: 12}}
-                transition={{duration: 0.45, delay: reduced ? 0 : i * 0.05, ease: EASE}}
-              >
-                <ProjectCard project={project} locale={locale} ar={ar} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="pl-grid">
+          {visible.map((project) => (
+            <div key={project.slug} className="pl-grid-item">
+              <ProjectCard project={project} locale={locale} ar={ar} />
+            </div>
+          ))}
+        </div>
 
         {totalPages > 1 && (
           <nav className="pl-pages" aria-label={ar ? 'صفحات النتائج' : 'Results pages'}>

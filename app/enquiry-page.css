@@ -177,35 +177,58 @@
 
 .enquiry-direct {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 20px;
   padding: 20px;
   border: 1px solid var(--e-line);
   border-radius: 12px;
   background: #fff;
+  text-align: start;
+  justify-items: stretch;
 }
 
 .enquiry-direct h3 {
-  margin: 0 0 4px;
+  margin: 0 0 8px;
   color: var(--text-primary, var(--e-ink));
   font-size: 15px;
+  text-align: start;
 }
 
 .enquiry-direct a {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 4px;
+  box-sizing: border-box;
   color: var(--e-ink);
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.35;
+  text-align: start;
   text-decoration: none;
+}
+
+.enquiry-direct a > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.enquiry-direct a > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .enquiry-direct a:hover {
   color: var(--e-orange);
 }
 
-.enquiry-direct a svg:last-child {
+.enquiry-direct a .enquiry-direct-go {
+  flex: none;
   margin-inline-start: auto;
 }
 
@@ -613,9 +636,14 @@
     word-break: normal;
   }
 
+  .enquiry-direct {
+    padding: 18px 16px;
+  }
+
   .enquiry-direct a {
     width: 100%;
     justify-content: flex-start;
+    text-align: start;
   }
 
   .enquiry-page .enquiry-fields {

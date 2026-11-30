@@ -13,6 +13,7 @@ const STATIC = {
   'ai/live-token': () => import('../ai/live-token/handler'),
   'public/search': () => import('../public/search/handler'),
   'public/enquiry': () => import('../public/enquiry/handler'),
+  'public/link-click': () => import('../public/link-click/handler'),
   'public/card-event': () => import('../public/card-event/handler'),
   'public/card-qr': () => import('../public/card-qr/handler'),
   'public/card-view': () => import('../public/card-view/handler'),

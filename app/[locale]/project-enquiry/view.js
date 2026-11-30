@@ -106,22 +106,24 @@ export default async function Enquiry({params}) {
 
             <div className="enquiry-direct">
               <h3>{ar ? 'تواصل مباشر' : 'Direct contact'}</h3>
-              <a href={`tel:${company.phone.replace(/\s/g, '')}`}>
+              <a href={`tel:${company.phone.replace(/\s/g, '')}`} dir="ltr">
                 <Phone size={16} aria-hidden="true" />
-                {company.phone}
+                <span>{company.phone}</span>
               </a>
               <a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">
                 <MessageCircle size={16} aria-hidden="true" />
-                {ar ? 'واتساب' : 'WhatsApp'}
+                <span>{ar ? 'واتساب' : 'WhatsApp'}</span>
               </a>
-              <a href={`mailto:${company.email}`}>
+              <a href={`mailto:${company.email}`} dir="ltr">
                 <Mail size={16} aria-hidden="true" />
-                {company.email}
+                <span>{company.email}</span>
               </a>
               <Link href={`/${locale}/contact`}>
                 <Clock3 size={16} aria-hidden="true" />
-                {ar ? 'صفحة التواصل والخريطة' : 'Contact page & map'}
-                <NextArrow ar={ar} />
+                <span>{ar ? 'صفحة التواصل والخريطة' : 'Contact page & map'}</span>
+                <span className="enquiry-direct-go">
+                  <NextArrow ar={ar} />
+                </span>
               </Link>
             </div>
 

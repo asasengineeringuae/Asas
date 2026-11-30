@@ -206,6 +206,7 @@ const NAV_GROUPS = [
       '/admin/clients',
       '/admin/testimonials',
       '/admin/downloads',
+      '/admin/links',
       '/admin/careers',
     ],
   },

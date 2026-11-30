@@ -54,6 +54,7 @@ import './videos-page.css';
 import './site-tour.css';
 import './cookie-consent.css';
 import './blog-page.css';
+import './link-in-bio.css';
 import './fonts-arabic.css';
 import './arabic-rtl.css';
 import {ThemeProvider} from '@/components/theme/ThemeProvider';

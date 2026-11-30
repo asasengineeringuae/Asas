@@ -11,6 +11,7 @@ const staticLoaders = {
   contact: () => import('../contact/view.js'),
   downloads: () => import('../downloads/view.js'),
   gallery: () => import('../gallery/view.js'),
+  links: () => import('../links/view.js'),
   portfolio: () => import('../portfolio/view.js'),
   privacy: () => import('../privacy/view.js'),
   'project-enquiry': () => import('../project-enquiry/view.js'),

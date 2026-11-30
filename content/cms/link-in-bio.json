@@ -1,0 +1,121 @@
+{
+  "handle": "asas_engineering",
+  "titleEn": "ASAS Engineering",
+  "titleAr": "أساس للاستشارات الهندسية",
+  "bioEn": "Engineering & Project Management Consultancy — Abu Dhabi",
+  "bioAr": "استشارات هندسية وإدارة مشاريع — أبوظبي",
+  "avatar": "/brand/asas-mark-header.png",
+  "background": "#e8e8e8",
+  "published": true,
+  "links": [
+    {
+      "id": "website",
+      "titleEn": "AsasEngg",
+      "titleAr": "الموقع",
+      "href": "https://www.asasengg.ae",
+      "hidden": false,
+      "order": 10,
+      "clicks": 0
+    },
+    {
+      "id": "youtube",
+      "titleEn": "YouTube",
+      "titleAr": "يوتيوب",
+      "href": "https://www.youtube.com/@AsasEngineering",
+      "hidden": false,
+      "order": 20,
+      "clicks": 0
+    },
+    {
+      "id": "tiktok",
+      "titleEn": "TikTok",
+      "titleAr": "تيك توك",
+      "href": "https://www.tiktok.com/@asasconsultant",
+      "hidden": false,
+      "order": 30,
+      "clicks": 0
+    },
+    {
+      "id": "snapchat",
+      "titleEn": "Snapchat",
+      "titleAr": "سناب شات",
+      "href": "https://www.snapchat.com/add/asas_engineering",
+      "hidden": false,
+      "order": 40,
+      "clicks": 0
+    },
+    {
+      "id": "facebook",
+      "titleEn": "Facebook",
+      "titleAr": "فيسبوك",
+      "href": "https://www.facebook.com/profile.php?id=100063518202423",
+      "hidden": false,
+      "order": 50,
+      "clicks": 0
+    },
+    {
+      "id": "instagram",
+      "titleEn": "Instagram",
+      "titleAr": "إنستغرام",
+      "href": "https://www.instagram.com/asas_engineering_consultancy/",
+      "hidden": false,
+      "order": 60,
+      "clicks": 0
+    },
+    {
+      "id": "linkedin",
+      "titleEn": "LinkedIn",
+      "titleAr": "لينكدإن",
+      "href": "https://www.linkedin.com/company/asas-engineering/home/",
+      "hidden": false,
+      "order": 70,
+      "clicks": 0
+    },
+    {
+      "id": "email-office",
+      "titleEn": "Asas@asasengg.ae",
+      "titleAr": "Asas@asasengg.ae",
+      "href": "mailto:Asas@asasengg.ae",
+      "hidden": false,
+      "order": 80,
+      "clicks": 0
+    },
+    {
+      "id": "email-bahaa",
+      "titleEn": "Bahaa@asasengg.ae",
+      "titleAr": "Bahaa@asasengg.ae",
+      "href": "mailto:Bahaa@asasengg.ae",
+      "hidden": false,
+      "order": 90,
+      "clicks": 0
+    },
+    {
+      "id": "whatsapp",
+      "titleEn": "WhatsApp",
+      "titleAr": "واتساب",
+      "href": "https://wa.me/971554105649",
+      "hidden": false,
+      "order": 100,
+      "clicks": 0
+    },
+    {
+      "id": "enquiry",
+      "titleEn": "Project enquiry",
+      "titleAr": "استفسار مشروع",
+      "href": "/en/project-enquiry",
+      "hidden": false,
+      "order": 110,
+      "clicks": 0
+    },
+    {
+      "id": "profile-pdf",
+      "titleEn": "Company profile",
+      "titleAr": "الملف التعريفي",
+      "href": "/downloads/asas-company-profile.pdf",
+      "hidden": false,
+      "order": 120,
+      "clicks": 0
+    }
+  ],
+  "updatedAt": "2026-11-30T00:00:00.000Z"
+}

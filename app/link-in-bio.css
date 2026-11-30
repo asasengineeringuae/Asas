@@ -1,0 +1,142 @@
+html:has(.asas-linkpage) .asas-chrome,
+html:has(.asas-linkpage) .site-footer,
+html:has(.asas-linkpage) .whatsapp,
+html:has(.asas-linkpage) .asas-theme-fab,
+html:has(.asas-linkpage) .asas-float-social,
+html:has(.asas-linkpage) .asas-scroll-top,
+html:has(.asas-linkpage) .skip {
+  display: none !important;
+}
+
+html:has(.asas-linkpage) main#main {
+  padding: 0 !important;
+  min-height: 100vh;
+}
+
+.asas-linkpage {
+  min-height: 100vh;
+  padding: 28px 16px 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.asas-linkpage-shell {
+  position: relative;
+  width: min(100%, 580px);
+}
+
+.asas-linkpage-share {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.asas-linkpage-copied {
+  margin: 0 48px 12px 0;
+  text-align: end;
+  font-size: 12px;
+  color: #333;
+}
+
+.asas-linkpage-head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 12px 8px 22px;
+}
+
+.asas-linkpage-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.asas-linkpage-avatar.is-empty {
+  background: #d9d9d9;
+}
+
+.asas-linkpage-handle,
+.asas-linkpage-head h1 {
+  margin: 0;
+  color: #111;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.asas-linkpage-bio {
+  margin: 0;
+  max-width: 36ch;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.asas-linkpage-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.asas-linkpage-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #fff;
+  color: #111;
+  font-weight: 650;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.asas-linkpage-list a:hover {
+  transform: translateY(-1px);
+}
+
+.asas-linkpage-list img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: none;
+}
+
+.admin-link-row {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.admin-row-head,
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

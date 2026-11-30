@@ -23,6 +23,7 @@ import {
   getSectors,
   getServices,
   getSettings,
+  getLinkInBio,
   getTestimonials,
   getVideos,
   listApplications,
@@ -47,6 +48,7 @@ import {
   updateHomepage,
   updateNavigation,
   updateSettings,
+  updateLinkInBio,
 } from '@/lib/cms/content-service';
 
 export const runtime = 'nodejs';
@@ -214,6 +216,13 @@ const RESOURCES = {
     write: PERMS.SETTINGS_WRITE,
     get: getSettings,
     save: updateSettings,
+  },
+  'link-in-bio': {
+    kind: 'document',
+    read: PERMS.SETTINGS_READ,
+    write: PERMS.SETTINGS_WRITE,
+    get: getLinkInBio,
+    save: updateLinkInBio,
   },
   homepage: {
     kind: 'document',

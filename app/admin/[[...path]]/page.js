@@ -25,6 +25,7 @@ const {generateMetadata, Page} = createPageGateway((params) => {
     footer: () => import('../footer/view.js'),
     gallery: () => import('../gallery/view.js'),
     homepage: () => import('../homepage/view.js'),
+    links: () => import('../links/view.js'),
     media: () => import('../media/view.js'),
     navigation: () => import('../navigation/view.js'),
     pages: () => import('../pages/view.js'),

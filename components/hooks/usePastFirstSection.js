@@ -14,6 +14,7 @@ export const FIRST_SECTION_SELECTORS = [
   '.pl-hero',
   '.pf-hero',
   '.tm-page-hero',
+  '.tm-member-hero',
   '.about-hero',
   '.contact-hero',
   '.careers-hero',

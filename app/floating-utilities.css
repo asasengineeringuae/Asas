@@ -376,16 +376,24 @@ html[dir='rtl'] .asas-scroll-top {
 
 /* Tablet: keep left socials if space allows; shrink */
 @media (max-width: 900px) {
-  .asas-float-social,
-  .asas-float-social.is-hidden,
-  .asas-float-social.is-visible {
-    display: flex !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: none;
+  .asas-float-social {
+    display: flex;
     left: max(10px, env(safe-area-inset-left, 0px));
     right: auto;
     top: 58%;
+  }
+
+  .asas-float-social.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-50%) translateX(-8px);
+  }
+
+  .asas-float-social.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
     transform: translateY(-50%);
   }
 

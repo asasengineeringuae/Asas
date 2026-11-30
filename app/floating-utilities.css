@@ -440,6 +440,16 @@ html[dir='rtl'] .asas-scroll-top {
   }
 }
 
+html.asas-over-footer .asas-ai:not(.is-open),
+html.asas-over-footer .whatsapp,
+html.asas-over-footer .asas-theme-fab,
+html.asas-over-footer .asas-scroll-top,
+html.asas-over-footer .asas-chat:not(.is-open) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .asas-social-btn,
   .asas-scroll-top,

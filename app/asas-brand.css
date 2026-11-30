@@ -506,10 +506,10 @@ a.button {
 
 /* ---------- Footer (presentation owned by premium-footer.css) ---------- */
 .site-footer {
-  background: #08111f;
-  color: rgba(255, 255, 255, 0.68);
+  background: #f4f5f7;
+  color: #2a2a2a;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .site-footer .brand,

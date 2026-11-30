@@ -1156,9 +1156,9 @@ html[dir='rtl'] .whatsapp {
 
 /* FAQ transition */
 .atlas-home .hp-faq {
-  padding: 88px 0 72px !important;
-  background: var(--asas-bg-soft);
-  overflow: visible;
+  padding: 88px 0 64px !important;
+  background: #fff;
+  overflow: hidden;
 }
 
 .atlas-home .hp-faq-grid {
@@ -1288,10 +1288,10 @@ html[dir='rtl'] .whatsapp {
 /* Footer — prominent ASAS identity and clear editorial columns */
 .site-footer {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   background: #f4f5f7;
   color: #2a2a2a;
-  padding: 64px 52px 22px;
+  padding: 64px 52px 40px;
 }
 
 .site-footer:before {

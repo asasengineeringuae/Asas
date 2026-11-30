@@ -1,8 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import {useRef} from 'react';
-import {motion, useReducedMotion} from 'motion/react';
 import {ArrowRight, Mail, MapPin, MessageCircle, Phone} from 'lucide-react';
 import {company, offices} from '@/data/company';
 import {services} from '@/data/services';
@@ -10,8 +8,6 @@ import ThemeLogo from '@/components/theme/ThemeLogo';
 import SocialIconLinks from '@/components/social/SocialIconLinks';
 import {t, tNav} from '@/lib/i18n/ui';
 import {openCookieSettings} from '@/lib/cookies/consent';
-
-const EASE = [0.16, 1, 0.3, 1];
 
 const OFFICE_LABEL_KEYS = {
   'abu-dhabi': 'abuDhabiOffice',
@@ -57,30 +53,18 @@ export default function Footer({
   footerCta,
 }) {
   const ar = locale === 'ar';
-  const reduced = useReducedMotion();
-  const rootRef = useRef(null);
   const companyInfo = companyData || company;
   const footerServices =
     Array.isArray(featuredServices) && featuredServices.length
       ? featuredServices
       : services.filter((service) => service.featured).slice(0, 7);
   const links = normalizeFooterLinks(companyLinks);
-  const show = true;
-
-  const reveal = (delay = 0) =>
-    reduced
-      ? {}
-      : {
-          initial: {opacity: 0, y: 22},
-          animate: show ? {opacity: 1, y: 0} : {opacity: 0, y: 22},
-          transition: {duration: 0.6, delay, ease: EASE},
-        };
 
   return (
-    <footer ref={rootRef} className="site-footer asas-footer">
+    <footer className="site-footer asas-footer">
       <div className="asas-footer-shell">
         <div className="footer-grid">
-          <motion.div className="footer-brand" {...reveal(0)}>
+          <div className="footer-brand">
             <Link className="footer-logo" href={`/${locale}`} aria-label={t('homeAria', locale)}>
               <ThemeLogo
                 appearance="dark"
@@ -106,12 +90,11 @@ export default function Footer({
                 <SocialIconLinks variant="footer" locale={locale} />
               </nav>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.nav
+          <nav
             className="footer-column footer-services"
             aria-label={t('services', locale)}
-            {...reveal(0.08)}
           >
             <h3>{t('services', locale)}</h3>
             {footerServices.map((service) => (
@@ -119,12 +102,11 @@ export default function Footer({
                 {ar ? service.titleAr : service.title}
               </Link>
             ))}
-          </motion.nav>
+          </nav>
 
-          <motion.nav
+          <nav
             className="footer-column footer-company"
             aria-label={t('company', locale)}
-            {...reveal(0.16)}
           >
             <h3>{t('company', locale)}</h3>
             {links.map((link) => {
@@ -141,9 +123,9 @@ export default function Footer({
                 </Link>
               );
             })}
-          </motion.nav>
+          </nav>
 
-          <motion.div className="footer-column footer-contact" {...reveal(0.24)}>
+          <div className="footer-column footer-contact">
             <h3>{t('contactUs', locale)}</h3>
             {(Array.isArray(offices) && offices.length ? offices : [{id: 'abu-dhabi', address: companyInfo.address, addressAr: companyInfo.addressAr}]).map(
               (office) => {
@@ -198,10 +180,10 @@ export default function Footer({
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div className="footer-action" {...reveal(0.32)}>
+        <div className="footer-action">
           <div className="footer-action-copy">
             <span className="footer-action-eyebrow">
               {(ar ? footerCta?.eyebrowAr : footerCta?.eyebrowEn) || t('readyToStart', locale)}
@@ -218,9 +200,9 @@ export default function Footer({
             {(ar ? footerCta?.buttonAr : footerCta?.buttonEn) || t('projectEnquiry', locale)}
             <ArrowRight size={18} className={ar ? 'reverse-arrow' : ''} />
           </Link>
-        </motion.div>
+        </div>
 
-        <motion.div className="footnote" {...reveal(0.4)}>
+        <div className="footnote">
           <span>
             © {new Date().getFullYear()}{' '}
             {ar ? companyInfo.nameAr : companyInfo.name || 'ASAS Engineering & Project Management Consultancy'}
@@ -234,7 +216,7 @@ export default function Footer({
               {t('cookieSettings', locale)}
             </button>
           </span>
-        </motion.div>
+        </div>
       </div>
     </footer>
   );

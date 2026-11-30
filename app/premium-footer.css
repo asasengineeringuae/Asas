@@ -1,6 +1,7 @@
 /* Premium ASAS footer — light presentation */
 
 .site-footer.asas-footer {
+  overflow: visible;
   --ft-bg: var(--color-footer-bg, #f6f7f9);
   --ft-bg-alt: var(--color-footer-bg-alt, #eef1f5);
   --ft-orange: var(--asas-orange, #a02315);
@@ -11,7 +12,6 @@
   --ft-link: var(--color-text-secondary, #3d4660);
   --ft-divider: var(--color-border, rgba(7, 4, 99, 0.1));
   position: relative;
-  overflow: hidden;
   background:
     radial-gradient(
       circle at 82% 28%,
@@ -417,6 +417,16 @@ html[dir='rtl'] .site-footer.asas-footer .footer-action-link svg.reverse-arrow {
   .site-footer.asas-footer {
     overflow: visible;
     padding-top: 72px !important;
+  }
+
+  .site-footer.asas-footer .asas-footer-shell,
+  .site-footer.asas-footer .footer-grid,
+  .site-footer.asas-footer .footer-grid > *,
+  .site-footer.asas-footer .footer-action,
+  .site-footer.asas-footer .footnote {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
   }
 
   .site-footer.asas-footer .footer-grid {

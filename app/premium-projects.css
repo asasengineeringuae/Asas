@@ -809,13 +809,70 @@ html[dir='rtl'] .pl-card:hover .pl-card-link {
 }
 
 @media (max-width: 900px) {
+  .pl-body,
+  .pl-shell,
+  .pl-layout,
+  .pl-results,
+  .pl-featured,
+  .pl-grid,
+  .pl-grid-item,
+  .pl-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .pl-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .pl-results-bar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+  }
+
+  .pl-found {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
   .pl-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
 
   .pl-card .pl-visual {
     aspect-ratio: 4 / 3;
-    min-height: 240px;
+    min-height: 200px;
+  }
+
+  .pl-featured {
+    grid-template-columns: 1fr !important;
+  }
+
+  .pl-featured-media {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    max-height: 240px;
+  }
+
+  .pl-featured-copy {
+    padding: 20px 16px 22px;
+  }
+
+  .pl-featured-copy h2 {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    hyphens: manual;
+  }
+
+  .pl-body {
+    overflow-x: hidden;
   }
 
   .pl-hero-media {

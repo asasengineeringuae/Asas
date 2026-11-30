@@ -43,7 +43,6 @@ const SECTION_SELECTORS = [
   'main section',
   'main .page-hero',
   'main .services-bridge',
-  'footer',
 ];
 
 const HEADING_SELECTORS = [

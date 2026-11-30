@@ -1,14 +1,9 @@
 import {notFound} from 'next/navigation';
 import {getPublicCompany, getPublicProjects} from '@/lib/cms/public-data';
-import {
-  getRelatedTeamMembers,
-  getTeamMemberBySlug,
-  localizeMember,
-} from '@/data/team';
+import {getTeamMemberBySlug, localizeMember} from '@/data/team';
 import TeamMemberHero from '@/components/team/TeamMemberHero';
 import TeamExpertise from '@/components/team/TeamExpertise';
 import TeamProjects from '@/components/team/TeamProjects';
-import RelatedTeam from '@/components/team/RelatedTeam';
 import TeamEnquiryCta from '@/components/team/TeamEnquiryCta';
 import {ctaBandImages} from '@/data/image-manifest';
 import {buildRouteMetadata} from '@/lib/cms/seo/build-metadata';
@@ -66,7 +61,6 @@ export default async function TeamMemberPage({params}) {
   if (!member) notFound();
 
   const local = localizeMember(member, locale);
-  const related = await getRelatedTeamMembers(member, {limit: 3});
   const selectedProjects = (member.notable_projects || [])
     .map((projectSlug) => projects.find((project) => project.slug === projectSlug))
     .filter(Boolean)
@@ -137,7 +131,6 @@ export default async function TeamMemberPage({params}) {
       )}
 
       <TeamProjects projects={selectedProjects} locale={locale} />
-      <RelatedTeam members={related} locale={locale} />
       <TeamEnquiryCta locale={locale} image={{src: ctaBandImages.team, crop: '50% 35%'}} />
     </div>
   );

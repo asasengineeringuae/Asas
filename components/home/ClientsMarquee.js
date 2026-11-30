@@ -48,17 +48,27 @@ export default function ClientsMarquee({locale, items}) {
   const clients = Array.isArray(items) && items.length ? items : clientsSeed;
   const copy = clientsCopy[ar ? 'ar' : 'en'];
   const [reduced, setReduced] = useState(false);
+  const [narrow, setNarrow] = useState(false);
   const canMarquee = clients.length >= 4;
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setReduced(mq.matches);
+    const nq = window.matchMedia('(max-width: 900px)');
+    const sync = () => {
+      setReduced(mq.matches);
+      setNarrow(nq.matches);
+    };
     sync();
     mq.addEventListener?.('change', sync);
-    return () => mq.removeEventListener?.('change', sync);
+    nq.addEventListener?.('change', sync);
+    return () => {
+      mq.removeEventListener?.('change', sync);
+      nq.removeEventListener?.('change', sync);
+    };
   }, []);
 
-  const staticMode = reduced || !canMarquee;
+  /* Phones treat Reduce Motion as on; still loop the logo strip there. */
+  const staticMode = (reduced && !narrow) || !canMarquee;
 
   return (
     <section className="asas-clients" aria-labelledby="asas-clients-title" data-asas-marquee>

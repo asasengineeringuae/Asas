@@ -66,8 +66,10 @@
   padding-inline-end: 14px;
 }
 
-.asas-clients-marquee:hover .asas-clients-track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .asas-clients-marquee:hover .asas-clients-track {
+    animation-play-state: paused;
+  }
 }
 
 .asas-clients-marquee.is-static .asas-clients-track {
@@ -419,6 +421,19 @@ html.asas-motion[dir='rtl'] .asas-clients-marquee:not(.is-static) .asas-clients-
   .asas-clients-marquee.is-static .asas-clients-track {
     padding-inline: 25px;
   }
+
+  .asas-clients-marquee .asas-clients-track,
+  .asas-clients[data-asas-marquee] .asas-clients-track,
+  html.asas-motion .asas-clients .asas-clients-track,
+  html.asas-motion .asas-clients-marquee.is-static .asas-clients-track,
+  .asas-clients-marquee.is-static .asas-clients-track {
+    animation: asas-clients-marquee 28s linear infinite !important;
+    animation-play-state: running !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    width: max-content !important;
+    max-width: none !important;
+  }
 }
 
 @media (max-width: 640px) {
@@ -441,7 +456,7 @@ html.asas-motion[dir='rtl'] .asas-clients-marquee:not(.is-static) .asas-clients-
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 901px) {
   .asas-clients-track,
   .asas-clients[data-asas-marquee] .asas-clients-track,
   html.asas-motion .asas-clients .asas-clients-track {

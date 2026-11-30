@@ -277,9 +277,14 @@ html.asas-motion .asas-hero-slider img {
   clip-path: none !important;
 }
 
-/* Footer soft reveal */
-html.asas-motion footer.asas-reveal {
-  transform: translate3d(0, 16px, 0);
+/* Footer must never stay invisible — mobile IO often misses a tall footer */
+html.asas-motion footer,
+html.asas-motion footer.asas-reveal,
+html.asas-motion .site-footer,
+html.asas-motion .site-footer.asas-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
 }
 
 /* ——— Reduced motion ——— */

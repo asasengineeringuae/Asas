@@ -306,7 +306,8 @@ html[dir='rtl'] .atlas-home .insp-ticker-track {
   }
 
   .atlas-home .hp-about-visual {
-    max-width: 620px;
+    max-width: 100%;
+    width: 100%;
     aspect-ratio: 16 / 10;
   }
 

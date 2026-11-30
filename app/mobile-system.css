@@ -21,8 +21,6 @@
     --ph-chrome: 124px;
     --asas-m-inline: 20px;
     --asas-m-section-y: 52px;
-    --asas-m-fab-clear: calc(var(--asas-float-size, 42px) + var(--asas-float-x, 12px) + 10px);
-    --asas-m-social-clear: calc(40px + 10px + 12px);
   }
 
   html,
@@ -59,10 +57,8 @@
   .pl-shell,
   .tm-shell,
   .asas-footer-shell {
-    padding-left: max(var(--asas-m-inline), var(--asas-m-social-clear)) !important;
-    padding-right: max(var(--asas-m-inline), var(--asas-m-fab-clear)) !important;
+    padding-inline: var(--asas-m-inline) !important;
     box-sizing: border-box;
-    max-width: 100%;
   }
 
   .hp-revised section,
@@ -634,10 +630,8 @@
 @media (max-width: 900px) {
   :root {
     --asas-m-fab-clear: calc(var(--asas-float-size, 42px) + var(--asas-float-x, 12px) + 10px);
-    --asas-m-social-clear: calc(40px + 10px + 12px);
   }
 
-  /* Physical sides: left socials + right WhatsApp/theme stack (do not mirror in RTL) */
   main#main > section .container,
   main#main > .container,
   .pd-shell .container,
@@ -649,11 +643,12 @@
   .pf-shell .container,
   .about-featured-copy,
   .contact-copy,
+  .enquiry-aside,
+  .enquiry-form-panel,
   .sc-section .container,
   .cp-section .container,
   .pd-section .container {
-    padding-left: max(var(--asas-m-inline, 20px), var(--asas-m-social-clear)) !important;
-    padding-right: max(var(--asas-m-inline, 20px), var(--asas-m-fab-clear)) !important;
+    padding-inline: var(--asas-m-inline, 20px) !important;
     box-sizing: border-box;
     max-width: 100%;
   }

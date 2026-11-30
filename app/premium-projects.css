@@ -854,9 +854,9 @@ html[dir='rtl'] .pl-card:hover .pl-card-link {
 
   .pl-featured-media {
     width: 100%;
-    min-height: 0;
+    min-height: 220px;
     aspect-ratio: 16 / 10;
-    max-height: 240px;
+    max-height: none;
   }
 
   .pl-featured-copy {

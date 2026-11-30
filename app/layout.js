@@ -61,6 +61,8 @@ import {ThemeProvider} from '@/components/theme/ThemeProvider';
 import {THEME_BOOT_SCRIPT} from '@/lib/theme';
 import {LOCALE_HTML_BOOT} from '@/lib/i18n/locale-boot';
 import {getCmsRootMetadata} from '@/lib/cms/site-metadata';
+import {getSeoSettings} from '@/lib/cms/seo-store';
+import {extractGtmId} from '@/lib/cms/tracking';
 import {getBranding} from '@/lib/cms/branding-server';
 import {alexandria} from '@/lib/fonts';
 
@@ -80,14 +82,35 @@ export async function generateMetadata() {
   };
 }
 
-export default function RootLayout({children}) {
+export default async function RootLayout({children}) {
+  const seo = await getSeoSettings();
+  const gtmId = extractGtmId(seo.googleTagManagerId) || 'GTM-MQM3NPBB';
+
   return (
     <html lang="en" className={alexandria.variable} suppressHydrationWarning>
       <head>
         <script id="asas-theme-boot" dangerouslySetInnerHTML={{__html: THEME_BOOT_SCRIPT}} />
         <script id="asas-locale-boot" dangerouslySetInnerHTML={{__html: LOCALE_HTML_BOOT}} />
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} />
+        <script
+          id="asas-gtag"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
       </head>
       <body suppressHydrationWarning>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+            height="0"
+            width="0"
+            style={{display: 'none', visibility: 'hidden'}}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

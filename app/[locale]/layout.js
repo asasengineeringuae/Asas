@@ -79,7 +79,7 @@ export default async function LocaleLayout({children, params}) {
 
   return (
     <div dir={ar ? 'rtl' : 'ltr'} lang={locale} data-locale={locale}>
-      <TrackingTags gtmId={gtmId} />
+      <TrackingTags />
       {schemas.map((schema, index) => (
         <Script
           key={`asas-schema-${index}`}

@@ -4504,3 +4504,88 @@ html[dir='rtl'] .adm-switch input:checked + .adm-switch-track::after {
   background: color-mix(in srgb, #127a3a 12%, transparent);
   color: #127a3a;
 }
+
+/* Link page editor — keep Active toggle and fields fully visible */
+.links-editor {
+  max-width: 920px;
+}
+
+.links-editor-card {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--cms-border);
+  border-radius: var(--cms-radius);
+  background: #fff;
+}
+
+.links-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.links-editor-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 120px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--cms-border);
+  border-radius: 999px;
+  background: #f8fafc;
+  font: 650 13px/1 var(--cms-font);
+  color: var(--cms-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.links-editor-active input {
+  position: static;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  opacity: 1;
+  accent-color: var(--cms-navy);
+  flex-shrink: 0;
+}
+
+.links-editor-active:has(input:checked) {
+  border-color: color-mix(in srgb, #127a3a 35%, var(--cms-border));
+  background: color-mix(in srgb, #127a3a 8%, #fff);
+  color: #127a3a;
+}
+
+.links-editor-clicks {
+  font-size: 13px;
+  color: var(--cms-muted);
+  white-space: nowrap;
+}
+
+.links-editor-move {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.links-editor-url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.links-editor-url input {
+  flex: 1;
+  min-width: 0;
+}
+
+.links-editor .adm-media-picker-preview {
+  min-height: 72px;
+  max-width: 220px;
+}
+
+.links-editor .adm-media-picker-empty {
+  padding: 12px;
+}

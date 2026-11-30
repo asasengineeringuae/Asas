@@ -112,7 +112,7 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
   }
 
   return (
-    <form className="adm-stack" onSubmit={onSave}>
+    <form className="adm-stack links-editor" onSubmit={onSave}>
       {error ? <p className="adm-error">{adminText(error)}</p> : null}
       {message ? <p className="adm-success">{adminText(message)}</p> : null}
 
@@ -206,15 +206,14 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
           canWrite={canWrite}
           enableFocal={false}
         />
-        <label className="adm-switch" style={{marginTop: 8}}>
+        <label className="links-editor-active" style={{marginTop: 8, width: 'fit-content'}}>
           <input
             type="checkbox"
             checked={doc.published !== false}
             disabled={!canWrite}
             onChange={(e) => patch({published: e.target.checked})}
           />
-          <span className="adm-switch-track" aria-hidden />
-          <span>{adminText(doc.published === false ? 'Unpublished' : 'Published')}</span>
+          <span>{adminText(doc.published === false ? 'Inactive' : 'Active')}</span>
         </label>
       </section>
 
@@ -229,29 +228,52 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
         <div className="adm-link-list">
           {links.map((link, index) => {
             const href = toPublicUrl(link.href);
+            const active = !link.hidden;
             return (
-              <div key={link.id || index} className="adm-link-row" style={{alignItems: 'flex-start'}}>
-                <div className="adm-link-order">
-                  <button
-                    type="button"
-                    className="adm-btn-ghost"
-                    disabled={!canWrite}
-                    onClick={() => moveLink(index, -1)}
-                    aria-label={adminText('Move up')}
-                  >
-                    ↑
-                  </button>
-                  <button
-                    type="button"
-                    className="adm-btn-ghost"
-                    disabled={!canWrite}
-                    onClick={() => moveLink(index, 1)}
-                    aria-label={adminText('Move down')}
-                  >
-                    ↓
-                  </button>
-                </div>
-                <div className="adm-grid-2" style={{flex: 1}}>
+              <article key={link.id || index} className="links-editor-card">
+                <header className="links-editor-toolbar">
+                  <label className="links-editor-active">
+                    <input
+                      type="checkbox"
+                      checked={active}
+                      disabled={!canWrite}
+                      onChange={(e) => patchLink(index, {hidden: !e.target.checked})}
+                    />
+                    <span>{adminText(active ? 'Active' : 'Inactive')}</span>
+                  </label>
+                  <span className="links-editor-clicks">
+                    {adminText('Clicks')}: {Number(link.clicks) || 0}
+                  </span>
+                  <div className="links-editor-move">
+                    <button
+                      type="button"
+                      className="adm-btn-ghost"
+                      disabled={!canWrite}
+                      onClick={() => moveLink(index, -1)}
+                    >
+                      ↑
+                    </button>
+                    <button
+                      type="button"
+                      className="adm-btn-ghost"
+                      disabled={!canWrite}
+                      onClick={() => moveLink(index, 1)}
+                    >
+                      ↓
+                    </button>
+                  </div>
+                  {canWrite ? (
+                    <button
+                      type="button"
+                      className="adm-btn-danger"
+                      onClick={() => patch({links: links.filter((_, i) => i !== index)})}
+                    >
+                      {adminText('Remove')}
+                    </button>
+                  ) : null}
+                </header>
+
+                <div className="adm-grid-2">
                   <div className="adm-field" style={{marginBottom: 0}}>
                     <label>{adminText('Title (English)')}</label>
                     <input
@@ -269,58 +291,37 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
                       onChange={(e) => patchLink(index, {titleAr: e.target.value})}
                     />
                   </div>
-                  <div className="adm-field" style={{marginBottom: 0, gridColumn: '1 / -1'}}>
-                    <label>{adminText('Full URL')}</label>
-                    <div style={{display: 'flex', gap: 8}}>
-                      <input
-                        value={href}
-                        disabled={!canWrite}
-                        placeholder="https://www.asasengg.ae/…"
-                        onChange={(e) => patchLink(index, {href: e.target.value})}
-                      />
-                      <button
-                        type="button"
-                        className="adm-btn-ghost"
-                        disabled={!href}
-                        onClick={() => copyUrl(href)}
-                      >
-                        {adminText('Copy')}
-                      </button>
-                    </div>
-                    <small>{href || adminText('Paste the complete https:// link')}</small>
-                  </div>
-                  <div style={{gridColumn: '1 / -1'}}>
-                    <MediaPicker
-                      label={adminText('Thumbnail (optional)')}
-                      value={link.thumb || ''}
-                      onChange={(thumb) => patchLink(index, {thumb})}
-                      canWrite={canWrite}
-                      enableFocal={false}
-                      enableCrop={false}
+                </div>
+
+                <div className="adm-field">
+                  <label>{adminText('Full URL')}</label>
+                  <div className="links-editor-url">
+                    <input
+                      value={href}
+                      disabled={!canWrite}
+                      placeholder="https://www.asasengg.ae/downloads/asas-company-profile.pdf"
+                      onChange={(e) => patchLink(index, {href: e.target.value})}
                     />
-                  </div>
-                  <div className="adm-field" style={{marginBottom: 0, display: 'flex', alignItems: 'end', gap: 16}}>
-                    <label className="adm-switch">
-                      <input
-                        type="checkbox"
-                        checked={!link.hidden}
-                        disabled={!canWrite}
-                        onChange={(e) => patchLink(index, {hidden: !e.target.checked})}
-                      />
-                      <span className="adm-switch-track" aria-hidden />
-                      <span>{adminText(link.hidden ? 'Hidden' : 'Visible')}</span>
-                    </label>
-                    <span className="adm-section-help" style={{margin: 0}}>
-                      {adminText('Clicks')}: {Number(link.clicks) || 0}
-                    </span>
+                    <button
+                      type="button"
+                      className="adm-btn-ghost"
+                      disabled={!href}
+                      onClick={() => copyUrl(href)}
+                    >
+                      {adminText('Copy')}
+                    </button>
                   </div>
                 </div>
-                {canWrite ? (
-                  <button type="button" className="adm-btn-danger" onClick={() => patch({links: links.filter((_, i) => i !== index)})}>
-                    {adminText('Remove')}
-                  </button>
-                ) : null}
-              </div>
+
+                <MediaPicker
+                  label={adminText('Thumbnail (optional)')}
+                  value={link.thumb || ''}
+                  onChange={(thumb) => patchLink(index, {thumb})}
+                  canWrite={canWrite}
+                  enableFocal={false}
+                  enableCrop={false}
+                />
+              </article>
             );
           })}
         </div>

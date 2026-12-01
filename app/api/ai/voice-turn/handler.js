@@ -79,12 +79,13 @@ export async function POST(request) {
       mode: 'voice',
     });
 
-    let speech = {audioBase64: '', mimeType: ''};
+    const speakLang = detectLanguage(result.message, language);
+    let speech = {audioBase64: '', mimeType: 'audio/wav'};
     try {
       speech = await groqSpeak({
         apiKey: env.groqApiKey,
         text: result.message,
-        language,
+        language: speakLang,
       });
     } catch (error) {
       console.error('[api/ai/voice-turn] tts', error?.message || error);

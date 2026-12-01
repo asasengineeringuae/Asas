@@ -496,12 +496,20 @@ html[dir='rtl'] .projects-hero-collage:after {
   background: var(--asas-hero-solid) !important;
 }
 
+.careers-detail-hero.has-photo:before {
+  display: none !important;
+}
+
 html[data-theme='dark'] .careers-detail-hero {
   background: #090909 !important;
 }
 
 html[data-theme='dark'] .careers-detail-hero:before {
   background: var(--asas-hero-solid) !important;
+}
+
+html[data-theme='dark'] .careers-detail-hero.has-photo:before {
+  display: none !important;
 }
 
 /* Project detail media veil — soft navy lift, not black crush */

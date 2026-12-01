@@ -352,6 +352,25 @@ export const homeDisciplineImages = {
   'interior-design': roleImages.HOME_SECTOR_INTERIORS,
 };
 
+/** Job / careers role pages — department photography, not a solid navy block. */
+export const jobDepartmentImages = {
+  architecture: roleImages.SERVICE_ARCHITECTURE,
+  structural: roleImages.SERVICE_STRUCTURAL,
+  mep: roleImages.SERVICE_MEP,
+  'quantity-surveying': roleImages.SERVICE_QS,
+  'construction-management': roleImages.SERVICE_SUPERVISION,
+  'admin-support': roleImages.CAREERS_HERO,
+};
+
+export function resolveJobHeroImage(job = {}) {
+  return (
+    job.cover ||
+    job.image ||
+    jobDepartmentImages[job.department] ||
+    roleImages.CAREERS_HERO
+  );
+}
+
 /** @deprecated Prefer roleImages — kept for gradual migration aliases */
 export const generatedEditorialImages = {
   homepageHero: roleImages.HOME_HERO,

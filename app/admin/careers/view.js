@@ -28,6 +28,7 @@ const FIELDS = [
   {key: 'location', label: 'Location (EN)', type: 'text'},
   {key: 'locationAr', label: 'Location (AR)', type: 'text', dir: 'rtl'},
   {key: 'type', label: 'Employment type', type: 'text'},
+  {key: 'cover', label: 'Hero image', type: 'image'},
   {key: 'summary', label: 'Summary (EN)', type: 'textarea'},
   {key: 'summaryAr', label: 'Summary (AR)', type: 'textarea', dir: 'rtl'},
   {key: 'description', label: 'Description (EN)', type: 'textarea', rows: 6},

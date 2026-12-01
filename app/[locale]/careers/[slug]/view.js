@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ArrowLeft, MapPin} from 'lucide-react';
@@ -15,6 +16,7 @@ import {
 import {buildRouteMetadata} from '@/lib/cms/seo/build-metadata';
 import {buildJobPostingJsonLd, buildBreadcrumbJsonLd} from '@/lib/cms/seo/schema-builders';
 import JsonLd from '@/components/seo/JsonLd';
+import {resolveJobHeroImage} from '@/data/image-manifest';
 
 export const dynamic = 'force-dynamic';
 
@@ -70,7 +72,7 @@ export async function generateMetadata({params}) {
     fallbackTitleAr: job.titleAr,
     fallbackDescription: job.summary || job.description || '',
     fallbackDescriptionAr: job.summaryAr || job.descriptionAr || '',
-    fallbackImage: job.cover || job.image || '',
+    fallbackImage: resolveJobHeroImage(job),
     schemaType: 'JobPosting',
   });
 }
@@ -94,6 +96,7 @@ export default async function CareerDetail({params}) {
   const requirements = pick(ar, job.requirementsAr, job.requirements);
 
   const pageUrl = `https://www.asasengg.ae/${locale}/careers/${job.slug}`;
+  const heroImage = resolveJobHeroImage(job);
 
   return (
     <div className="careers-page">
@@ -119,7 +122,17 @@ export default async function CareerDetail({params}) {
           {name: title, url: pageUrl},
         ])}
       />
-      <section className="careers-detail-hero">
+      <section className="careers-detail-hero has-photo">
+        <div className="careers-hero-photo" aria-hidden="true">
+          <Image
+            src={heroImage}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            style={{objectFit: 'cover', objectPosition: job.coverFocal || '50% 35%'}}
+          />
+        </div>
         <Container>
           <span className="breadcrumb">
             {ar ? 'أساس للاستشارات الهندسية وإدارة المشاريع' : 'ASAS'} / {ar ? 'الوظائف' : 'Careers'} / {title}

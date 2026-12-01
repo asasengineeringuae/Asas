@@ -2,7 +2,9 @@
 
 import {useMemo, useState} from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {ArrowRight, Briefcase, MapPin} from 'lucide-react';
+import {resolveJobHeroImage} from '@/data/image-manifest';
 import {ActionButton} from '@/components/ActionButton';
 import {
   careerDepartments,
@@ -100,6 +102,15 @@ export default function CareersBoard({locale, jobs: jobsProp}) {
             const type = employmentTypes[job.type];
             return (
               <Link className="careers-card" key={job.slug} href={`/${locale}/careers/${job.slug}`}>
+                <span className="careers-card-photo">
+                  <Image
+                    src={resolveJobHeroImage(job)}
+                    alt=""
+                    fill
+                    sizes="(max-width: 900px) 100vw, 46vw"
+                    style={{objectFit: 'cover', objectPosition: job.coverFocal || '50% 40%'}}
+                  />
+                </span>
                 <div className="careers-card-meta">
                   <span>{ar ? dept?.labelAr || dept?.label : dept?.label}</span>
                   <span>{type ? (ar ? type.ar : type.en) : job.type}</span>

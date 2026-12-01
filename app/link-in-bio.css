@@ -92,12 +92,13 @@ html:has(.asas-linkpage) main#main {
 }
 
 .asas-linkpage-list a {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   min-height: 58px;
-  padding: 12px 18px;
+  padding: 12px 52px;
   border-radius: 14px;
   background: #fff;
   color: #111;
@@ -108,16 +109,33 @@ html:has(.asas-linkpage) main#main {
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.06);
 }
 
+.asas-linkpage-icon {
+  position: absolute;
+  inset-inline-start: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: #111;
+}
+
+.asas-linkpage-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
 .asas-linkpage-list a:hover {
   transform: translateY(-1px);
 }
 
 .asas-linkpage-list img {
-  width: 36px;
-  height: 36px;
+  position: absolute;
+  inset-inline-start: 14px;
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
   object-fit: cover;
-  flex: none;
 }
 
 .admin-link-row {

@@ -9,12 +9,43 @@ import {homeDisciplineImages} from '@/data/image-manifest';
 
 const shortTitles = {
   'architectural-design': {en: 'Architecture', ar: 'العمارة'},
-  'civil-structural-engineering': {en: 'Structural Engineering', ar: 'الهندسة الإنشائية'},
-  'mep-engineering-design': {en: 'Electromechanical Engineering', ar: 'الهندسة الكهروميكانيكية'},
+  'civil-structural-engineering': {en: 'Structural', ar: 'الإنشائي'},
+  'mep-engineering-design': {en: 'MEP', ar: 'MEP'},
   'quantities-cost': {en: 'Quantity Surveying', ar: 'حصر الكميات'},
   'project-management': {en: 'Project Management', ar: 'إدارة المشاريع'},
   'infrastructure-urban-planning': {en: 'Infrastructure', ar: 'البنية التحتية'},
   'interior-design': {en: 'Interior Design', ar: 'التصميم الداخلي'},
+};
+
+const shortCopy = {
+  'architectural-design': {
+    en: 'Building design from houses to towers, schools and public work.',
+    ar: 'تصميم مباني من المساكن إلى الأبراج والمدارس والأعمال العامة.',
+  },
+  'civil-structural-engineering': {
+    en: 'Structure for buildings and towers, coordinated with architecture and MEP.',
+    ar: 'تصميم إنشائي للمباني والأبراج بالتنسيق مع العمارة وMEP.',
+  },
+  'mep-engineering-design': {
+    en: 'Electrical, mechanical and plumbing design for efficient buildings.',
+    ar: 'تصميم كهربائي وميكانيكي وصحي لكفاءة المبنى.',
+  },
+  'quantities-cost': {
+    en: 'Quantities, cost checks and value engineering against the budget.',
+    ar: 'حصر كميات ومراجعة تكلفة وهندسة قيمة وفق الميزانية.',
+  },
+  'project-management': {
+    en: 'One cycle from design and tender through construction.',
+    ar: 'دورة واحدة من التصميم والعطاء حتى التنفيذ.',
+  },
+  'infrastructure-urban-planning': {
+    en: 'Roads, access, parking and urban-planning support.',
+    ar: 'طرق ومداخل ومواقف ودعم التخطيط الحضري.',
+  },
+  'interior-design': {
+    en: 'Interior work for residential, hospitality and retail spaces.',
+    ar: 'تصميم داخلي للسكني والضيافة والتجزئة.',
+  },
 };
 
 const icons = {
@@ -75,10 +106,13 @@ export default function ServicesTabs({locale, services}) {
           </div>
           <div className="insp-tab-copy">
             <Icon className="insp-tab-icon" />
-            <h3>{ar ? current.titleAr : current.title}</h3>
-            <p>{ar ? current.descriptionAr : current.description}</p>
+            <h3>{shortTitles[current.slug]?.[ar ? 'ar' : 'en'] || (ar ? current.titleAr : current.title)}</h3>
+            <p>
+              {shortCopy[current.slug]?.[ar ? 'ar' : 'en'] ||
+                (ar ? current.descriptionAr : current.description)}
+            </p>
             <ul>
-              {points.map((point) => (
+              {points.slice(0, 2).map((point) => (
                 <li key={point}><CheckCircle2 size={18} /><span>{point}</span></li>
               ))}
             </ul>

@@ -2,6 +2,7 @@
 
 import {useState} from 'react';
 import {Share2} from 'lucide-react';
+import LinkPageIcon from '@/components/links/LinkPageIcon';
 
 function visibleLinks(doc) {
   return [...(doc.links || [])]
@@ -85,7 +86,7 @@ export default function LinkPageClient({locale, doc}) {
                   rel={external && href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   onClick={() => onOpen(link)}
                 >
-                  {link.thumb ? <img src={link.thumb} alt="" /> : null}
+                  <LinkPageIcon link={link} />
                   <span>{label}</span>
                 </a>
               </li>

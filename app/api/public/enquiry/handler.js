@@ -1,6 +1,7 @@
 import {NextResponse} from 'next/server';
 import {addEnquiry} from '@/lib/cms/content-service';
 import {notifyStaff, sendMail, STAFF_INBOX} from '@/lib/cms/mail';
+import {verifyRecaptcha} from '@/lib/recaptcha';
 
 export const runtime = 'nodejs';
 
@@ -18,6 +19,10 @@ export async function POST(request) {
     const message = String(body.message || '').trim();
     const locale = String(body.locale || 'en');
     const source = String(body.source || 'enquiry-form');
+    const captcha = await verifyRecaptcha(body.recaptchaToken);
+    if (!captcha.ok) {
+      return NextResponse.json({error: captcha.error}, {status: 400});
+    }
 
     if (!name || !email || !message) {
       return NextResponse.json({error: 'Missing required fields'}, {status: 400});

@@ -5,6 +5,7 @@ import {GENERAL_APPLICATION} from '@/data/careers';
 import {getPublicCompany, getPublicJobBySlug} from '@/lib/cms/public-data';
 import {upsertCollectionItem} from '@/lib/cms/json-store';
 import {notifyStaff, sendMail} from '@/lib/cms/mail';
+import {verifyRecaptcha} from '@/lib/recaptcha';
 
 export const runtime = 'nodejs';
 
@@ -37,6 +38,10 @@ export async function POST(request) {
     const message = String(form.get('message') || '').trim();
     const consent = String(form.get('consent') || '') === 'yes';
     const locale = String(form.get('locale') || 'en');
+    const captcha = await verifyRecaptcha(form.get('recaptchaToken'));
+    if (!captcha.ok) {
+      return NextResponse.json({error: captcha.error}, {status: 400});
+    }
     const cv = form.get('cv');
 
     if (!name || !email || !phone || !position || !consent) {

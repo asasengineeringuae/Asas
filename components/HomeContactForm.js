@@ -3,6 +3,7 @@
 import {useState} from 'react';
 import {ArrowUpRight, CheckCircle2, Loader2, Mail} from 'lucide-react';
 import {services as servicesSeed} from '@/data/services';
+import RecaptchaField from '@/components/RecaptchaField';
 
 const REQUIRED_MSG = {
   en: 'Please fill out this field.',
@@ -23,6 +24,7 @@ export default function HomeContactForm({locale = 'en', services}) {
   const emailMsg = ar ? EMAIL_MSG.ar : EMAIL_MSG.en;
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  const [recaptchaToken, setRecaptchaToken] = useState('');
 
   function applyValidity(event) {
     const el = event.currentTarget;
@@ -46,6 +48,10 @@ export default function HomeContactForm({locale = 'en', services}) {
     if (status === 'loading') return;
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
+    if (!recaptchaToken) {
+      setError(ar ? 'أكمل التحقق' : 'Complete the captcha');
+      return;
+    }
 
     const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
@@ -70,6 +76,7 @@ export default function HomeContactForm({locale = 'en', services}) {
           message,
           locale,
           source: 'home-contact',
+          recaptchaToken,
         }),
       });
       const payload = await res.json().catch(() => ({}));
@@ -96,7 +103,14 @@ export default function HomeContactForm({locale = 'en', services}) {
             ? 'وصلت الرسالة إلى فريق أساس وستظهر في لوحة الإدارة. سنتواصل معك قريباً.'
             : 'The message reached the ASAS team and is stored in the admin inbox. We will get back to you shortly.'}
         </p>
-        <button type="button" className="button" onClick={() => setStatus('idle')}>
+        <button
+          type="button"
+          className="button"
+          onClick={() => {
+            setRecaptchaToken('');
+            setStatus('idle');
+          }}
+        >
           {ar ? 'إرسال رسالة أخرى' : 'Send another message'}
         </button>
       </div>
@@ -154,6 +168,7 @@ export default function HomeContactForm({locale = 'en', services}) {
           />
         </label>
       </div>
+      <RecaptchaField locale={locale} onChange={setRecaptchaToken} />
       {error ? <p className="home-contact-error">{error}</p> : null}
       <button type="submit" disabled={status === 'loading'}>
         {status === 'loading' ? (

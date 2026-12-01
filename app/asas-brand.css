@@ -733,3 +733,15 @@ a.button {
     top: calc(var(--asas-announce-h) + var(--asas-header-h));
   }
 }
+
+.asas-recaptcha {
+  margin: 4px 0 16px;
+}
+
+.asas-recaptcha em {
+  display: block;
+  margin-top: 8px;
+  color: var(--asas-rust, #a02315);
+  font-size: 13px;
+  font-style: normal;
+}

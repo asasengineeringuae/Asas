@@ -3,6 +3,7 @@
 import {useState} from 'react';
 import {ArrowUpRight, CheckCircle2, Loader2, Mail} from 'lucide-react';
 import {services as servicesSeed} from '@/data/services';
+import RecaptchaField from '@/components/RecaptchaField';
 
 const EXTRA_OPTIONS = [
   {slug: 'other', title: 'Other', titleAr: 'أخرى'},
@@ -29,6 +30,7 @@ export default function EnquiryForm({
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [submitError, setSubmitError] = useState('');
+  const [recaptchaToken, setRecaptchaToken] = useState('');
   const options = [...(Array.isArray(services) && services.length ? services : servicesSeed), ...EXTRA_OPTIONS];
 
   const copy = ar
@@ -50,6 +52,7 @@ export default function EnquiryForm({
         sendFailed: 'تعذر إرسال الرسالة. حاول مرة أخرى.',
         required: 'هذا الحقل مطلوب',
         emailInvalid: 'أدخل بريداً إلكترونياً صالحاً',
+        captcha: 'أكمل التحقق',
       }
     : {
         name: 'Full name',
@@ -69,6 +72,7 @@ export default function EnquiryForm({
         sendFailed: 'Could not send the enquiry. Please try again.',
         required: 'This field is required',
         emailInvalid: 'Enter a valid email address',
+        captcha: 'Complete the captcha',
       };
 
   function setField(key, value) {
@@ -84,6 +88,7 @@ export default function EnquiryForm({
     if (!values.phone.trim()) next.phone = copy.required;
     if (!values.service) next.service = copy.required;
     if (!values.message.trim()) next.message = copy.required;
+    if (!recaptchaToken) next.captcha = copy.captcha;
     setErrors(next);
     return Object.keys(next).length === 0;
   }
@@ -112,6 +117,7 @@ export default function EnquiryForm({
           message: values.message.trim(),
           locale,
           source: id,
+          recaptchaToken,
         }),
       });
       const payload = await res.json().catch(() => ({}));
@@ -136,6 +142,7 @@ export default function EnquiryForm({
             setValues(initial);
             setErrors({});
             setSubmitError('');
+            setRecaptchaToken('');
             setStatus('idle');
           }}
         >
@@ -237,6 +244,15 @@ export default function EnquiryForm({
           {errors.message && <em id={`${id}-message-error`}>{errors.message}</em>}
         </label>
       </div>
+
+      <RecaptchaField
+        locale={locale}
+        onChange={(token) => {
+          setRecaptchaToken(token);
+          if (errors.captcha) setErrors((prev) => ({...prev, captcha: undefined}));
+        }}
+        error={errors.captcha}
+      />
 
       {submitError ? <p className="enquiry-note" role="alert">{submitError}</p> : null}
       <button className="button enquiry-submit" type="submit" disabled={status === 'loading'}>

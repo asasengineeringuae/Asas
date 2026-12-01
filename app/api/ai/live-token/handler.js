@@ -26,10 +26,10 @@ export async function POST(request) {
     }
 
     const env = getServerAiEnv();
-    if (!env.geminiApiKey) {
+    if (!env.groqApiKey) {
       return Response.json(
         {
-          error: 'GEMINI_API_KEY is not configured on the server.',
+          error: 'GROQ_API_KEY is not configured on the server.',
           code: 'missing_key',
         },
         {status: 503},
@@ -55,7 +55,7 @@ export async function POST(request) {
     void body?.systemPrompt;
     void body?.tools;
 
-    const provider = getAIProvider('gemini');
+    const provider = getAIProvider();
     const session = await provider.createLiveToken({
       conversationId,
       siteLocale,

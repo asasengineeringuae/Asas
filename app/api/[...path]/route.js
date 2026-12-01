@@ -2,7 +2,7 @@ import {createHttpGateway} from '@/lib/routing/http-gateway';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-export const maxDuration = 10;
+export const maxDuration = 45;
 
 const STATIC = {
   health: () => import('../health/handler'),
@@ -11,6 +11,7 @@ const STATIC = {
   'ai/chat': () => import('../ai/chat/handler'),
   'ai/config': () => import('../ai/config/handler'),
   'ai/live-token': () => import('../ai/live-token/handler'),
+  'ai/voice-turn': () => import('../ai/voice-turn/handler'),
   'public/search': () => import('../public/search/handler'),
   'public/enquiry': () => import('../public/enquiry/handler'),
   'public/link-click': () => import('../public/link-click/handler'),

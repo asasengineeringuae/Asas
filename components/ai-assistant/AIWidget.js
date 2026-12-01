@@ -172,7 +172,7 @@ export default function AIWidget({locale = 'en'}) {
 
   async function startLive() {
     setVoiceStatus('');
-    if (!publicConfig?.geminiConfigured) {
+    if (!publicConfig?.groqConfigured && !publicConfig?.geminiConfigured) {
       setVoiceStatus(t.geminiMissing);
       return;
     }
@@ -188,13 +188,13 @@ export default function AIWidget({locale = 'en'}) {
     setLiveState('connecting');
 
     try {
-      const {GeminiLiveSession} = await import('@/lib/ai/live/GeminiLiveSession');
+      const {GroqVoiceSession} = await import('@/lib/ai/live/GroqVoiceSession');
       const history = messages
         .filter((m) => m.role === 'user' || m.role === 'assistant')
         .slice(-8)
         .map((m) => ({role: m.role, content: m.content}));
 
-      const session = new GeminiLiveSession({
+      const session = new GroqVoiceSession({
         conversationId,
         siteLocale,
         history,

@@ -31,5 +31,5 @@ export default async function ApplyRedirect({params}) {
   const job = await getPublicJobBySlug(slug);
   if (!job || job.status !== 'open') redirect(`/${locale}/careers#apply`);
 
-  redirect(`/${locale}/careers/${job.slug}#apply`);
+  redirect(`/${locale}/careers/${job.slug}`);
 }

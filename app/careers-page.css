@@ -271,6 +271,11 @@
   gap: 16px;
 }
 
+a.careers-card {
+  text-decoration: none;
+  color: inherit;
+}
+
 .careers-card {
   display: flex;
   flex-direction: column;

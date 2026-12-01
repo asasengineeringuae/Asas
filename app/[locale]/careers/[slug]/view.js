@@ -18,6 +18,35 @@ import JsonLd from '@/components/seo/JsonLd';
 
 export const dynamic = 'force-dynamic';
 
+function pick(ar, arValue, enValue) {
+  const has = (value) => (Array.isArray(value) ? value.length > 0 : Boolean(value));
+  return ar ? (has(arValue) ? arValue : enValue) : has(enValue) ? enValue : arValue;
+}
+
+function TextBlocks({text}) {
+  if (!text) return null;
+  return String(text)
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map((block) => <p key={block.slice(0, 48)}>{block}</p>);
+}
+
+function ListBlock({title, items}) {
+  const list = Array.isArray(items) ? items.filter(Boolean) : [];
+  if (!list.length) return null;
+  return (
+    <>
+      <h2>{title}</h2>
+      <ul>
+        {list.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 export async function generateStaticParams() {
   const jobs = await getPublicJobs();
   return ['en', 'ar'].flatMap((locale) =>
@@ -57,6 +86,12 @@ export default async function CareerDetail({params}) {
   const dept = getDepartment(job.department);
   const type = employmentTypes[job.type];
   const openCount = (await getPublicOpenJobs()).length;
+  const title = pick(ar, job.titleAr, job.title);
+  const summary = pick(ar, job.summaryAr, job.summary);
+  const description = pick(ar, job.descriptionAr, job.description);
+  const location = pick(ar, job.locationAr, job.location);
+  const responsibilities = pick(ar, job.responsibilitiesAr, job.responsibilities);
+  const requirements = pick(ar, job.requirementsAr, job.requirements);
 
   const pageUrl = `https://www.asasengg.ae/${locale}/careers/${job.slug}`;
 
@@ -81,16 +116,16 @@ export default async function CareerDetail({params}) {
         data={buildBreadcrumbJsonLd([
           {name: ar ? 'الرئيسية' : 'Home', url: `https://www.asasengg.ae/${locale}`},
           {name: ar ? 'الوظائف' : 'Careers', url: `https://www.asasengg.ae/${locale}/careers`},
-          {name: ar ? job.titleAr : job.title, url: pageUrl},
+          {name: title, url: pageUrl},
         ])}
       />
       <section className="careers-detail-hero">
         <Container>
           <span className="breadcrumb">
-            {ar ? 'أساس للاستشارات الهندسية وإدارة المشاريع' : 'ASAS'} / {ar ? 'الوظائف' : 'Careers'} / {ar ? job.titleAr : job.title}
+            {ar ? 'أساس للاستشارات الهندسية وإدارة المشاريع' : 'ASAS'} / {ar ? 'الوظائف' : 'Careers'} / {title}
           </span>
-          <h1>{ar ? job.titleAr : job.title}</h1>
-          <p>{ar ? job.summaryAr : job.summary}</p>
+          <h1>{title}</h1>
+          {summary ? <p>{summary}</p> : null}
         </Container>
       </section>
 
@@ -103,37 +138,19 @@ export default async function CareerDetail({params}) {
             </Link>
 
             <div className="careers-detail-meta">
-              <span>{ar ? dept?.labelAr : dept?.label}</span>
+              {dept ? <span>{ar ? dept.labelAr || dept.label : dept.label}</span> : null}
               <span>{type ? (ar ? type.ar : type.en) : job.type}</span>
-              <span>
-                <MapPin size={12} aria-hidden="true" style={{marginInlineEnd: 4, verticalAlign: '-1px'}} />
-                {ar ? job.locationAr : job.location}
-              </span>
+              {location ? (
+                <span>
+                  <MapPin size={12} aria-hidden="true" style={{marginInlineEnd: 4, verticalAlign: '-1px'}} />
+                  {location}
+                </span>
+              ) : null}
             </div>
 
-            <p>{ar ? job.descriptionAr || job.description : job.description}</p>
-
-            {(ar ? job.responsibilitiesAr : job.responsibilities)?.length ? (
-              <>
-                <h2>{ar ? 'المسؤوليات' : 'Responsibilities'}</h2>
-                <ul>
-                  {(ar ? job.responsibilitiesAr : job.responsibilities).map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
-
-            {(ar ? job.requirementsAr : job.requirements)?.length ? (
-              <>
-                <h2>{ar ? 'المتطلبات' : 'Requirements'}</h2>
-                <ul>
-                  {(ar ? job.requirementsAr : job.requirements).map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
+            <TextBlocks text={description} />
+            <ListBlock title={ar ? 'المسؤوليات' : 'Responsibilities'} items={responsibilities} />
+            <ListBlock title={ar ? 'المتطلبات' : 'Requirements'} items={requirements} />
 
             <p className="careers-detail-note">
               {ar

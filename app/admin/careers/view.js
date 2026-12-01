@@ -70,6 +70,11 @@ export default async function AdminCareersPage() {
           requirementsAr: [],
         }}
       />
+      <p className="ecs-help">
+        {adminText(
+          'Each saved job gets its own public page at /en/careers/{slug} with the details and apply form.',
+        )}
+      </p>
     </AdminShell>
   );
 }

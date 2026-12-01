@@ -99,24 +99,24 @@ export default function CareersBoard({locale, jobs: jobsProp}) {
             const dept = getDepartment(job.department);
             const type = employmentTypes[job.type];
             return (
-              <article className="careers-card" key={job.slug}>
+              <Link className="careers-card" key={job.slug} href={`/${locale}/careers/${job.slug}`}>
                 <div className="careers-card-meta">
-                  <span>{ar ? dept?.labelAr : dept?.label}</span>
+                  <span>{ar ? dept?.labelAr || dept?.label : dept?.label}</span>
                   <span>{type ? (ar ? type.ar : type.en) : job.type}</span>
                 </div>
-                <h3>{ar ? job.titleAr : job.title}</h3>
-                <p>{ar ? job.summaryAr : job.summary}</p>
+                <h3>{ar ? job.titleAr || job.title : job.title}</h3>
+                <p>{ar ? job.summaryAr || job.summary : job.summary}</p>
                 <div className="careers-card-foot">
                   <span>
                     <MapPin size={14} aria-hidden="true" />
-                    {ar ? job.locationAr : job.location}
+                    {ar ? job.locationAr || job.location : job.location}
                   </span>
-                  <Link className="atlas-link" href={`/${locale}/careers/${job.slug}`}>
-                    {ar ? 'عرض الدور' : 'View role'}
+                  <span className="atlas-link">
+                    {ar ? 'التفاصيل والتقديم' : 'Details & apply'}
                     <NextArrow ar={ar} />
-                  </Link>
+                  </span>
                 </div>
-              </article>
+              </Link>
             );
           })}
         </div>

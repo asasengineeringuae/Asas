@@ -28,7 +28,7 @@ export default function JobApplyLinks({jobs = []}) {
       <h2 style={{marginTop: 0}}>{adminText('Website apply links')}</h2>
       <p className="ecs-help">
         {adminText(
-          'Copy this link into Indeed, LinkedIn, Bayt, or any job post. Candidates land on the ASAS careers form, not the other platform.',
+          'Each role has its own page with details and the apply form. Copy this link into Indeed, LinkedIn, or Bayt.',
         )}
       </p>
       <ul style={{listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10}}>

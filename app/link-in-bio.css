@@ -55,10 +55,11 @@ html:has(.asas-linkpage) main#main {
 }
 
 .asas-linkpage-avatar {
-  width: 96px;
-  height: 96px;
+  width: 104px;
+  height: 104px;
+  padding: 12px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
   background: #fff;
   box-shadow: 0 0 0 4px #fff;
 }

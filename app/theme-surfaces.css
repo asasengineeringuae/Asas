@@ -2370,6 +2370,25 @@ html[data-theme='dark'] .careers-page .atlas-link {
   color: #a02315 !important;
 }
 
+/* Link-in-bio stays a light card page even when the site theme is dark */
+html[data-theme='dark'] .asas-linkpage-head h1,
+html[data-theme='dark'] .asas-linkpage-handle,
+html[data-theme='dark'] .asas-linkpage-share,
+html[data-theme='dark'] .asas-linkpage-list a,
+html[data-theme='dark'] .asas-linkpage-list a span,
+html[data-theme='dark'] .asas-linkpage-icon,
+html[data-theme='dark'] .asas-linkpage-icon svg {
+  color: #111111 !important;
+}
+
+html[data-theme='dark'] .asas-linkpage-bio {
+  color: #3d3d3d !important;
+}
+
+html[data-theme='dark'] .asas-linkpage-list a {
+  background: #ffffff !important;
+}
+
 
 
 

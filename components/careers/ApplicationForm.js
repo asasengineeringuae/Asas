@@ -181,6 +181,8 @@ export default function ApplicationForm({
         throw new Error(data.error || (ar ? 'تعذّر إرسال الطلب' : 'Could not submit application'));
       }
       setStatus('success');
+      const {trackMetaLead} = await import('@/components/MetaPixel');
+      trackMetaLead('Job Application');
     } catch (error) {
       setStatus('idle');
       setServerError(error.message || (ar ? 'حدث خطأ غير متوقع' : 'Unexpected error'));

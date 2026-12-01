@@ -80,6 +80,8 @@ export default function HomeContactForm({locale = 'en', services}) {
       if (!res.ok) throw new Error(payload.error || 'Failed');
       form.reset();
       setStatus('success');
+      const {trackMetaLead} = await import('@/components/MetaPixel');
+      trackMetaLead('Contact Form');
     } catch {
       setStatus('idle');
       setError(

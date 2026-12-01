@@ -65,6 +65,8 @@ import {getSeoSettings} from '@/lib/cms/seo-store';
 import {extractGtmId} from '@/lib/cms/tracking';
 import {getBranding} from '@/lib/cms/branding-server';
 import {alexandria} from '@/lib/fonts';
+import {Suspense} from 'react';
+import MetaPixel from '@/components/MetaPixel';
 
 export async function generateMetadata() {
   const [cms, branding] = await Promise.all([getCmsRootMetadata(), getBranding()]);
@@ -111,7 +113,12 @@ gtag('js', new Date());`,
             title="Google Tag Manager"
           />
         </noscript>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <Suspense fallback={null}>
+            <MetaPixel />
+          </Suspense>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

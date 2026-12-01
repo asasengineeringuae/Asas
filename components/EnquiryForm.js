@@ -121,6 +121,8 @@ export default function EnquiryForm({
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(payload.error || 'Failed');
       setStatus('success');
+      const {trackMetaLead} = await import('@/components/MetaPixel');
+      trackMetaLead('Project Enquiry');
     } catch {
       setStatus('idle');
       setSubmitError(copy.sendFailed);

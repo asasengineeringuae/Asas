@@ -6,9 +6,9 @@ import {Facebook, Instagram, Linkedin, Youtube} from 'lucide-react';
 import {motion, useReducedMotion} from 'motion/react';
 import {localizeMember} from '@/lib/team/schema';
 import {staggerDelayRtl} from '@/lib/motion/rtl';
-import {socialLinks, socialNetworks} from '@/data/socialLinks';
 import {t} from '@/lib/i18n/ui';
 import {isUsablePortrait} from './TeamCard';
+import {resolveMemberPublicSocials} from '@/lib/team/socials';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -29,47 +29,6 @@ function initialsFromName(name) {
     .toUpperCase();
 }
 
-function detectNetwork(label = '', url = '') {
-  const hay = `${label} ${url}`.toLowerCase();
-  if (hay.includes('linkedin')) return 'linkedin';
-  if (hay.includes('instagram')) return 'instagram';
-  if (hay.includes('facebook') || hay.includes('fb.com')) return 'facebook';
-  if (hay.includes('youtube') || hay.includes('youtu.be')) return 'youtube';
-  return '';
-}
-
-function isPersonalLinkedIn(url) {
-  if (!url) return false;
-  try {
-    const parsed = new URL(url);
-    if (!parsed.hostname.includes('linkedin.com')) return false;
-    return /\/in\//i.test(parsed.pathname);
-  } catch {
-    return false;
-  }
-}
-
-/** Company Instagram / Facebook / YouTube; LinkedIn is personal when a profile URL exists. */
-function resolveMemberSocials(member) {
-  let personalLinkedIn = '';
-  if (isPersonalLinkedIn(member?.linkedin_url)) personalLinkedIn = member.linkedin_url;
-  for (const link of member?.social_links || []) {
-    const id = detectNetwork(link.label, link.url);
-    if (id === 'linkedin' && isPersonalLinkedIn(link.url)) personalLinkedIn = link.url;
-  }
-
-  return socialNetworks
-    .map((network) => ({
-      id: network.id,
-      href:
-        network.id === 'linkedin' && personalLinkedIn
-          ? personalLinkedIn
-          : socialLinks[network.id] || network.href,
-      labelKey: network.labelKey,
-      ariaKey: network.ariaKey,
-    }))
-    .filter((item) => item.href);
-}
 
 function ExpertCard({member, locale, index}) {
   const ar = locale === 'ar';
@@ -78,7 +37,7 @@ function ExpertCard({member, locale, index}) {
   const href = `/${locale}/team/${member.slug}`;
   const portrait = isUsablePortrait(member.profile_image) ? member.profile_image : '';
   const initials = initialsFromName(local.name);
-  const socials = resolveMemberSocials(member);
+  const socials = resolveMemberPublicSocials(member);
 
   return (
     <motion.article

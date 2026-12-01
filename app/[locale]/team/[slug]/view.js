@@ -1,6 +1,8 @@
 import {notFound} from 'next/navigation';
 import {getPublicCompany, getPublicProjects} from '@/lib/cms/public-data';
 import {getTeamMemberBySlug, localizeMember} from '@/data/team';
+import {employeeLinkedInUrl} from '@/lib/team/socials';
+import {socialLinks} from '@/data/socialLinks';
 import TeamMemberHero from '@/components/team/TeamMemberHero';
 import TeamExpertise from '@/components/team/TeamExpertise';
 import TeamProjects from '@/components/team/TeamProjects';
@@ -79,8 +81,13 @@ export default async function TeamMemberPage({params}) {
     image: member.profile_image || undefined,
     url: `https://${company.website}/${locale}/team/${member.slug}`,
     email: member.email || undefined,
-    telephone: member.phone || undefined,
-    sameAs: [member.linkedin_url, ...(member.social_links || []).map((item) => item.url)].filter(Boolean),
+    telephone: member.phone || company.phone || undefined,
+    sameAs: [
+      employeeLinkedInUrl(member),
+      socialLinks.instagram,
+      socialLinks.facebook,
+      socialLinks.youtube,
+    ].filter(Boolean),
   };
 
   const hasCredentials = Boolean(
@@ -90,7 +97,7 @@ export default async function TeamMemberPage({params}) {
   return (
     <div className="tm">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(personSchema)}} />
-      <TeamMemberHero member={member} locale={locale} />
+      <TeamMemberHero member={member} locale={locale} company={company} />
 
       {(local.fullBio || local.quote) && (
         <section className="tm-section tm-bio">

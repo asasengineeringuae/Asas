@@ -1,6 +1,8 @@
 'use client';
 
 import {normalizeDigitalCard, getCardTemplate} from '@/lib/cms/corporate/employee-cards';
+import {socialLinks} from '@/data/socialLinks';
+import {employeeLinkedInUrl} from '@/lib/team/socials';
 
 export function pickLocale(ar, enValue, arValue) {
   return ar ? arValue || enValue : enValue;
@@ -53,9 +55,8 @@ export function buildCardViewModel({
   const phone = card.showPhone ? member?.phone : '';
   const email = card.showEmail ? member?.email : '';
   const mobile = card.showMobile ? card.mobile || '' : '';
-  const whatsappRaw = card.showWhatsapp ? card.whatsapp || card.mobile || member?.phone : '';
-  const whatsapp = digitsOnly(whatsappRaw);
-  const linkedin = card.showLinkedin ? member?.linkedin_url : '';
+  const whatsapp = card.showWhatsapp ? digitsOnly(company?.whatsapp) : '';
+  const linkedin = card.showLinkedin ? employeeLinkedInUrl(member) : '';
   const website = card.website || (company?.website ? `https://${company.website}` : '');
 
   return {
@@ -88,6 +89,9 @@ export function buildCardViewModel({
     mobile,
     whatsapp,
     linkedin,
+    instagram: socialLinks.instagram,
+    facebook: socialLinks.facebook,
+    youtube: socialLinks.youtube,
     website,
     officeExtension: card.officeExtension || '',
     qrDataUrl,

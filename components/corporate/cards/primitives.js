@@ -5,11 +5,14 @@ import {
   Download,
   FileText,
   Link2,
+  Facebook,
+  Instagram,
   Linkedin,
   Mail,
   MapPin,
   Phone,
   Share2,
+  Youtube,
 } from 'lucide-react';
 
 function WhatsAppIcon({size = 18}) {
@@ -165,18 +168,59 @@ export function ContactActions({
       <Download size={16} />
     </ActionButton>,
   );
-  if (vm.linkedin && vm.showSocialButtons) {
-    items.push(
-      <ActionButton
-        key="li"
-        href={vm.linkedin}
-        label="LinkedIn"
-        variant="ghost"
-        onClick={() => onTrack?.('linkedin')}
-      >
-        <Linkedin size={16} />
-      </ActionButton>,
-    );
+  if (vm.showSocialButtons) {
+    if (vm.linkedin) {
+      items.push(
+        <ActionButton
+          key="li"
+          href={vm.linkedin}
+          label="LinkedIn"
+          variant="ghost"
+          onClick={() => onTrack?.('linkedin')}
+        >
+          <Linkedin size={16} />
+        </ActionButton>,
+      );
+    }
+    if (vm.instagram) {
+      items.push(
+        <ActionButton
+          key="ig"
+          href={vm.instagram}
+          label="Instagram"
+          variant="ghost"
+          onClick={() => onTrack?.('contact')}
+        >
+          <Instagram size={16} />
+        </ActionButton>,
+      );
+    }
+    if (vm.facebook) {
+      items.push(
+        <ActionButton
+          key="fb"
+          href={vm.facebook}
+          label="Facebook"
+          variant="ghost"
+          onClick={() => onTrack?.('contact')}
+        >
+          <Facebook size={16} />
+        </ActionButton>,
+      );
+    }
+    if (vm.youtube) {
+      items.push(
+        <ActionButton
+          key="yt"
+          href={vm.youtube}
+          label="YouTube"
+          variant="ghost"
+          onClick={() => onTrack?.('contact')}
+        >
+          <Youtube size={16} />
+        </ActionButton>,
+      );
+    }
   }
   items.push(
     <ActionButton

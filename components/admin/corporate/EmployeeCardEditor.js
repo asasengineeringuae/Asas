@@ -507,7 +507,8 @@ export default function EmployeeCardEditor({
                   </div>
                   <div className="adm-field">
                     <label>{adminText("WhatsApp")}</label>
-                    <input value={card.whatsapp || ''} disabled={!canWrite} onChange={(e) => setCard({whatsapp: e.target.value})} dir="ltr" placeholder={adminText("9715…")} />
+                    <input value={company?.whatsapp ? `+${String(company.whatsapp).replace(/\D/g, '')}` : ''} disabled dir="ltr" />
+                    <p className="ecs-help">{adminText("Company WhatsApp is used on employee pages — not a personal number.")}</p>
                     <VisibilityToggle label={adminText("WhatsApp")} checked={card.showWhatsapp} disabled={!canWrite} onChange={(e) => setCard({showWhatsapp: e.target.checked})} />
                   </div>
                   <div className="adm-field">

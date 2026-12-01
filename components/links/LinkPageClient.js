@@ -86,8 +86,10 @@ export default function LinkPageClient({locale, doc}) {
                   rel={external && href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   onClick={() => onOpen(link)}
                 >
-                  <LinkPageIcon link={link} />
-                  <span>{label}</span>
+                  <span className="asas-linkpage-row">
+                    <LinkPageIcon link={link} />
+                    <span>{label}</span>
+                  </span>
                 </a>
               </li>
             );

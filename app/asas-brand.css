@@ -734,14 +734,14 @@ a.button {
   }
 }
 
-.asas-recaptcha {
-  margin: 4px 0 16px;
+.asas-recaptcha-note {
+  margin: 4px 0 14px;
+  color: var(--asas-text-secondary, #5b6570);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-.asas-recaptcha em {
-  display: block;
-  margin-top: 8px;
-  color: var(--asas-rust, #a02315);
-  font-size: 13px;
-  font-style: normal;
+.asas-recaptcha-note a {
+  color: inherit;
+  text-decoration: underline;
 }

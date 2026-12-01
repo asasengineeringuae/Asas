@@ -4,6 +4,7 @@ import {useState} from 'react';
 import {ArrowUpRight, CheckCircle2, Loader2, Mail} from 'lucide-react';
 import {services as servicesSeed} from '@/data/services';
 import RecaptchaField from '@/components/RecaptchaField';
+import {executeRecaptcha} from '@/lib/recaptcha-client';
 
 const REQUIRED_MSG = {
   en: 'Please fill out this field.',
@@ -24,7 +25,6 @@ export default function HomeContactForm({locale = 'en', services}) {
   const emailMsg = ar ? EMAIL_MSG.ar : EMAIL_MSG.en;
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
-  const [recaptchaToken, setRecaptchaToken] = useState('');
 
   function applyValidity(event) {
     const el = event.currentTarget;
@@ -48,10 +48,6 @@ export default function HomeContactForm({locale = 'en', services}) {
     if (status === 'loading') return;
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
-    if (!recaptchaToken) {
-      setError(ar ? 'أكمل التحقق' : 'Complete the captcha');
-      return;
-    }
 
     const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
@@ -64,6 +60,7 @@ export default function HomeContactForm({locale = 'en', services}) {
     setStatus('loading');
     setError('');
     try {
+      const recaptchaToken = await executeRecaptcha('home_contact');
       const res = await fetch('/api/public/enquiry', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -106,10 +103,7 @@ export default function HomeContactForm({locale = 'en', services}) {
         <button
           type="button"
           className="button"
-          onClick={() => {
-            setRecaptchaToken('');
-            setStatus('idle');
-          }}
+          onClick={() => setStatus('idle')}
         >
           {ar ? 'إرسال رسالة أخرى' : 'Send another message'}
         </button>
@@ -168,7 +162,7 @@ export default function HomeContactForm({locale = 'en', services}) {
           />
         </label>
       </div>
-      <RecaptchaField locale={locale} onChange={setRecaptchaToken} />
+      <RecaptchaField locale={locale} />
       {error ? <p className="home-contact-error">{error}</p> : null}
       <button type="submit" disabled={status === 'loading'}>
         {status === 'loading' ? (

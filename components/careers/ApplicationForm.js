@@ -9,6 +9,7 @@ import {
 } from '@/data/careers';
 import {company} from '@/data/company';
 import RecaptchaField from '@/components/RecaptchaField';
+import {executeRecaptcha} from '@/lib/recaptcha-client';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -47,7 +48,6 @@ export default function ApplicationForm({
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [serverError, setServerError] = useState('');
-  const [recaptchaToken, setRecaptchaToken] = useState('');
 
   const positionOptions = useMemo(() => {
     const jobs = openJobs.map((job) => ({
@@ -92,7 +92,6 @@ export default function ApplicationForm({
         cvType: 'يُقبل فقط PDF أو DOC أو DOCX',
         cvSize: 'حجم الملف يجب ألا يتجاوز 5 ميجابايت',
         consentRequired: 'يجب الموافقة على معالجة البيانات للمتابعة',
-        captcha: 'أكمل التحقق',
         privacy: 'سياسة الخصوصية',
       }
     : {
@@ -119,7 +118,6 @@ export default function ApplicationForm({
         cvType: 'Only PDF, DOC or DOCX files are accepted',
         cvSize: 'File must be 5 MB or smaller',
         consentRequired: 'Consent is required to continue',
-        captcha: 'Complete the captcha',
         privacy: 'Privacy policy',
       };
 
@@ -148,7 +146,6 @@ export default function ApplicationForm({
     const fileError = validateFile(cv);
     if (fileError) next.cv = fileError;
     if (!values.consent) next.consent = copy.consentRequired;
-    if (!recaptchaToken) next.captcha = copy.captcha;
     setErrors(next);
     return Object.keys(next).length === 0;
   }
@@ -161,6 +158,7 @@ export default function ApplicationForm({
 
     setStatus('loading');
     try {
+      const recaptchaToken = await executeRecaptcha('careers_apply');
       const body = new FormData();
       body.append('name', values.name.trim());
       body.append('email', values.email.trim());
@@ -207,7 +205,6 @@ export default function ApplicationForm({
             setValues({...initial, position: defaultPosition || 'general'});
             setCv(null);
             setErrors({});
-            setRecaptchaToken('');
             setStatus('idle');
           }}
         >
@@ -331,14 +328,7 @@ export default function ApplicationForm({
         </label>
       </div>
 
-      <RecaptchaField
-        locale={locale}
-        onChange={(token) => {
-          setRecaptchaToken(token);
-          if (errors.captcha) setErrors((prev) => ({...prev, captcha: undefined}));
-        }}
-        error={errors.captcha}
-      />
+      <RecaptchaField locale={locale} />
 
       {serverError && <p className="careers-apply-server-error">{serverError}</p>}
 

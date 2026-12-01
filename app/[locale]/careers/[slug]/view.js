@@ -69,7 +69,7 @@ export default async function CareerDetail({params}) {
           titleAr: job.titleAr,
           description: job.summary || job.description,
           descriptionAr: job.summaryAr || job.descriptionAr,
-          url: pageUrl,
+          url: `https://www.asasengg.ae/apply/${job.slug}`,
           datePosted: job.date || job.postedAt,
           employmentType: String(job.type || 'FULL_TIME').toUpperCase().replace(/-/g, '_'),
           jobLocation: `${job.location || 'Abu Dhabi'}, AE`,
@@ -111,21 +111,29 @@ export default async function CareerDetail({params}) {
               </span>
             </div>
 
-            <p>{ar ? job.descriptionAr : job.description}</p>
+            <p>{ar ? job.descriptionAr || job.description : job.description}</p>
 
-            <h2>{ar ? 'المسؤوليات' : 'Responsibilities'}</h2>
-            <ul>
-              {(ar ? job.responsibilitiesAr : job.responsibilities).map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            {(ar ? job.responsibilitiesAr : job.responsibilities)?.length ? (
+              <>
+                <h2>{ar ? 'المسؤوليات' : 'Responsibilities'}</h2>
+                <ul>
+                  {(ar ? job.responsibilitiesAr : job.responsibilities).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
 
-            <h2>{ar ? 'المتطلبات' : 'Requirements'}</h2>
-            <ul>
-              {(ar ? job.requirementsAr : job.requirements).map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            {(ar ? job.requirementsAr : job.requirements)?.length ? (
+              <>
+                <h2>{ar ? 'المتطلبات' : 'Requirements'}</h2>
+                <ul>
+                  {(ar ? job.requirementsAr : job.requirements).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
 
             <p className="careers-detail-note">
               {ar
@@ -138,13 +146,14 @@ export default async function CareerDetail({params}) {
             <h2>{ar ? 'قدّم الآن' : 'Apply now'}</h2>
             <p>
               {ar
-                ? 'أرفق سيرتك الذاتية وقدّم مباشرة لهذه الوظيفة.'
-                : 'Attach your CV and apply directly for this role.'}
+                ? 'أرفق سيرتك الذاتية وقدّم مباشرة لهذه الوظيفة على موقع أساس.'
+                : 'Attach your CV and apply directly on the ASAS website.'}
             </p>
             <ApplicationForm
               locale={locale}
               defaultPosition={job.slug}
               lockedPosition
+              jobs={[job]}
             />
           </aside>
         </Container>

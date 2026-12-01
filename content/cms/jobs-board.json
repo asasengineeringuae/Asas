@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "provider": "auto",
+  "feedUrl": "",
+  "greenhouseBoard": "",
+  "leverCompany": "",
+  "workableAccount": "",
+  "closeMissing": true,
+  "lastSyncAt": "",
+  "lastSyncError": "",
+  "lastSyncCount": 0
+}

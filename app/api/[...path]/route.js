@@ -20,6 +20,7 @@ const STATIC = {
   'public/vcard': () => import('../public/vcard/handler'),
   'admin/auth': () => import('../admin/auth/handler'),
   'admin/content': () => import('../admin/content/handler'),
+  'admin/jobs-board': () => import('../admin/jobs-board/handler'),
   'admin/delivery': () => import('../admin/delivery/handler'),
   'admin/erp': () => import('../admin/erp/handler'),
   'admin/media': () => import('../admin/media/handler'),

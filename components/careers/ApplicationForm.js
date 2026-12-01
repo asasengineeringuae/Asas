@@ -32,9 +32,12 @@ export default function ApplicationForm({
   locale = 'en',
   defaultPosition = 'general',
   lockedPosition = false,
+  jobs,
 }) {
   const ar = locale === 'ar';
-  const openJobs = getOpenJobs();
+  const openJobs = Array.isArray(jobs)
+    ? jobs.filter((job) => job.status === 'open' || job.status == null)
+    : getOpenJobs();
   const [values, setValues] = useState({
     ...initial,
     position: defaultPosition || 'general',

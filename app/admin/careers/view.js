@@ -3,8 +3,11 @@ import {adminText} from '@/lib/admin/translate';
 import {requireAdminPage} from '@/lib/cms/guard';
 import {hasPermission, PERMS} from '@/lib/cms/permissions';
 import {getJobs} from '@/lib/cms/content-service';
+import {getJobsBoardConfig} from '@/lib/cms/jobs-board';
 import AdminShell from '@/components/admin/AdminShell';
 import CollectionTable from '@/components/admin/CollectionTable';
+import JobsBoardConnect from '@/components/admin/JobsBoardConnect';
+import JobApplyLinks from '@/components/admin/JobApplyLinks';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,11 +36,13 @@ const FIELDS = [
   {key: 'responsibilitiesAr', label: 'Responsibilities (AR)', type: 'list', dir: 'rtl'},
   {key: 'requirements', label: 'Requirements (EN)', type: 'list', hint: 'One per line.'},
   {key: 'requirementsAr', label: 'Requirements (AR)', type: 'list', dir: 'rtl'},
+  {key: 'applyUrl', label: 'External apply URL (Indeed / ATS)', type: 'text'},
+  {key: 'source', label: 'Source', type: 'text'},
 ];
 
 export default async function AdminCareersPage() {
   const {user, navItems, session} = await requireAdminPage(PERMS.CAREERS_READ);
-  const items = await getJobs();
+  const [items, board] = await Promise.all([getJobs(), getJobsBoardConfig()]);
   const canWrite = hasPermission(session.role, PERMS.CAREERS_WRITE);
 
   return (
@@ -47,6 +52,8 @@ export default async function AdminCareersPage() {
       title={adminText("Careers")}
       subtitle={adminText(`${items.length} roles`)}
     >
+      <JobApplyLinks jobs={items} />
+      {canWrite ? <JobsBoardConnect config={board} /> : null}
       <CollectionTable
         resource="jobs"
         items={items}

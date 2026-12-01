@@ -176,7 +176,7 @@ export default async function Careers({params}) {
             </ActionButton>
           </div>
           <div className="careers-apply-panel">
-            <ApplicationForm locale={locale} defaultPosition="general" />
+            <ApplicationForm locale={locale} defaultPosition="general" jobs={openJobs} />
           </div>
         </Container>
       </section>

@@ -19,6 +19,12 @@ function resolveHref(href, locale) {
   return value;
 }
 
+function avatarSrc(doc) {
+  const raw = String(doc?.avatar || '').trim();
+  if (!raw || raw.includes('asas-mark')) return '/brand/asas-logo-light.png';
+  return raw;
+}
+
 export default function LinkPageClient({locale, doc}) {
   const ar = locale === 'ar';
   const [copied, setCopied] = useState(false);
@@ -55,22 +61,27 @@ export default function LinkPageClient({locale, doc}) {
   }
 
   return (
-    <div className="asas-linkpage" style={{background: doc.background || '#e8e8e8'}}>
+    <div className="asas-linkpage" style={{background: doc.background || '#fafafa'}}>
       <div className="asas-linkpage-shell">
-        <button type="button" className="asas-linkpage-share" onClick={onShare} aria-label={ar ? 'مشاركة' : 'Share'}>
-          <Share2 size={18} />
-        </button>
+        <div className="asas-linkpage-topbar">
+          <span>{handle || 'asasengg.ae'}</span>
+          <button type="button" className="asas-linkpage-share" onClick={onShare} aria-label={ar ? 'مشاركة' : 'Share'}>
+            <Share2 size={18} />
+          </button>
+        </div>
         {copied ? <p className="asas-linkpage-copied">{ar ? 'تم نسخ الرابط' : 'Link copied'}</p> : null}
 
         <header className="asas-linkpage-head">
-          {doc.avatar ? (
-            <img className="asas-linkpage-avatar" src={doc.avatar} alt="" />
-          ) : (
-            <span className="asas-linkpage-avatar is-empty" aria-hidden="true" />
-          )}
-          {handle ? <p className="asas-linkpage-handle">{handle}</p> : null}
-          {title ? <h1>{title}</h1> : null}
-          {bio ? <p className="asas-linkpage-bio">{bio}</p> : null}
+          <div className="asas-linkpage-avatar-ring">
+            <div className="asas-linkpage-avatar-inner">
+              <img className="asas-linkpage-avatar" src={avatarSrc(doc)} alt="" />
+            </div>
+          </div>
+          <div className="asas-linkpage-meta">
+            {handle ? <p className="asas-linkpage-handle">{handle}</p> : null}
+            {title ? <h1>{title}</h1> : null}
+            {bio ? <p className="asas-linkpage-bio">{bio}</p> : null}
+          </div>
         </header>
 
         <ul className="asas-linkpage-list">

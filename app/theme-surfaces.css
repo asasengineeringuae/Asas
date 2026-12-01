@@ -2373,11 +2373,10 @@ html[data-theme='dark'] .careers-page .atlas-link {
 /* Link-in-bio stays a light card page even when the site theme is dark */
 html[data-theme='dark'] .asas-linkpage-head h1,
 html[data-theme='dark'] .asas-linkpage-handle,
+html[data-theme='dark'] .asas-linkpage-topbar > span,
 html[data-theme='dark'] .asas-linkpage-share,
 html[data-theme='dark'] .asas-linkpage-list a,
-html[data-theme='dark'] .asas-linkpage-list a span,
-html[data-theme='dark'] .asas-linkpage-icon,
-html[data-theme='dark'] .asas-linkpage-icon svg {
+html[data-theme='dark'] .asas-linkpage-list a span {
   color: #111111 !important;
 }
 

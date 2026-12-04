@@ -11,6 +11,7 @@ export const generateMetadata = staticPageMetadata({
   titleAr: 'روابط أساس',
   descriptionEn: 'Official ASAS Engineering links — website, social profiles and contact.',
   descriptionAr: 'روابط أساس الرسمية — الموقع وحسابات التواصل والاتصال.',
+  image: '/brand/asas-links-share.png',
   schemaType: 'ProfilePage',
 });
 

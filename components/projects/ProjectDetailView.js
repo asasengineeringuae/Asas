@@ -233,23 +233,6 @@ function extractFacts(project, ar, category, services) {
   return [...metrics, ...details];
 }
 
-function splitTitle(title) {
-  // Keep the full title visible in the hero (including suffixes like ", C61").
-  // Prefer a soft wrap on comma/em-dash without dropping any segment.
-  if (!title) return [''];
-  if (title.includes(',')) {
-    const [a, ...rest] = title.split(',');
-    const second = rest.join(',').trim();
-    return second ? [`${a.trim()},`, second] : [title];
-  }
-  if (title.includes('—')) {
-    const [a, ...rest] = title.split('—');
-    const second = rest.join('—').trim();
-    return second ? [a.trim(), second] : [title];
-  }
-  return [title];
-}
-
 function sectionEnabled(project, key) {
   const sections = project?.sections;
   if (!sections || typeof sections !== 'object') return true;
@@ -299,7 +282,6 @@ export default function ProjectDetailView({
     () => extractFacts(project, ar, category, services),
     [project, ar, category, services],
   );
-  const titleLines = useMemo(() => splitTitle(title), [title]);
   const [index, setIndex] = useState(0);
   const [lightbox, setLightbox] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
@@ -521,17 +503,14 @@ export default function ProjectDetailView({
               <i />
               {ar ? category?.titleAr : category?.title}
             </motion.p>
-            <h1>
-              {titleLines.map((line, i) => (
-                <motion.span
-                  key={line}
-                  initial={reduced ? false : {opacity: 0, y: 14}}
-                  animate={{opacity: 1, y: 0}}
-                  transition={{duration: 0.6, delay: 0.16 + i * 0.07, ease: EASE}}
-                >
-                  {line}
-                </motion.span>
-              ))}
+            <h1 title={title}>
+              <motion.span
+                initial={reduced ? false : {opacity: 0, y: 14}}
+                animate={{opacity: 1, y: 0}}
+                transition={{duration: 0.6, delay: 0.16, ease: EASE}}
+              >
+                {title}
+              </motion.span>
             </h1>
             <motion.p
               className="pd-lede"

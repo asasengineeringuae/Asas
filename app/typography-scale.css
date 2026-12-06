@@ -44,6 +44,26 @@ h3 {
   font-weight: 650;
 }
 
+/* Keep content titles to two lines across cards and lists */
+.work-card h3,
+.pl-card h3,
+.pl-card-title,
+.pd-related-card h3,
+.sector-card h3,
+.home-sector-card h3,
+.service-row h3,
+.blog-card h3,
+.tm-card h3,
+.pf-card h3,
+.gallery-card h3,
+.cap-card h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .eyebrow,
 .atlas-kicker,
 .section-label {

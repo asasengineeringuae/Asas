@@ -20,7 +20,7 @@
   --asas-hero-shell-max: 1400px;
   --asas-hero-inline-pad: clamp(20px, 4vw, 48px);
   --asas-hero-copy-max: 680px;
-  --asas-hero-title-max: 13ch;
+  --asas-hero-title-max: min(22ch, 100%);
   --asas-hero-lede-max: 46ch;
   --asas-hero-stack-gap: 0;
   --asas-hero-eyebrow-mb: 14px;
@@ -30,7 +30,7 @@
   --asas-hero-meta-gap: 10px 22px;
   --asas-hero-actions-mt: 4px;
   --asas-hero-actions-gap: 12px 14px;
-  --asas-hero-title-size: clamp(40px, 4.8vw, 64px);
+  --asas-hero-title-size: clamp(30px, 3.2vw, 42px);
   --asas-hero-lede-size: 17px;
   --asas-hero-lede-lh: 1.62;
 
@@ -745,7 +745,7 @@ html[data-theme='dark'] .careers-detail-hero.has-photo:before {
   :root {
     --asas-hero-inline-pad: clamp(20px, 4vw, 36px);
     --asas-hero-copy-max: 620px;
-    --asas-hero-title-size: clamp(36px, 5.2vw, 52px);
+    --asas-hero-title-size: clamp(28px, 4vw, 38px);
     --asas-hero-lede-size: 16px;
     --asas-hero-eyebrow-mb: 12px;
     --asas-hero-title-mb: 16px;
@@ -757,9 +757,9 @@ html[data-theme='dark'] .careers-detail-hero.has-photo:before {
   :root {
     --asas-hero-inline-pad: 20px;
     --asas-hero-copy-max: 100%;
-    --asas-hero-title-max: 14ch;
+    --asas-hero-title-max: min(20ch, 100%);
     --asas-hero-lede-max: 42ch;
-    --asas-hero-title-size: clamp(32px, 8.2vw, 40px);
+    --asas-hero-title-size: clamp(24px, 6.5vw, 32px);
     --asas-hero-lede-size: 15.5px;
     --asas-hero-lede-lh: 1.58;
     --asas-hero-eyebrow-mb: 10px;
@@ -879,11 +879,16 @@ html[data-theme='dark'] .careers-detail-hero.has-photo:before {
 .downloads-hero h1,
 .enquiry-hero h1,
 .sectors-hero h1 {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   margin: 0 0 var(--asas-hero-title-mb) !important;
   max-width: var(--asas-hero-title-max) !important;
   width: 100%;
   font-size: var(--asas-hero-title-size) !important;
-  line-height: 1.02 !important;
+  line-height: 1.15 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
   text-align: start;
 }
 

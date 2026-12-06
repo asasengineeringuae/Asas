@@ -632,7 +632,7 @@ html[data-theme='dark'] .site-footer.asas-footer .footer-social-label {
 .site-footer.asas-footer h3,
 .site-footer.asas-footer h4,
 .site-footer.asas-footer .footer-company-name,
-.site-footer.asas-footer a:not(.asas-social-btn):not(.footer-action-link) {
+.site-footer.asas-footer a:not(.asas-social-btn):not(.footer-action-link):not(.footer-accreditations-link):not(.footer-accreditation-badge) {
   color: var(--ft-heading, #fff) !important;
 }
 

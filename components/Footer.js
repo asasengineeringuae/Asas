@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import {ArrowRight, Mail, MapPin, MessageCircle, Phone} from 'lucide-react';
 import {company, offices} from '@/data/company';
@@ -14,6 +15,35 @@ const OFFICE_LABEL_KEYS = {
   dubai: 'dubaiOffice',
   syria: 'syriaOffice',
 };
+
+const CERTIFICATION_BADGES = [
+  {
+    src: '/assets/asas/certifications/iso-9001-2015.webp',
+    altKey: 'iso9001Alt',
+    width: 96,
+    height: 80,
+  },
+  {
+    src: '/assets/asas/certifications/iso-14001-2015.webp',
+    altKey: 'iso14001Alt',
+    width: 96,
+    height: 80,
+  },
+  {
+    src: '/assets/asas/certifications/iso-45001-2018.webp',
+    altKey: 'iso45001Alt',
+    width: 96,
+    height: 80,
+  },
+  {
+    src: '/assets/asas/certifications/uscb-5169.webp',
+    altKey: 'uscbAlt',
+    width: 80,
+    height: 80,
+  },
+];
+
+const CERTIFICATES_PDF = '/downloads/asas-iso-certificates.pdf';
 
 const companyLinkKeys = [
   ['About', 'about'],
@@ -201,6 +231,41 @@ export default function Footer({
             <ArrowRight size={18} className={ar ? 'reverse-arrow' : ''} />
           </Link>
         </div>
+
+        <section className="footer-accreditations" aria-label={t('certificationsAria', locale)}>
+          <div className="footer-accreditations-copy">
+            <span className="footer-accreditations-label">{t('certifications', locale)}</span>
+            <a
+              className="footer-accreditations-link"
+              href={CERTIFICATES_PDF}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('viewCertificates', locale)}
+            </a>
+          </div>
+          <ul className="footer-accreditations-list">
+            {CERTIFICATION_BADGES.map((badge) => (
+              <li key={badge.src}>
+                <a
+                  href={CERTIFICATES_PDF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-accreditation-badge"
+                  title={t(badge.altKey, locale)}
+                >
+                  <Image
+                    src={badge.src}
+                    alt={t(badge.altKey, locale)}
+                    width={badge.width}
+                    height={badge.height}
+                    className="footer-accreditation-img"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="footnote">
           <span>

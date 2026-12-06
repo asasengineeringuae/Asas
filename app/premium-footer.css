@@ -366,6 +366,87 @@ html[dir='rtl'] .site-footer.asas-footer .footer-action-link svg.reverse-arrow {
   transform: scaleX(-1);
 }
 
+/* Accreditations strip */
+.site-footer.asas-footer .footer-accreditations {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 40px;
+  margin: 0;
+  padding: clamp(28px, 3.2vw, 36px) 0;
+  border-bottom: 1px solid var(--ft-divider);
+}
+
+.site-footer.asas-footer .footer-accreditations-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.site-footer.asas-footer .footer-accreditations-label {
+  color: var(--ft-heading) !important;
+  font: 700 12px/1.3 "Microsoft PhagsPa", "Segoe UI", Arial, sans-serif !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-footer.asas-footer a.footer-accreditations-link {
+  width: fit-content;
+  color: var(--ft-secondary) !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.site-footer.asas-footer a.footer-accreditations-link:hover {
+  color: var(--ft-orange) !important;
+  border-bottom-color: color-mix(in srgb, var(--ft-orange) 55%, transparent);
+}
+
+.site-footer.asas-footer .footer-accreditations-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer.asas-footer .footer-accreditation-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  padding: 8px 10px;
+  border: 1px solid var(--ft-divider);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(7, 4, 99, 0.06);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.site-footer.asas-footer .footer-accreditation-badge:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--ft-orange) 45%, var(--ft-divider));
+  box-shadow: 0 10px 24px rgba(7, 4, 99, 0.1);
+}
+
+.site-footer.asas-footer .footer-accreditation-img {
+  width: auto !important;
+  height: 52px !important;
+  object-fit: contain;
+  display: block;
+}
+
 /* Bottom bar */
 .site-footer.asas-footer .footnote {
   display: flex;
@@ -424,6 +505,7 @@ html[dir='rtl'] .site-footer.asas-footer .footer-action-link svg.reverse-arrow {
   .site-footer.asas-footer .footer-grid,
   .site-footer.asas-footer .footer-grid > *,
   .site-footer.asas-footer .footer-action,
+  .site-footer.asas-footer .footer-accreditations,
   .site-footer.asas-footer .footnote {
     opacity: 1 !important;
     visibility: visible !important;
@@ -473,6 +555,27 @@ html[dir='rtl'] .site-footer.asas-footer .footer-action-link svg.reverse-arrow {
     width: 100%;
   }
 
+  .site-footer.asas-footer .footer-accreditations {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 28px 0;
+  }
+
+  .site-footer.asas-footer .footer-accreditations-list {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .site-footer.asas-footer .footer-accreditation-badge {
+    height: 64px;
+    padding: 6px 8px;
+  }
+
+  .site-footer.asas-footer .footer-accreditation-img {
+    height: 46px !important;
+  }
+
   .site-footer.asas-footer .footnote {
     flex-direction: column;
     align-items: flex-start;
@@ -491,6 +594,7 @@ html[dir='rtl'] .site-footer.asas-footer .footer-action-link svg.reverse-arrow {
 @media (prefers-reduced-motion: reduce) {
   .site-footer.asas-footer .footer-column a,
   .site-footer.asas-footer .footer-action-link,
+  .site-footer.asas-footer .footer-accreditation-badge,
   .site-footer.asas-footer .footer-contact-item > svg {
     transition: none;
   }

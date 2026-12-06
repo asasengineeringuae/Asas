@@ -1,20 +1,23 @@
 /* Scope-of-work chips on public project detail (hero meta only) */
 
 .pd-meta ul.pd-scope-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
+  width: 100%;
 }
 
 .pd-meta .pd-scope-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 100%;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
   margin: 0;
   padding-block: 5px;
   padding-inline: 10px 11px;

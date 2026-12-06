@@ -154,6 +154,17 @@ const ICON_BY_HREF = {
   '/admin/ops/audit': Activity,
 };
 
+/** Sidebar visibility only — routes and modules stay intact. Toggle off to show again. */
+const HIDDEN_NAV_GROUP_IDS = new Set([
+  'erp',
+  'erp-sales',
+  'erp-purchase',
+  'erp-finance',
+  'erp-people',
+  'erp-control',
+  'people',
+]);
+
 const NAV_GROUPS = [
   {id:'erp',label:'ERP',hrefs:['/admin/erp']},
   {id:'erp-sales',label:'Sales',hrefs:['/admin/erp/opportunities','/admin/erp/quotations','/admin/erp/contracts']},
@@ -320,7 +331,7 @@ function groupNavItems(navItems) {
   for (const group of NAV_GROUPS) {
     const items = group.hrefs.map((href) => byHref.get(href)).filter(Boolean);
     items.forEach((item) => used.add(item.href));
-    if (items.length) {
+    if (items.length && !HIDDEN_NAV_GROUP_IDS.has(group.id)) {
       groups.push({...group, items});
     }
   }

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import {ArrowRight, Building2, Factory, GraduationCap, Hotel, Landmark, Route, Trees} from 'lucide-react';
+import {ArrowRight, Building2, Factory, GraduationCap, Hotel, Landmark, Route, Trees, Users, Church} from 'lucide-react';
 import {Container} from '@/components/UI';
 import {ActionButton, ActionGroup} from '@/components/ActionButton';
 import {sectors as sectorsSeed} from '@/data/sectors';
@@ -17,7 +17,10 @@ const sectorIcons = {
   'infrastructure-urban-planning': Route,
   education: GraduationCap,
   'villas-compounds-palaces': Trees,
+  hospitality: Hotel,
   'interior-hospitality-retail': Hotel,
+  'mosques-places-of-worship': Church,
+  'labour-community': Users,
 };
 
 function NextArrow({ar}) {

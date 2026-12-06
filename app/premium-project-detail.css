@@ -268,9 +268,11 @@ html[dir='rtl'] .pd-main-nav button:first-child:hover {
   flex-direction: column;
   align-self: start;
   min-width: 0;
+  height: var(--asas-internal-hero-h);
   max-height: var(--asas-internal-hero-h);
   padding: 2px 8px 0 4px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: transparent;
   border: 0;
 }
@@ -1489,6 +1491,7 @@ html[dir='rtl'] .pd-lightbox-nav.is-next {
   }
 
   .pd-hero-copy {
+    height: auto;
     max-height: none;
     overflow: visible;
     padding: 0;

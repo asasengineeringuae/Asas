@@ -48,10 +48,14 @@ html[dir='rtl'] .pd-meta .pd-scope-tag {
   font-family: var(--asas-font-ar, Alexandria, "Noto Sans Arabic"), "Segoe UI", Tahoma, sans-serif;
 }
 
-/* Keep long wrapping tag rows visible inside the clipped hero copy column */
-.pd-hero-copy:has(.pd-meta-scope) {
-  overflow: visible;
-  max-height: none;
+/* Desktop: keep the info column the same height as the hero image; scroll tags inside if needed */
+@media (min-width: 981px) {
+  .pd-hero-copy:has(.pd-meta-scope) {
+    height: var(--asas-internal-hero-h);
+    max-height: var(--asas-internal-hero-h);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
 }
 
 .pd-meta-scope {

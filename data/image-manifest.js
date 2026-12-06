@@ -296,6 +296,9 @@ export const roleImages = {
   SECTOR_EDUCATION: `/assets/asas/generated/auto/sectors/SECTOR-HERO-education.webp`,
   SECTOR_VILLAS: `${G}/SECTOR-HERO-villas-compounds-palaces.webp`,
   SECTOR_INTERIORS: `${G}/SECTOR-HERO-interior-hospitality-retail.webp`,
+  SECTOR_HOSPITALITY: `/assets/asas/projects-client/hotel-abu-dhabi-island-e10/hotel-abu-dhabi-island-e10-01.jpg`,
+  SECTOR_MOSQUES: `/assets/asas/projects-client/mosque-mbz-city/mosque-mbz-city-01.jpg`,
+  SECTOR_LABOUR: `/assets/asas/projects-client/labor-community-meg/labor-community-meg-01.jpg`,
 
   SERVICE_ARCHITECTURE: `${G}/SERVICE-HERO-architectural-design.webp`,
   SERVICE_STRUCTURAL: `/assets/asas/generated/auto/services/SERVICE-HERO-civil-structural-engineering.webp`,
@@ -393,7 +396,10 @@ export const sectorImages = {
   'infrastructure-urban-planning': roleImages.SECTOR_INFRASTRUCTURE,
   education: roleImages.SECTOR_EDUCATION,
   'villas-compounds-palaces': roleImages.SECTOR_VILLAS,
+  hospitality: roleImages.SECTOR_HOSPITALITY,
   'interior-hospitality-retail': roleImages.SECTOR_INTERIORS,
+  'mosques-places-of-worship': roleImages.SECTOR_MOSQUES,
+  'labour-community': roleImages.SECTOR_LABOUR,
 };
 
 /** Optional sector crop hints — defaults to center center when omitted. */
@@ -401,6 +407,9 @@ export const sectorImagePositions = {
   'towers-high-rise': 'center 28%',
   'infrastructure-urban-planning': 'center 40%',
   education: 'center 35%',
+  hospitality: 'center 40%',
+  'mosques-places-of-worship': 'center 35%',
+  'labour-community': 'center 40%',
 };
 
 /** Canonical sector image resolver (listing, detail, service Sectors Served). */

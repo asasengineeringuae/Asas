@@ -295,26 +295,19 @@ html[dir='rtl'] .pd-main-nav button:first-child:hover {
 }
 
 .pd-hero-copy h1 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  display: block;
   margin: 0 0 14px;
   max-width: 100%;
   color: var(--pd-navy) !important;
   font-family: Georgia, "Times New Roman", Times, serif !important;
-  font-size: clamp(24px, 1.85vw, 32px) !important;
+  font-size: clamp(22px, 1.7vw, 28px) !important;
   font-weight: 600 !important;
   line-height: 1.35 !important;
   letter-spacing: -0.02em !important;
   overflow-wrap: break-word;
   word-break: normal;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  padding-block: 0.06em;
-}
-
-.pd-hero-copy h1 span {
-  display: inline;
+  overflow: visible;
+  max-height: none;
 }
 
 .pd-lede {
@@ -1321,8 +1314,10 @@ html[dir='rtl'] .pd-lightbox-nav.is-next {
   }
 
   .pd-hero-copy h1 {
-    font-size: clamp(22px, 1.8vw, 30px) !important;
+    font-size: clamp(21px, 1.7vw, 28px) !important;
     line-height: 1.35 !important;
+    max-height: none;
+    overflow: visible;
   }
 }
 
@@ -1501,13 +1496,16 @@ html[dir='rtl'] .pd-lightbox-nav.is-next {
   }
 
   .pd-hero-copy h1 {
-    font-size: clamp(22px, 5.2vw, 28px) !important;
+    font-size: clamp(20px, 5vw, 26px) !important;
     line-height: 1.35 !important;
     max-width: 100%;
+    max-height: none;
+    overflow: visible;
   }
 
   html[dir='rtl'] .pd-hero-copy h1 {
     line-height: 1.45 !important;
+    max-height: none;
   }
 
   .pd-hero-tech {

@@ -503,23 +503,24 @@ export default function ProjectDetailView({
               <i />
               {ar ? category?.titleAr : category?.title}
             </motion.p>
-            <h1 title={title}>
-              <motion.span
-                initial={reduced ? false : {opacity: 0, y: 14}}
-                animate={{opacity: 1, y: 0}}
-                transition={{duration: 0.6, delay: 0.16, ease: EASE}}
-              >
-                {title}
-              </motion.span>
-            </h1>
-            <motion.p
-              className="pd-lede"
-              initial={reduced ? false : {opacity: 0, y: 12}}
-              animate={{opacity: 1, y: 0}}
-              transition={{duration: 0.55, delay: 0.3, ease: EASE}}
+            <motion.h1
+              title={title}
+              initial={reduced ? false : {opacity: 0}}
+              animate={{opacity: 1}}
+              transition={{duration: 0.55, delay: 0.16, ease: EASE}}
             >
-              {lede}
-            </motion.p>
+              {title}
+            </motion.h1>
+            {lede ? (
+              <motion.p
+                className="pd-lede"
+                initial={reduced ? false : {opacity: 0}}
+                animate={{opacity: 1}}
+                transition={{duration: 0.5, delay: 0.28, ease: EASE}}
+              >
+                {lede}
+              </motion.p>
+            ) : null}
             <dl className="pd-meta">
               {category && (
                 <motion.div

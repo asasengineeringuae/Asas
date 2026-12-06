@@ -491,11 +491,16 @@ html[dir='rtl'] .sv-hero-copy h1,
 html[dir='rtl'] .sd-hero-copy h1,
 html[dir='rtl'] .sc-hero-copy h1,
 html[dir='rtl'] .cp-hero-copy h1,
-html[dir='rtl'] .pd-hero-copy h1,
 html[dir='rtl'] .pl-hero-copy h1,
 html[dir='rtl'] .pf-hero-copy h1,
 html[dir='rtl'] .asas-ph-title {
   line-height: 1.5 !important;
+}
+
+html[dir='rtl'] .pd-hero-copy h1 {
+  line-height: 1.45 !important;
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 html[dir='rtl'] .sd-hero-copy h1 span,

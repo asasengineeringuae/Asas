@@ -65,6 +65,16 @@
     "descriptionAr": "فلل خاصة وسكنية وقصور ومجمعات متعددة الوحدات مع تنسيق المداخل والمواقف والخدمات."
   },
   {
+    "id": "hospitality",
+    "status": "published",
+    "slug": "hospitality",
+    "title": "Hospitality",
+    "titleAr": "الضيافة",
+    "projectCategory": "hospitality",
+    "description": "Hotels and hospitality facilities with coordinated architecture, structure and MEP design.",
+    "descriptionAr": "فنادق ومرافق ضيافة بتصميم معماري وإنشائي وكهروميكانيكي منسق."
+  },
+  {
     "id": "interior-hospitality-retail",
     "status": "published",
     "slug": "interior-hospitality-retail",

@@ -108,10 +108,18 @@ export default async function Project({params}) {
 
   const linkedServices = (Array.isArray(project.services) ? project.services : [])
     .map((item) => serviceMap[item] || {title: item, titleAr: scopeAr[item] || item, slug: item});
-  const services = linkedServices.map((item) => (ar ? item.titleAr || item.title : item.title));
-  const scopeTags = linkedServices.map((item) =>
+  const profileScope = ar
+    ? (Array.isArray(project.scopeOfWorkAr) && project.scopeOfWorkAr.length
+        ? project.scopeOfWorkAr
+        : null)
+    : (Array.isArray(project.scopeOfWork) && project.scopeOfWork.length
+        ? project.scopeOfWork
+        : null);
+  // Prefer profile scope-of-work list when present; fall back to linked CMS services.
+  const services = profileScope || linkedServices.map((item) => (ar ? item.titleAr || item.title : item.title));
+  const scopeTags = (profileScope || linkedServices.map((item) =>
     ar ? scopeTagsAr[item.title] || item.titleAr || item.title : scopeTagsEn[item.title] || item.title,
-  );
+  )).slice(0, 6);
 
   const pageUrl = `https://www.asasengg.ae/${locale}/projects/${project.slug}`;
   const jsonLd = {

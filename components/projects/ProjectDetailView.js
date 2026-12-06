@@ -208,11 +208,13 @@ function extractFacts(project, ar, category, services) {
 
   addDetail(ar ? 'الدور' : 'Role', ar ? 'استشارات هندسية' : 'Engineering consultancy');
 
-  if (services?.length) {
-    addDetail(ar ? 'النطاق' : 'Scope', services.join(ar ? ' · ' : ' · '), true);
-  } else {
+  // Scope list renders separately as bullets when `services` / scopeOfWork is provided.
+  if (!services?.length) {
     const fallback = DEFAULT_SCOPE_BY_CATEGORY[project.category];
     if (fallback) addDetail(ar ? 'النطاق' : 'Scope', ar ? fallback.ar : fallback.en, true);
+  } else if (project.configurationLevels || (typeof project.scope === 'string' && project.scope && !project.scope.includes('·'))) {
+    // Show floor/configuration summary when available (profile configuration_levels).
+    addDetail(ar ? 'التكوين' : 'Configuration', project.configurationLevels || project.scope);
   }
 
   return [...metrics, ...details];
@@ -547,7 +549,7 @@ export default function ProjectDetailView({
                 >
                   <Layers size={14} aria-hidden="true" />
                   <div>
-                    <dt>{ar ? 'النطاق' : 'Scope'}</dt>
+                    <dt>{ar ? 'نطاق العمل' : 'Scope of work'}</dt>
                     <dd>
                       <ul>
                         {services.map((service) => (

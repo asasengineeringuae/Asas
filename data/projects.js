@@ -13,6 +13,7 @@ export const projectCategories = [
   {slug: 'infrastructure', title: 'Infrastructure', titleAr: 'البنية التحتية'},
   {slug: 'mosques', title: 'Mosques', titleAr: 'المساجد'},
   {slug: 'education', title: 'Schools', titleAr: 'المدارس'},
+  {slug: 'hospitality', title: 'Hospitality', titleAr: 'الضيافة'},
   {slug: 'compound-villas', title: 'Compound Villas', titleAr: 'مجمعات الفلل'},
   {slug: 'private-villas', title: 'Private Villas', titleAr: 'الفلل الخاصة'},
   {slug: 'residential-villas', title: 'Residential Villas', titleAr: 'الفلل السكنية'},

@@ -16,7 +16,7 @@
     "locationShortAr": "مدينة خليفة الصناعية، أبوظبي",
     "description": "Concept design for a G+4 labour community in Khalifa Industrial City. Two schemes — The Box Concept and Out of the Box — covering podium retail, labour rooms, site layout and perspectives. Proposal stage; not yet contracted.",
     "descriptionAr": "تصميم مفهوم لمجمع عمال G+4 في مدينة خليفة الصناعية. مقترحان: مفهوم الصندوق وخارج الصندوق، يشمل منصة التجزئة وغرف العمال ومخطط الموقع والمنظورات. مرحلة مقترح ولم يُوقَّع بعد.",
-    "scope": "G+4 concept · KIZAD B",
+    "scope": "G + 4 Floors",
     "services": [
       "architectural-design",
       "civil-structural-engineering",
@@ -105,7 +105,28 @@
         "title": "Labour Community aerial walkthrough",
         "titleAr": "جولة جوية لمجمع العمال"
       }
-    ]
+    ],
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "configurationLevels": "G + 4 Floors",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -118,7 +139,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi",
+    "location": "Khalifa City – Sector SW1",
     "locationAr": "أبوظبي",
     "locationShort": "Abu Dhabi",
     "locationShortAr": "أبوظبي",
@@ -171,7 +192,21 @@
         "title": "Private villa facade walkthrough",
         "titleAr": "جولة واجهة الفيلا الخاصة"
       }
-    ]
+    ],
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -570,9 +605,9 @@
     "locationAr": "الشارقة، النهدة",
     "locationShort": "Al Nahda, Sharjah",
     "locationShortAr": "النهدة، الشارقة",
-    "description": "Four towers consisting of 3 basement levels, 6 podium levels, 6 parking levels and 37 floors. Architectural, civil & structural, MEP, Etisalat, drainage, quantities and specification design.",
+    "description": "A four-tower composition over a shared podium: 3 basement levels, 6 podium parking levels and 37 floors, with architectural, structural and electromechanical design by ASAS.",
     "descriptionAr": "أربعة أبراج تتكون من 3 طوابق سفلية و6 طوابق منصة و6 طوابق مواقف و37 طابقاً. يشمل نطاق العمل التصميم المعماري والإنشائي والكهروميكانيكي والاتصالات والصرف والكميات والمواصفات.",
-    "scope": "3B + 6 podium + 6 parking + 37 floors",
+    "scope": "3B + 6 Podium + 6 Parking + 37 Floors",
     "services": [
       "architectural-design",
       "civil-structural-engineering",
@@ -611,7 +646,27 @@
     "needsOriginalImage": false,
     "featured": true,
     "source": "client-whatsapp-2026-11-02",
-    "displayOrder": 10
+    "displayOrder": 10,
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management"
+    ],
+    "scopeOfWorkAr": [],
+    "configurationLevels": "3B + 6 Podium + 6 Parking + 37 Floors",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -628,9 +683,9 @@
     "locationAr": "أبوظبي، مدينة خليفة، القطاع SW6_01",
     "locationShort": "Khalifa City, Abu Dhabi",
     "locationShortAr": "مدينة خليفة، أبوظبي",
-    "description": "Ground + mezzanine + 7 typical floors in Khalifa City",
+    "description": "A residential development comprising ground floor, mezzanine and seven typical floors.",
     "descriptionAr": "طابق أرضي + ميزانين + 7 طوابق متكررة في مدينة خليفة، القطاع.",
-    "scope": "G + M + 7",
+    "scope": "G + M + 7 Floors",
     "services": [
       "architectural-design",
       "civil-structural-engineering",
@@ -649,7 +704,8 @@
       "portfolio": "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-01.jpg",
       "mobile": "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-01.jpg",
       "gallery": [
-        "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-01.jpg"
+        "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-01.jpg",
+        "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-02.jpg"
       ]
     },
     "visual": {
@@ -658,14 +714,32 @@
       "classification": "PROJECT_PHOTO"
     },
     "images": [
-      "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-01.jpg"
+      "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-01.jpg",
+      "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-02.jpg"
     ],
     "gallery": [
-      "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-01.jpg"
+      "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-01.jpg",
+      "/assets/asas/projects-client/building-khalifa-sw6-01/building-khalifa-sw6-01-02.jpg"
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Design",
+      "3D Modeling (BIM)",
+      "MEP Engineering",
+      "Telecommunications Design",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Quantity Surveying & Cost Services",
+      "Project Management"
+    ],
+    "scopeOfWorkAr": [],
+    "configurationLevels": "G + M + 7 Floors",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -682,9 +756,9 @@
     "locationAr": "جزيرة أبوظبي، القطاع W1_18، قطعة 22",
     "locationShort": "Abu Dhabi Island",
     "locationShortAr": "جزيرة أبوظبي",
-    "description": "Buildings of G+6 typical + roof, Abu Dhabi Island.",
+    "description": "A mixed-use building comprising ground floor, six typical floors and roof, combining commercial and residential spaces with a modern design and integrated engineering solutions. | DESIGN APPROACH: The design focuses on efficient floor plates, clear vertical circulation and integrated MEP systems, delivering a buildable and cost-effective solution. | PROJECT DELIVERY: Built delivery is supported by cross-discipline coordination before issuance, and tender-ready documentation that meets the project requirements.",
     "descriptionAr": "مبانٍ أرضي + 6 طوابق متكررة + سطح، القطاع، جزيرة أبوظبي.",
-    "scope": "G+6+R",
+    "scope": "G + 6 Floors + Roof",
     "services": [
       "architectural-design",
       "civil-structural-engineering",
@@ -719,7 +793,22 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Design",
+      "3D Modeling (BIM)",
+      "MEP Engineering",
+      "Water Supply Design",
+      "HVAC Design",
+      "Electrical Design",
+      "Drainage Design",
+      "Quantity Surveying & Cost Services",
+      "Technical Specifications"
+    ],
+    "scopeOfWorkAr": [],
+    "configurationLevels": "G + 6 Floors + Roof",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -781,16 +870,16 @@
     "slug": "building-khalifa-sec-c16",
     "title": "Building — Khalifa City SEC",
     "titleAr": "مبنى — مدينة خليفة SEC",
-    "category": "buildings",
-    "sector": "buildings",
+    "category": "towers",
+    "sector": "towers",
     "sectors": [
-      "commercial-residential-buildings"
+      "towers-high-rise"
     ],
     "location": "Khalifa City, Sector SEC, Plot C16",
     "locationAr": "مدينة خليفة، القطاع SEC، قطعة C16",
     "locationShort": "Khalifa City, Abu Dhabi",
     "locationShortAr": "مدينة خليفة، أبوظبي",
-    "description": "Building of 3 basement levels, ground, mezzanine and 7 floors on",
+    "description": "A mixed-use development combining modern architecture and functional design, delivering integrated residential, commercial and service spaces.",
     "descriptionAr": "مبنى 3 طوابق سفلية + أرضي + ميزانين + 7 طوابق على القطعة، القطاع.",
     "scope": "3B + G + M + 7",
     "services": [
@@ -830,7 +919,23 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "3D Modeling",
+      "MEP Engineering",
+      "Telecommunications Design",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Quantity Surveying",
+      "Technical Specifications"
+    ],
+    "scopeOfWorkAr": [],
+    "configurationLevels": "3B + G + M + 7",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -847,9 +952,9 @@
     "locationAr": "مدينة محمد بن زايد، مصفح ME10، قطعة 84",
     "locationShort": "Mohammed Bin Zayed City",
     "locationShortAr": "مدينة محمد بن زايد",
-    "description": "Ground + mezzanine + 7 floors, Musaffah / Mohammed Bin Zayed City.",
+    "description": "A mixed-use development comprising ground floor, mezzanine and seven typical floors, combining commercial and residential spaces with a modern design and integrated engineering solutions.",
     "descriptionAr": "أرضي + ميزانين + 7 طوابق، القطاع، مصفح / مدينة محمد بن زايد.",
-    "scope": "G + M + 7",
+    "scope": "G + M + 7 Floors",
     "services": [
       "architectural-design",
       "civil-structural-engineering",
@@ -887,7 +992,24 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Design",
+      "3D Modeling (BIM)",
+      "MEP Engineering",
+      "Telecommunications Design",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Quantity Surveying & Cost Services",
+      "Project Management",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "configurationLevels": "G + M + 7 Floors",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -904,9 +1026,9 @@
     "locationAr": "مدينة محمد بن زايد، القطاع ME10، قطعة 174",
     "locationShort": "Mohammed Bin Zayed City",
     "locationShortAr": "مدينة محمد بن زايد",
-    "description": "Ground + mezzanine + 7 floors on",
+    "description": "A mixed-use building comprising ground floor, mezzanine and seven typical floors, combining commercial and residential spaces. | DESIGN APPROACH: The design focuses on efficient floor plates, clear vertical circulation and integrated MEP systems, delivering a buildable and cost-effective solution. | PROJECT DELIVERY: Built delivery is supported by cross-discipline coordination before issuance, and tender-ready documentation, followed by construction supervision to ensure compliance with the project requirements.",
     "descriptionAr": "أرضي + ميزانين + 7 طوابق، القطاع.",
-    "scope": "G + M + 7",
+    "scope": "G + M + 7 Floors",
     "services": [
       "architectural-design",
       "civil-structural-engineering",
@@ -941,7 +1063,23 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Design",
+      "3D Modeling (BIM)",
+      "MEP Engineering",
+      "Water Supply Design",
+      "HVAC Design",
+      "Electrical Design",
+      "Drainage Design",
+      "Quantity Surveying & Cost Services",
+      "Technical Specifications",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "configurationLevels": "G + M + 7 Floors",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -954,7 +1092,7 @@
     "sectors": [
       "commercial-residential-buildings"
     ],
-    "location": "Khalifa City, Sector SE38",
+    "location": "Madinat Zayed - Nakheel Alghabat - Plot: C1",
     "locationAr": "مدينة خليفة، القطاع SE38",
     "locationShort": "Khalifa City, Abu Dhabi",
     "locationShortAr": "مدينة خليفة، أبوظبي",
@@ -995,7 +1133,27 @@
     ],
     "needsOriginalImage": false,
     "featured": true,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1003,16 +1161,16 @@
     "slug": "marine-complex-alaliah-island",
     "title": "Marine Complex — Alaliah Island",
     "titleAr": "مجمع بحري — جزيرة العالية",
-    "category": "buildings",
-    "sector": "buildings",
+    "category": "industrial",
+    "sector": "industrial",
     "sectors": [
-      "commercial-residential-buildings"
+      "industrial-showrooms"
     ],
     "location": "Alaliah Island, Abu Dhabi",
     "locationAr": "جزيرة العالية، أبوظبي",
     "locationShort": "Alaliah Island",
     "locationShortAr": "جزيرة العالية",
-    "description": "Marine complex on Alaliah Island. Full design package: architecture, civil & structural, 3D, electrical, water, AC, Etisalat, drainage, quantities and specification.",
+    "description": "A marine complex delivered with a full design package covering architecture, civil & structural engineering, 3D modeling, electrical, water supply, air conditioning, telecommunications, drainage, quantities and specifications.",
     "descriptionAr": "مجمع بحري في جزيرة العالية. حزمة تصميم كاملة: معماري وإنشائي و3D وكهرباء ومياه وتكييف واتصالات وصرف وكميات ومواصفات.",
     "scope": "Design package",
     "services": [
@@ -1049,7 +1207,8 @@
     ],
     "needsOriginalImage": false,
     "featured": true,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1057,18 +1216,18 @@
     "slug": "hotel-abu-dhabi-island-e10",
     "title": "Hotel — Abu Dhabi Island",
     "titleAr": "فندق — جزيرة أبوظبي",
-    "category": "towers",
-    "sector": "towers",
+    "category": "hospitality",
+    "sector": "hospitality",
     "sectors": [
-      "towers-high-rise"
+      "hospitality"
     ],
     "location": "Abu Dhabi Island, Sector E10",
     "locationAr": "جزيرة أبوظبي، القطاع E10",
     "locationShort": "Abu Dhabi Island",
     "locationShortAr": "جزيرة أبوظبي",
-    "description": "Hotel on Abu Dhabi Island, Design: architecture, civil & structural, 3D, electrical, water supply, AC, Etisalat, drainage, quantities and specification.",
+    "description": "A high-rise hotel tower with a contemporary façade, landscaped forecourt and arrival drop-off, designed to deliver a welcoming guest experience with efficient hospitality facilities and integrated engineering solutions.",
     "descriptionAr": "فندق في جزيرة أبوظبي، القطاع. التصميم: معماري وإنشائي و3D وكهرباء ومياه وتكييف واتصالات وصرف وكميات ومواصفات.",
-    "scope": "Design package",
+    "scope": "[G + __ Floors - to be confirmed by client]",
     "services": [
       "architectural-design",
       "civil-structural-engineering",
@@ -1106,7 +1265,27 @@
     ],
     "needsOriginalImage": false,
     "featured": true,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management"
+    ],
+    "scopeOfWorkAr": [],
+    "configurationLevels": "[G + __ Floors - to be confirmed by client]",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1119,11 +1298,11 @@
     "sectors": [
       "industrial-showrooms"
     ],
-    "location": "Musaffah Industrial, Sector M42, Plots 4 & 6",
+    "location": "Abu Dhabi - Musaffah Industrial, Sector M42",
     "locationAr": "مصفح الصناعية، القطاع M42، قطعتا 4 و 6",
     "locationShort": "Musaffah, Abu Dhabi",
     "locationShortAr": "مصفح، أبوظبي",
-    "description": "Showroom in Musaffah industrial area, plots 4 and 6.",
+    "description": "A multi-storey showroom building with a contemporary curved glass façade, combining display areas and offices with clear circulation and integrated engineering systems.",
     "descriptionAr": "صالة عرض في منطقة مصفح الصناعية، القطعتان 4 و 6.",
     "scope": "Plots 4 & 6",
     "services": [
@@ -1160,7 +1339,27 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1173,11 +1372,11 @@
     "sectors": [
       "industrial-showrooms"
     ],
-    "location": "Musaffah Industrial, Sector M38, Plot 15",
+    "location": "Abu Dhabi - Musaffah Industrial, Sector M38",
     "locationAr": "مصفح الصناعية، القطاع M38، قطعة 15",
     "locationShort": "Musaffah, Abu Dhabi",
     "locationShortAr": "مصفح، أبوظبي",
-    "description": "Industrial facility, Musaffah Industrial.",
+    "description": "A two-storey industrial building with a continuous arcaded façade along the street frontage, planned for efficient circulation, services and day-to-day operations.",
     "descriptionAr": "منشأة صناعية، مصفح الصناعية.",
     "scope": "",
     "services": [
@@ -1214,7 +1413,27 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1231,7 +1450,7 @@
     "locationAr": "مجمع طوزن الصناعي، مدينة خليفة الصناعية",
     "locationShort": "Khalifa Industrial City",
     "locationShortAr": "مدينة خليفة الصناعية",
-    "description": "Industrial facility at Tawazun Industrial Park in Khalifa Industrial City.",
+    "description": "A large industrial development of warehouse and workshop units with a continuous street frontage, internal service roads and loading areas, planned for efficient logistics and day-to-day operations.",
     "descriptionAr": "منشأة صناعية في مجمع طوزن الصناعي بمدينة خليفة الصناعية.",
     "scope": "Tawazun Industrial Park",
     "services": [
@@ -1271,7 +1490,26 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1288,7 +1526,7 @@
     "locationAr": "مصفح الصناعية، القطاع M20، قطعة 29",
     "locationShort": "Musaffah, Abu Dhabi",
     "locationShortAr": "مصفح، أبوظبي",
-    "description": "Shops, offices and stores, Musaffah Industrial.",
+    "description": "A commercial and storage building with retail shops and stores on the ground floor, offices on the first floor and a warehouse at the rear of the plot.",
     "descriptionAr": "محلات ومكاتب ومخازن، مصفح الصناعية.",
     "scope": "",
     "services": [
@@ -1328,7 +1566,27 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1341,11 +1599,11 @@
     "sectors": [
       "industrial-showrooms"
     ],
-    "location": "Musaffah Industrial, Sector M15, Plot 6",
+    "location": "Abu Dhabi - Musaffah Industrial, Sector M15",
     "locationAr": "مصفح الصناعية، القطاع M15، قطعة 6",
     "locationShort": "Musaffah, Abu Dhabi",
     "locationShortAr": "مصفح، أبوظبي",
-    "description": "Industrial facility, Musaffah Industrial.",
+    "description": "An industrial facility where span, loading, access and services are treated as one integrated system, keeping production flow and maintenance routes practical on site.",
     "descriptionAr": "منشأة صناعية، مصفح الصناعية.",
     "scope": "",
     "services": [
@@ -1385,7 +1643,8 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1402,9 +1661,9 @@
     "locationAr": "مدينة خليفة، القطاع MSH36، قطعة C91",
     "locationShort": "Khalifa City, Abu Dhabi",
     "locationShortAr": "مدينة خليفة، أبوظبي",
-    "description": "Buildings of 3 basement levels, ground, mezzanine and 4 floors on",
+    "description": "ASAS provides architectural, structural, civil and electromechanical design, quantities and cost services, project management and construction supervision. | PROJECT DELIVERY: Drawings, specifications and bills of quantities are checked across disciplines before issue.",
     "descriptionAr": "مبانٍ 3 طوابق سفلية + أرضي + ميزانين + 4 طوابق على القطعة، القطاع.",
-    "scope": "3B + G + M + 4",
+    "scope": "3B + G + M + 4 Floors",
     "services": [
       "architectural-design",
       "civil-structural-engineering",
@@ -1424,7 +1683,8 @@
       "mobile": "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-02.jpg",
       "gallery": [
         "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-01.jpg",
-        "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-02.jpg"
+        "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-02.jpg",
+        "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-03.jpg"
       ]
     },
     "visual": {
@@ -1434,15 +1694,33 @@
     },
     "images": [
       "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-01.jpg",
-      "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-02.jpg"
+      "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-02.jpg",
+      "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-03.jpg"
     ],
     "gallery": [
       "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-01.jpg",
-      "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-02.jpg"
+      "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-02.jpg",
+      "/assets/asas/projects-client/buildings-khalifa-msh36-c91/buildings-khalifa-msh36-c91-03.jpg"
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "Telecommunications Design",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Quantity Surveying & Cost Services",
+      "Project Management",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "configurationLevels": "3B + G + M + 4 Floors",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1563,11 +1841,11 @@
     "sectors": [
       "commercial-residential-buildings"
     ],
-    "location": "Madinat Zayed, Nakheel Alghabat, Plot C1",
+    "location": "Madinat Zayed - Nakheel Alghabat",
     "locationAr": "مدينة زايد، نخيل الغابات، قطعة C1",
     "locationShort": "Madinat Zayed, Abu Dhabi",
     "locationShortAr": "مدينة زايد، أبوظبي",
-    "description": "Commercial building Nakheel Alghabat, Madinat Zayed. Design package plus construction supervision: site staff, ADM inspection, quality/NCRs, payments and maintenance follow-up.",
+    "description": "A large-scale commercial development comprising a supermarket and rows of retail shops, arranged around internal roads, landscaped areas and ample parking to create an integrated neighbourhood shopping destination.",
     "descriptionAr": "مبنى تجاري على القطعة، نخيل الغابات، مدينة زايد. حزمة تصميم مع إشراف تنفيذ: طاقم موقع، تفتيش البلدية، الجودة والملاحظات، المستخلصات ومتابعة فترة الصيانة.",
     "scope": "Design + supervision",
     "services": [
@@ -1609,7 +1887,26 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1622,11 +1919,11 @@
     "sectors": [
       "industrial-showrooms"
     ],
-    "location": "Musaffah Industrial, Sector M42, Plot 121",
+    "location": "Abu Dhabi - Musaffah Industrial, Sector M42",
     "locationAr": "مصفح الصناعية، القطاع M42، قطعة 121",
     "locationShort": "Musaffah, Abu Dhabi",
     "locationShortAr": "مصفح، أبوظبي",
-    "description": "Industrial facility, Musaffah Industrial.",
+    "description": "Twin industrial warehouse buildings with pitched roofs, generous loading yards and direct truck access, designed for flexible storage and light-industrial use.",
     "descriptionAr": "منشأة صناعية، مصفح الصناعية.",
     "scope": "",
     "services": [
@@ -1663,7 +1960,8 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1680,7 +1978,7 @@
     "locationAr": "مدينة الشامخة، القطاع SH9",
     "locationShort": "Al Shamkha, Abu Dhabi",
     "locationShortAr": "الشامخة، أبوظبي",
-    "description": "Mosque in Al Shamkha, Design includes architecture, civil & structural, 3D, electrical, water, AC, civil defence, Etisalat, drainage, CCTV, quantities and specification.",
+    "description": "Mosque design including architecture, civil & structural engineering, 3D modeling, electrical, water supply, air conditioning, civil defence, telecommunications, drainage, CCTV, quantities and specifications.",
     "descriptionAr": "مسجد في الشامخة، القطاع. التصميم يشمل المعماري والإنشائي و3D والكهرباء والمياه والتكييف والدفاع المدني والاتصالات والصرف والكاميرات والكميات والمواصفات.",
     "scope": "Design + civil defence + CCTV",
     "services": [
@@ -1724,7 +2022,26 @@
     ],
     "needsOriginalImage": false,
     "featured": true,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1741,7 +2058,7 @@
     "locationAr": "مدينة محمد بن زايد، أبوظبي",
     "locationShort": "Mohammed Bin Zayed City",
     "locationShortAr": "مدينة محمد بن زايد",
-    "description": "Mosque in Mohammed Bin Zayed City. Design includes architecture, civil & structural, 3D, electrical, water, AC, civil defence, Etisalat, drainage, CCTV, quantities and specification.",
+    "description": "Mosque design including architecture, civil & structural engineering, 3D modeling, electrical, water supply, air conditioning, civil defence, telecommunications, drainage, CCTV, quantities and specifications.",
     "descriptionAr": "مسجد في مدينة محمد بن زايد. التصميم يشمل المعماري والإنشائي و3D والكهرباء والمياه والتكييف والدفاع المدني والاتصالات والصرف والكاميرات والكميات والمواصفات.",
     "scope": "Design + civil defence + CCTV",
     "services": [
@@ -1782,7 +2099,26 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-02"
+    "source": "client-whatsapp-2026-11-02",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Engineering",
+      "MEP Engineering",
+      "3D Modeling",
+      "Fire & Life Safety – Civil Defence",
+      "Sustainability & Estidama",
+      "Telecommunications Design",
+      "Roads & Traffic Engineering",
+      "Infrastructure Design",
+      "Landscape Design",
+      "Quantity Surveying & Cost Estimation",
+      "Technical Specifications",
+      "Authority Approvals & Permitting",
+      "Tender Documentation",
+      "Project Management"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1795,7 +2131,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Khalifa City, Sector SW15, Plot 32B",
+    "location": "Khalifa City – Sector SW15",
     "locationAr": "أبوظبي، مدينة خليفة، القطاع SW15، القطعة 32B",
     "locationShort": "Khalifa City, Abu Dhabi",
     "locationShortAr": "مدينة خليفة، أبوظبي",
@@ -1840,7 +2176,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-03"
+    "source": "client-whatsapp-2026-11-03",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1853,7 +2203,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi Island, Sector E41, Plot 3",
+    "location": "Abu Dhabi Island – Sector E41",
     "locationAr": "جزيرة أبوظبي، القطاع E41، القطعة 3",
     "locationShort": "Abu Dhabi Island",
     "locationShortAr": "جزيرة أبوظبي",
@@ -1895,7 +2245,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-03"
+    "source": "client-whatsapp-2026-11-03",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -1908,7 +2272,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Bani Yas, Sector EB9, Plot 99",
+    "location": "Abu Dhabi – Bani Yas – Sector EB9",
     "locationAr": "أبوظبي، بني ياس، القطاع EB9، القطعة 99",
     "locationShort": "Bani Yas, Abu Dhabi",
     "locationShortAr": "بني ياس، أبوظبي",
@@ -1953,7 +2317,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-03"
+    "source": "client-whatsapp-2026-11-03",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2010,7 +2388,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-03"
+    "source": "client-whatsapp-2026-11-03",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2023,7 +2415,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Khalifa City, Sector SE6, Plot 38",
+    "location": "Khalifa City – Sector SE6",
     "locationAr": "أبوظبي، مدينة خليفة، القطاع SE6، القطعة 38",
     "locationShort": "Khalifa City, Abu Dhabi",
     "locationShortAr": "مدينة خليفة، أبوظبي",
@@ -2068,7 +2460,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-03"
+    "source": "client-whatsapp-2026-11-03",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2081,7 +2487,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Mohammed Bin Zayed City, Sector Z24, Plot 238",
+    "location": "Mohamed Bin Zayed City – Sector Z24",
     "locationAr": "أبوظبي، مدينة محمد بن زايد، القطاع Z24، القطعة 238",
     "locationShort": "MBZ City, Abu Dhabi",
     "locationShortAr": "مدينة محمد بن زايد، أبوظبي",
@@ -2129,7 +2535,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-03"
+    "source": "client-whatsapp-2026-11-03",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2142,7 +2561,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Mohammed Bin Zayed City, Sector Z30, Plot 23",
+    "location": "Mohamed Bin Zayed City – Sector Z30",
     "locationAr": "أبوظبي، مدينة محمد بن زايد، القطاع Z30، القطعة 23",
     "locationShort": "MBZ City, Abu Dhabi",
     "locationShortAr": "مدينة محمد بن زايد، أبوظبي",
@@ -2190,7 +2609,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-03"
+    "source": "client-whatsapp-2026-11-03",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2203,7 +2635,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD19, Plot 35",
+    "location": "Abu Dhabi – Madinat Al Riyadh – Sector RD19",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD19، القطعة 35",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -2245,7 +2677,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-03"
+    "source": "client-whatsapp-2026-11-03",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2258,7 +2703,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Khalifa City, Sector SE45, Plot 115",
+    "location": "Khalifa City – Sector SE45 – Plot 115",
     "locationAr": "أبوظبي، مدينة خليفة، القطاع SE45، القطعة 115",
     "locationShort": "Khalifa City, Abu Dhabi",
     "locationShortAr": "مدينة خليفة، أبوظبي",
@@ -2303,7 +2748,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-04"
+    "source": "client-whatsapp-2026-11-04",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Civil & Structural Design",
+      "3D Modeling",
+      "Electrical Design",
+      "Water Supply Design",
+      "AC Design",
+      "Etisalat (Telecom) Design",
+      "Drainage Design",
+      "Quantity Surveying & Specifications",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2316,7 +2775,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Mohammed Bin Zayed City, Sector ME5, Plot 73",
+    "location": "Mohamed Bin Zayed City – Sector ME5",
     "locationAr": "أبوظبي، مدينة محمد بن زايد، القطاع ME5، القطعة 73",
     "locationShort": "MBZ City, Abu Dhabi",
     "locationShortAr": "مدينة محمد بن زايد، أبوظبي",
@@ -2364,7 +2823,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-04"
+    "source": "client-whatsapp-2026-11-04",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2377,7 +2849,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD26, Plot 134",
+    "location": "Madinat Al Riyadh – Sector RD26",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD26، القطعة 134",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -2431,7 +2903,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-04"
+    "source": "client-whatsapp-2026-11-04",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2444,7 +2929,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD32, Plot 432",
+    "location": "Madinat Al Riyadh – Sector RD32",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD32، القطعة 432",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -2489,7 +2974,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-04"
+    "source": "client-whatsapp-2026-11-04",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2502,7 +3000,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Al Shawamekh City, Sector SHM7, Plot 226",
+    "location": "Al Shawamekh City – Sector SHM7",
     "locationAr": "أبوظبي، الشوامخ، القطاع SHM7، القطعة 226",
     "locationShort": "Al Shawamekh, Abu Dhabi",
     "locationShortAr": "الشوامخ، أبوظبي",
@@ -2547,7 +3045,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-04"
+    "source": "client-whatsapp-2026-11-04",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2618,7 +3129,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD16, Plot 25",
+    "location": "Madinat Al Riyadh – Sector RD16",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD16، القطعة 25",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -2669,7 +3180,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-04"
+    "source": "client-whatsapp-2026-11-04",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2682,7 +3206,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD17, Plot 926",
+    "location": "Madinat Al Riyadh – Sector RD17",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD17، القطعة 926",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -2733,7 +3257,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-04"
+    "source": "client-whatsapp-2026-11-04",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2746,7 +3283,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD30",
+    "location": "Madinat Al Riyadh – Sector RD30",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD30",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -2797,7 +3334,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-04"
+    "source": "client-whatsapp-2026-11-04",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2810,7 +3360,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Zayed City, Sector MZ1, Plot 124",
+    "location": "Zayed City – Sector MZ1",
     "locationAr": "أبوظبي، مدينة زايد، القطاع MZ1، القطعة 124",
     "locationShort": "Zayed City, Abu Dhabi",
     "locationShortAr": "مدينة زايد، أبوظبي",
@@ -2855,7 +3405,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-04"
+    "source": "client-whatsapp-2026-11-04",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2868,7 +3431,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD26",
+    "location": "Madinat Al Riyadh – Sector RD26",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD26",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -2913,7 +3476,20 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-04"
+    "source": "client-whatsapp-2026-11-04",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2926,7 +3502,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Al Khatim North, Plot FRM26",
+    "location": "Al Khatim – Al Khatim North",
     "locationAr": "أبوظبي، الخاتم الشمالي، القطعة FRM26",
     "locationShort": "Al Khatim, Abu Dhabi",
     "locationShortAr": "الخاتم، أبوظبي",
@@ -2974,7 +3550,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -2987,7 +3577,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Al Mushrif, Sector W52",
+    "location": "Al Mushrif – Sector W52",
     "locationAr": "أبوظبي، المشرف، القطاع W52",
     "locationShort": "Al Mushrif, Abu Dhabi",
     "locationShortAr": "المشرف، أبوظبي",
@@ -3032,7 +3622,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3045,7 +3649,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD29",
+    "location": "Madinat Al Riyadh – Sector RD29",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD29",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -3090,7 +3694,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3103,7 +3721,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Al Shawamekh, Sector SHM7",
+    "location": "Al Shawamekh – Sector SHM7",
     "locationAr": "أبوظبي، الشوامخ، القطاع SHM7",
     "locationShort": "Al Shawamekh, Abu Dhabi",
     "locationShortAr": "الشوامخ، أبوظبي",
@@ -3148,7 +3766,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3161,7 +3793,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Mohammed Bin Zayed City, Sector Z36_01, Plot 17",
+    "location": "Mohamed Bin Zayed City – Sector Z36_01",
     "locationAr": "أبوظبي، مدينة محمد بن زايد، القطاع Z36_01، القطعة 17",
     "locationShort": "MBZ City, Abu Dhabi",
     "locationShortAr": "مدينة محمد بن زايد، أبوظبي",
@@ -3206,7 +3838,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3219,7 +3865,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Mohammed Bin Zayed City, Sector ME3, Plot 28",
+    "location": "Mohamed Bin Zayed City – Sector ME3",
     "locationAr": "أبوظبي، مدينة محمد بن زايد، القطاع ME3، القطعة 28",
     "locationShort": "MBZ City, Abu Dhabi",
     "locationShortAr": "مدينة محمد بن زايد، أبوظبي",
@@ -3264,7 +3910,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "draft",
@@ -3338,7 +3998,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD131, Plot 25",
+    "location": "Madinat Al Riyadh – Sector RD131",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD131، القطعة 25",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -3389,7 +4049,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3402,7 +4076,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Mohammed Bin Zayed City, Sector Z2, Plot 42A",
+    "location": "Mohamed Bin Zayed City – Sector Z2",
     "locationAr": "أبوظبي، مدينة محمد بن زايد، القطاع Z2، القطعة 42A",
     "locationShort": "MBZ City, Abu Dhabi",
     "locationShortAr": "مدينة محمد بن زايد، أبوظبي",
@@ -3453,7 +4127,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3584,7 +4272,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3597,7 +4299,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD79, Plot 13",
+    "location": "Madinat Al Riyadh – Sector RD79",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD79، القطعة 13",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -3657,7 +4359,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3670,7 +4386,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Al Samha East, Plot 400",
+    "location": "Al Samha – Al Samha East",
     "locationAr": "أبوظبي، السمحة شرق، القطعة 400",
     "locationShort": "Al Samha, Abu Dhabi",
     "locationShortAr": "السمحة، أبوظبي",
@@ -3718,7 +4434,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3731,7 +4461,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Al Bahia New, Plot 858",
+    "location": "Al Bahya – Al Bahyah New",
     "locationAr": "أبوظبي، الباهية الجديدة، القطعة 858",
     "locationShort": "Al Bahia, Abu Dhabi",
     "locationShortAr": "الباهية، أبوظبي",
@@ -3776,7 +4506,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3789,7 +4533,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD61, Plot 131",
+    "location": "Madinat Al Riyadh – Sector RD61",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD61، القطعة 131",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -3840,7 +4584,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3853,7 +4611,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Al Shawamekh, Sector SHM12, Plot 108",
+    "location": "Al Shawamekh – Sector SHM12",
     "locationAr": "أبوظبي، الشوامخ، القطاع SHM12، القطعة 108",
     "locationShort": "Al Shawamekh, Abu Dhabi",
     "locationShortAr": "الشوامخ، أبوظبي",
@@ -3901,7 +4659,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -3981,7 +4753,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Al Shawamekh, Sector SHM12, Plot 85",
+    "location": "Al Shawamekh – Sector SHM12",
     "locationAr": "أبوظبي، الشوامخ، القطاع SHM12، القطعة 85",
     "locationShort": "Al Shawamekh, Abu Dhabi",
     "locationShortAr": "الشوامخ، أبوظبي",
@@ -4029,7 +4801,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -4042,7 +4828,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Madinat Al Riyadh, Sector RD24, Plot 53",
+    "location": "Madinat Al Riyadh – Sector RD24",
     "locationAr": "أبوظبي، مدينة الرياض، القطاع RD24، القطعة 53",
     "locationShort": "Madinat Al Riyadh, Abu Dhabi",
     "locationShortAr": "مدينة الرياض، أبوظبي",
@@ -4093,7 +4879,21 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
   },
   {
     "status": "published",
@@ -4106,7 +4906,7 @@
     "sectors": [
       "villas-compounds-palaces"
     ],
-    "location": "Abu Dhabi, Al Shawamekh, Sector SHM7, Plot 150",
+    "location": "Al Shawamekh – Sector SHM7",
     "locationAr": "أبوظبي، الشوامخ، القطاع SHM7، القطعة 150",
     "locationShort": "Al Shawamekh, Abu Dhabi",
     "locationShortAr": "الشوامخ، أبوظبي",
@@ -4157,6 +4957,478 @@
     ],
     "needsOriginalImage": false,
     "featured": false,
-    "source": "client-whatsapp-2026-11-06"
+    "source": "client-whatsapp-2026-11-06",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "updatedAt": "2026-12-06T18:55:43.097Z"
+  },
+  {
+    "id": "prj_f33a386e1602",
+    "slug": "culture-private-school",
+    "status": "published",
+    "featured": false,
+    "displayOrder": 20,
+    "title": "Culture Private School",
+    "titleAr": "",
+    "location": "missing in profile",
+    "locationAr": "",
+    "locationShort": "missing in profile",
+    "locationShortAr": "",
+    "description": "",
+    "descriptionAr": "",
+    "scope": "",
+    "configurationLevels": "",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation"
+    ],
+    "scopeOfWorkAr": [],
+    "services": [],
+    "sector": "education",
+    "sectors": [
+      "education"
+    ],
+    "category": "education",
+    "kind": "built",
+    "source": "company-profile-2026-12-06",
+    "images": [
+      "/assets/asas/projects-client/culture-private-school/culture-private-school-01.jpg"
+    ],
+    "gallery": [
+      "/assets/asas/projects-client/culture-private-school/culture-private-school-01.jpg"
+    ],
+    "createdAt": "2026-12-06T18:55:43.097Z",
+    "updatedAt": "2026-12-06T18:55:43.097Z",
+    "image": "/assets/asas/projects-client/culture-private-school/culture-private-school-01.jpg",
+    "visual": {
+      "src": "/assets/asas/projects-client/culture-private-school/culture-private-school-01.jpg",
+      "crop": "50% 40%",
+      "classification": "PROJECT_PHOTO"
+    },
+    "imageAsset": {
+      "id": "culture-private-school",
+      "classification": "PROJECT_PHOTO",
+      "qualityTier": "A_PROJECT_HERO",
+      "status": "APPROVED_FOR_CARDS",
+      "card": "/assets/asas/projects-client/culture-private-school/culture-private-school-01.jpg",
+      "portfolio": "/assets/asas/projects-client/culture-private-school/culture-private-school-01.jpg",
+      "mobile": "/assets/asas/projects-client/culture-private-school/culture-private-school-01.jpg",
+      "gallery": [
+        "/assets/asas/projects-client/culture-private-school/culture-private-school-01.jpg"
+      ]
+    }
+  },
+  {
+    "id": "prj_f4b90a21ca71",
+    "slug": "emirates-private-school",
+    "status": "published",
+    "featured": false,
+    "displayOrder": 30,
+    "title": "Emirates Private School",
+    "titleAr": "",
+    "location": "missing in profile",
+    "locationAr": "",
+    "locationShort": "missing in profile",
+    "locationShortAr": "",
+    "description": "",
+    "descriptionAr": "",
+    "scope": "",
+    "configurationLevels": "",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation"
+    ],
+    "scopeOfWorkAr": [],
+    "services": [],
+    "sector": "education",
+    "sectors": [
+      "education"
+    ],
+    "category": "education",
+    "kind": "built",
+    "source": "company-profile-2026-12-06",
+    "images": [
+      "/assets/asas/projects-client/emirates-private-school/emirates-private-school-01.jpg"
+    ],
+    "gallery": [
+      "/assets/asas/projects-client/emirates-private-school/emirates-private-school-01.jpg"
+    ],
+    "createdAt": "2026-12-06T18:55:43.097Z",
+    "updatedAt": "2026-12-06T18:55:43.097Z",
+    "image": "/assets/asas/projects-client/emirates-private-school/emirates-private-school-01.jpg",
+    "visual": {
+      "src": "/assets/asas/projects-client/emirates-private-school/emirates-private-school-01.jpg",
+      "crop": "50% 40%",
+      "classification": "PROJECT_PHOTO"
+    },
+    "imageAsset": {
+      "id": "emirates-private-school",
+      "classification": "PROJECT_PHOTO",
+      "qualityTier": "A_PROJECT_HERO",
+      "status": "APPROVED_FOR_CARDS",
+      "card": "/assets/asas/projects-client/emirates-private-school/emirates-private-school-01.jpg",
+      "portfolio": "/assets/asas/projects-client/emirates-private-school/emirates-private-school-01.jpg",
+      "mobile": "/assets/asas/projects-client/emirates-private-school/emirates-private-school-01.jpg",
+      "gallery": [
+        "/assets/asas/projects-client/emirates-private-school/emirates-private-school-01.jpg"
+      ]
+    }
+  },
+  {
+    "id": "prj_c412c4d56357",
+    "slug": "infrastructure-works-abu-dhabi-island-c31-c32",
+    "status": "published",
+    "featured": false,
+    "displayOrder": 40,
+    "title": "Infrastructure Works — Abu Dhabi Island, C31_C32",
+    "titleAr": "",
+    "location": "Abu Dhabi Island - C31_C32",
+    "locationAr": "",
+    "locationShort": "Abu Dhabi Island - C31_C32",
+    "locationShortAr": "",
+    "description": "",
+    "descriptionAr": "",
+    "scope": "",
+    "configurationLevels": "",
+    "scopeOfWork": [
+      "Infrastructure Design",
+      "Road Geometry Design",
+      "Road Pavement Design",
+      "Grading Design",
+      "Traffic Signs & Road Markings",
+      "Stormwater Drainage Design",
+      "Street Lighting Design",
+      "Landscape Design",
+      "Utilities Coordination & Protection",
+      "GIS Drawings",
+      "No Objection Certificates (NOCs)",
+      "Infrastructure Approvals (IDAS)",
+      "Town Planning Approvals (TPD)"
+    ],
+    "scopeOfWorkAr": [],
+    "services": [],
+    "sector": "infrastructure",
+    "sectors": [
+      "infrastructure-urban-planning"
+    ],
+    "category": "infrastructure",
+    "kind": "built",
+    "source": "company-profile-2026-12-06",
+    "images": [
+      "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c31-c32/infrastructure-works-abu-dhabi-island-c31-c32-01.jpg"
+    ],
+    "gallery": [
+      "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c31-c32/infrastructure-works-abu-dhabi-island-c31-c32-01.jpg"
+    ],
+    "createdAt": "2026-12-06T18:55:43.097Z",
+    "updatedAt": "2026-12-06T18:55:43.097Z",
+    "image": "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c31-c32/infrastructure-works-abu-dhabi-island-c31-c32-01.jpg",
+    "visual": {
+      "src": "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c31-c32/infrastructure-works-abu-dhabi-island-c31-c32-01.jpg",
+      "crop": "50% 40%",
+      "classification": "PROJECT_PHOTO"
+    },
+    "imageAsset": {
+      "id": "infrastructure-works-abu-dhabi-island-c31-c32",
+      "classification": "PROJECT_PHOTO",
+      "qualityTier": "A_PROJECT_HERO",
+      "status": "APPROVED_FOR_CARDS",
+      "card": "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c31-c32/infrastructure-works-abu-dhabi-island-c31-c32-01.jpg",
+      "portfolio": "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c31-c32/infrastructure-works-abu-dhabi-island-c31-c32-01.jpg",
+      "mobile": "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c31-c32/infrastructure-works-abu-dhabi-island-c31-c32-01.jpg",
+      "gallery": [
+        "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c31-c32/infrastructure-works-abu-dhabi-island-c31-c32-01.jpg"
+      ]
+    }
+  },
+  {
+    "id": "prj_609e2b27a818",
+    "slug": "infrastructure-works-abu-dhabi-island-c61",
+    "status": "published",
+    "featured": false,
+    "displayOrder": 50,
+    "title": "Infrastructure Works — Abu Dhabi Island, C61",
+    "titleAr": "",
+    "location": "Abu Dhabi Island - C61",
+    "locationAr": "",
+    "locationShort": "Abu Dhabi Island - C61",
+    "locationShortAr": "",
+    "description": "",
+    "descriptionAr": "",
+    "scope": "",
+    "configurationLevels": "",
+    "scopeOfWork": [
+      "Infrastructure Design",
+      "Road Geometry Design",
+      "Road Pavement Design",
+      "Grading Design",
+      "Traffic Signs & Road Markings",
+      "Stormwater Drainage Design",
+      "Street Lighting Design",
+      "Landscape Design",
+      "Utilities Coordination & Protection",
+      "GIS Drawings",
+      "No Objection Certificates (NOCs)",
+      "Infrastructure Approvals (IDAS)",
+      "Town Planning Approvals (TPD)"
+    ],
+    "scopeOfWorkAr": [],
+    "services": [],
+    "sector": "infrastructure",
+    "sectors": [
+      "infrastructure-urban-planning"
+    ],
+    "category": "infrastructure",
+    "kind": "built",
+    "source": "company-profile-2026-12-06",
+    "images": [
+      "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c61/infrastructure-works-abu-dhabi-island-c61-01.jpg"
+    ],
+    "gallery": [
+      "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c61/infrastructure-works-abu-dhabi-island-c61-01.jpg"
+    ],
+    "createdAt": "2026-12-06T18:55:43.097Z",
+    "updatedAt": "2026-12-06T18:55:43.097Z",
+    "image": "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c61/infrastructure-works-abu-dhabi-island-c61-01.jpg",
+    "visual": {
+      "src": "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c61/infrastructure-works-abu-dhabi-island-c61-01.jpg",
+      "crop": "50% 40%",
+      "classification": "PROJECT_PHOTO"
+    },
+    "imageAsset": {
+      "id": "infrastructure-works-abu-dhabi-island-c61",
+      "classification": "PROJECT_PHOTO",
+      "qualityTier": "A_PROJECT_HERO",
+      "status": "APPROVED_FOR_CARDS",
+      "card": "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c61/infrastructure-works-abu-dhabi-island-c61-01.jpg",
+      "portfolio": "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c61/infrastructure-works-abu-dhabi-island-c61-01.jpg",
+      "mobile": "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c61/infrastructure-works-abu-dhabi-island-c61-01.jpg",
+      "gallery": [
+        "/assets/asas/projects-client/infrastructure-works-abu-dhabi-island-c61/infrastructure-works-abu-dhabi-island-c61-01.jpg"
+      ]
+    }
+  },
+  {
+    "id": "prj_098261e3b936",
+    "slug": "infrastructure-works-baniyas-wb3-c",
+    "status": "published",
+    "featured": false,
+    "displayOrder": 60,
+    "title": "Infrastructure Works — Baniyas, WB3_C",
+    "titleAr": "",
+    "location": "Baniyas - WB3_C",
+    "locationAr": "",
+    "locationShort": "Baniyas - WB3_C",
+    "locationShortAr": "",
+    "description": "",
+    "descriptionAr": "",
+    "scope": "",
+    "configurationLevels": "",
+    "scopeOfWork": [
+      "Infrastructure Design",
+      "Road Geometry Design",
+      "Road Pavement Design",
+      "Grading Design",
+      "Traffic Signs & Road Markings",
+      "Stormwater Drainage Design",
+      "Street Lighting Design",
+      "Landscape Design",
+      "Utilities Coordination & Protection",
+      "GIS Drawings",
+      "No Objection Certificates (NOCs)",
+      "Infrastructure Approvals (IDAS)",
+      "Town Planning Approvals (TPD)"
+    ],
+    "scopeOfWorkAr": [],
+    "services": [],
+    "sector": "infrastructure",
+    "sectors": [
+      "infrastructure-urban-planning"
+    ],
+    "category": "infrastructure",
+    "kind": "built",
+    "source": "company-profile-2026-12-06",
+    "images": [
+      "/assets/asas/projects-client/infrastructure-works-baniyas-wb3-c/infrastructure-works-baniyas-wb3-c-01.jpg"
+    ],
+    "gallery": [
+      "/assets/asas/projects-client/infrastructure-works-baniyas-wb3-c/infrastructure-works-baniyas-wb3-c-01.jpg"
+    ],
+    "createdAt": "2026-12-06T18:55:43.097Z",
+    "updatedAt": "2026-12-06T18:55:43.097Z",
+    "image": "/assets/asas/projects-client/infrastructure-works-baniyas-wb3-c/infrastructure-works-baniyas-wb3-c-01.jpg",
+    "visual": {
+      "src": "/assets/asas/projects-client/infrastructure-works-baniyas-wb3-c/infrastructure-works-baniyas-wb3-c-01.jpg",
+      "crop": "50% 40%",
+      "classification": "PROJECT_PHOTO"
+    },
+    "imageAsset": {
+      "id": "infrastructure-works-baniyas-wb3-c",
+      "classification": "PROJECT_PHOTO",
+      "qualityTier": "A_PROJECT_HERO",
+      "status": "APPROVED_FOR_CARDS",
+      "card": "/assets/asas/projects-client/infrastructure-works-baniyas-wb3-c/infrastructure-works-baniyas-wb3-c-01.jpg",
+      "portfolio": "/assets/asas/projects-client/infrastructure-works-baniyas-wb3-c/infrastructure-works-baniyas-wb3-c-01.jpg",
+      "mobile": "/assets/asas/projects-client/infrastructure-works-baniyas-wb3-c/infrastructure-works-baniyas-wb3-c-01.jpg",
+      "gallery": [
+        "/assets/asas/projects-client/infrastructure-works-baniyas-wb3-c/infrastructure-works-baniyas-wb3-c-01.jpg"
+      ]
+    }
+  },
+  {
+    "id": "prj_a68321582919",
+    "slug": "infrastructure-works-mbz-z1",
+    "status": "published",
+    "featured": false,
+    "displayOrder": 70,
+    "title": "Infrastructure Works — Mohamed Bin Zayed City, Z1",
+    "titleAr": "",
+    "location": "Mohamed Bin Zayed City - Z1",
+    "locationAr": "",
+    "locationShort": "Mohamed Bin Zayed City - Z1",
+    "locationShortAr": "",
+    "description": "",
+    "descriptionAr": "",
+    "scope": "",
+    "configurationLevels": "",
+    "scopeOfWork": [
+      "Infrastructure Design",
+      "Road Geometry Design",
+      "Road Pavement Design",
+      "Grading Design",
+      "Traffic Signs & Road Markings",
+      "Stormwater Drainage Design",
+      "Street Lighting Design",
+      "Landscape Design",
+      "Utilities Coordination & Protection",
+      "GIS Drawings",
+      "No Objection Certificates (NOCs)",
+      "Infrastructure Approvals (IDAS)",
+      "Town Planning Approvals (TPD)"
+    ],
+    "scopeOfWorkAr": [],
+    "services": [],
+    "sector": "infrastructure",
+    "sectors": [
+      "infrastructure-urban-planning"
+    ],
+    "category": "infrastructure",
+    "kind": "built",
+    "source": "company-profile-2026-12-06",
+    "images": [
+      "/assets/asas/projects-client/infrastructure-works-mbz-z1/infrastructure-works-mbz-z1-01.jpg"
+    ],
+    "gallery": [
+      "/assets/asas/projects-client/infrastructure-works-mbz-z1/infrastructure-works-mbz-z1-01.jpg"
+    ],
+    "createdAt": "2026-12-06T18:55:43.097Z",
+    "updatedAt": "2026-12-06T18:55:43.097Z",
+    "image": "/assets/asas/projects-client/infrastructure-works-mbz-z1/infrastructure-works-mbz-z1-01.jpg",
+    "visual": {
+      "src": "/assets/asas/projects-client/infrastructure-works-mbz-z1/infrastructure-works-mbz-z1-01.jpg",
+      "crop": "50% 40%",
+      "classification": "PROJECT_PHOTO"
+    },
+    "imageAsset": {
+      "id": "infrastructure-works-mbz-z1",
+      "classification": "PROJECT_PHOTO",
+      "qualityTier": "A_PROJECT_HERO",
+      "status": "APPROVED_FOR_CARDS",
+      "card": "/assets/asas/projects-client/infrastructure-works-mbz-z1/infrastructure-works-mbz-z1-01.jpg",
+      "portfolio": "/assets/asas/projects-client/infrastructure-works-mbz-z1/infrastructure-works-mbz-z1-01.jpg",
+      "mobile": "/assets/asas/projects-client/infrastructure-works-mbz-z1/infrastructure-works-mbz-z1-01.jpg",
+      "gallery": [
+        "/assets/asas/projects-client/infrastructure-works-mbz-z1/infrastructure-works-mbz-z1-01.jpg"
+      ]
+    }
+  },
+  {
+    "id": "prj_e72c42db4e6c",
+    "slug": "villa-mbz-me4-plot-tbc",
+    "status": "published",
+    "featured": false,
+    "displayOrder": 80,
+    "title": "Private Residential Villa — Mohamed Bin Zayed City, Sector ME4 (plot not stated in file)",
+    "titleAr": "",
+    "location": "Mohamed Bin Zayed City – Sector ME4",
+    "locationAr": "",
+    "locationShort": "Mohamed Bin Zayed City – Sector ME4",
+    "locationShortAr": "",
+    "description": "",
+    "descriptionAr": "",
+    "scope": "",
+    "configurationLevels": "",
+    "scopeOfWork": [
+      "Architectural Design",
+      "Structural Engineering",
+      "3D Modeling & Architectural Visualization",
+      "Landscape Design",
+      "MEP Engineering",
+      "Electrical Design",
+      "Quantity Surveying & Technical Specifications",
+      "Authority Approvals & Building Permits",
+      "Tender Documentation",
+      "Construction Supervision"
+    ],
+    "scopeOfWorkAr": [],
+    "services": [],
+    "sector": "private-villas",
+    "sectors": [
+      "villas-compounds-palaces"
+    ],
+    "category": "private-villas",
+    "kind": "built",
+    "source": "company-profile-2026-12-06",
+    "images": [
+      "/assets/asas/projects-client/villa-mbz-me4-plot-tbc/villa-mbz-me4-plot-tbc-01.jpg"
+    ],
+    "gallery": [
+      "/assets/asas/projects-client/villa-mbz-me4-plot-tbc/villa-mbz-me4-plot-tbc-01.jpg"
+    ],
+    "createdAt": "2026-12-06T18:55:43.097Z",
+    "updatedAt": "2026-12-06T18:55:43.097Z",
+    "image": "/assets/asas/projects-client/villa-mbz-me4-plot-tbc/villa-mbz-me4-plot-tbc-01.jpg",
+    "visual": {
+      "src": "/assets/asas/projects-client/villa-mbz-me4-plot-tbc/villa-mbz-me4-plot-tbc-01.jpg",
+      "crop": "50% 40%",
+      "classification": "PROJECT_PHOTO"
+    },
+    "imageAsset": {
+      "id": "villa-mbz-me4-plot-tbc",
+      "classification": "PROJECT_PHOTO",
+      "qualityTier": "A_PROJECT_HERO",
+      "status": "APPROVED_FOR_CARDS",
+      "card": "/assets/asas/projects-client/villa-mbz-me4-plot-tbc/villa-mbz-me4-plot-tbc-01.jpg",
+      "portfolio": "/assets/asas/projects-client/villa-mbz-me4-plot-tbc/villa-mbz-me4-plot-tbc-01.jpg",
+      "mobile": "/assets/asas/projects-client/villa-mbz-me4-plot-tbc/villa-mbz-me4-plot-tbc-01.jpg",
+      "gallery": [
+        "/assets/asas/projects-client/villa-mbz-me4-plot-tbc/villa-mbz-me4-plot-tbc-01.jpg"
+      ]
+    }
   }
 ]

@@ -162,6 +162,7 @@ const HIDDEN_NAV_GROUP_IDS = new Set([
   'erp-finance',
   'erp-people',
   'erp-control',
+  'operations',
   'people',
 ]);
 

@@ -30,20 +30,25 @@ const nextConfig = {
     ],
   },
   async redirects() {
+    const builtIn = [
+      // Link-in-bio canonical lives under locale; bare /links was 404 (DEF-006).
+      {source: '/links', destination: '/en/links', permanent: false},
+    ];
     try {
       const file = path.join(process.cwd(), 'content', 'cms', 'redirects.json');
       const raw = readFileSync(file, 'utf8');
       const doc = JSON.parse(raw);
       const items = Array.isArray(doc?.items) ? doc.items : Array.isArray(doc) ? doc : [];
-      return items
+      const fromCms = items
         .filter((item) => item && item.active !== false && item.source && item.destination)
         .map((item) => ({
           source: String(item.source).startsWith('/') ? String(item.source) : `/${item.source}`,
           destination: String(item.destination),
           permanent: String(item.type || '301') === '301',
         }));
+      return [...builtIn, ...fromCms];
     } catch {
-      return [];
+      return builtIn;
     }
   },
 };

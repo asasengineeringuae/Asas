@@ -1,7 +1,6 @@
 'use client';
+
 import {adminText} from '@/lib/admin/translate';
-
-
 import {createContext, useCallback, useContext, useMemo, useState} from 'react';
 import {X} from 'lucide-react';
 
@@ -17,9 +16,9 @@ export function ToastProvider({children}) {
   }, []);
 
   const toast = useCallback(
-    ({title, description, variant = 'info', duration = 4000} = {}) => {
+    ({title, description, variant = 'info', duration = 4000, action} = {}) => {
       const id = ++toastId;
-      setToasts((prev) => [...prev, {id, title, description, variant}]);
+      setToasts((prev) => [...prev, {id, title, description, variant, action}]);
       if (duration > 0) {
         window.setTimeout(() => dismiss(id), duration);
       }
@@ -39,11 +38,23 @@ export function ToastProvider({children}) {
             <div className="cms-toast-body">
               {item.title ? <strong>{adminText(item.title)}</strong> : null}
               {item.description ? <p>{adminText(item.description)}</p> : null}
+              {item.action?.label ? (
+                <button
+                  type="button"
+                  className="cms-toast-action"
+                  onClick={() => {
+                    item.action.onClick?.();
+                    dismiss(item.id);
+                  }}
+                >
+                  {adminText(item.action.label)}
+                </button>
+              ) : null}
             </div>
             <button
               type="button"
               className="cms-toast-close"
-              aria-label={adminText("Dismiss")}
+              aria-label={adminText('Dismiss')}
               onClick={() => dismiss(item.id)}
             >
               <X size={14} />

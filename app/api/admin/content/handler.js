@@ -378,15 +378,41 @@ export async function DELETE(request) {
     const name = searchParams.get('resource');
     const id = searchParams.get('id');
     const slug = searchParams.get('slug');
+    const purge = searchParams.get('purge') === '1';
     const resource = resolveResource(name);
     const session = await requireAdmin(resource.write);
 
     if (resource.kind !== 'collection') {
       badRequest('Only collection resources support DELETE');
     }
-    if (!resource.remove) badRequest(`${name} does not support delete`);
     if (!id && !slug) badRequest('id or slug is required');
 
+    // Default DELETE soft-archives (archivedAt). Explicit purge=1 hard-removes (Archive UI).
+    if (!purge) {
+      if (!resource.list || !resource.save) badRequest(`${name} does not support archive`);
+      const items = await resource.list();
+      const match = (items || []).find((item) =>
+        slug ? item?.slug === slug : String(item?.id) === String(id),
+      );
+      if (!match) {
+        const error = new Error('Item not found');
+        error.status = 404;
+        throw error;
+      }
+      const archivedAt = new Date().toISOString();
+      await resource.save({...match, archivedAt});
+      await writeAudit({
+        actorId: session.user.id,
+        actorEmail: session.user.email,
+        action: `content.${name}.archive`,
+        entity: name,
+        entityId: slug || id,
+      });
+      refreshPublicSite();
+      return NextResponse.json({ok: true, resource: name, archived: true, archivedAt});
+    }
+
+    if (!resource.remove) badRequest(`${name} does not support delete`);
     await resource.remove({id, slug});
     await writeAudit({
       actorId: session.user.id,
@@ -396,7 +422,7 @@ export async function DELETE(request) {
       entityId: slug || id,
     });
     refreshPublicSite();
-    return NextResponse.json({ok: true, resource: name});
+    return NextResponse.json({ok: true, resource: name, purged: true});
   } catch (error) {
     return errorResponse(error);
   }

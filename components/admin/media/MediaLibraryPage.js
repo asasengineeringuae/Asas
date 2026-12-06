@@ -1,12 +1,20 @@
 'use client';
+
 import {adminText} from '@/lib/admin/translate';
-
-
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import FocalPointPicker from '@/components/admin/media/FocalPointPicker';
 import ImageCropDialog from '@/components/admin/media/ImageCropDialog';
 import AdminCloseButton from '@/components/admin/ui/AdminCloseButton';
+import EmptyState from '@/components/admin/ui/EmptyState';
+import ConfirmDialog from '@/components/admin/ui/ConfirmDialog';
+import {
+  FormButton,
+  FormInput,
+  FormSelect,
+  FormTextarea,
+} from '@/components/admin/ui/form/FormControls';
 import {formatAdminDateTime} from '@/lib/admin/locale';
+import {Image} from 'lucide-react';
 
 function isImageItem(item) {
   return String(item?.mime || '').startsWith('image/') || /\.(jpe?g|png|webp|gif)$/i.test(item?.url || '');
@@ -35,6 +43,7 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
   const [savingMeta, setSavingMeta] = useState(false);
   const [usageConflict, setUsageConflict] = useState(null);
   const [cropOpen, setCropOpen] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(null);
   const inputRef = useRef(null);
   const replaceRef = useRef(null);
 
@@ -165,10 +174,12 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
     }
   }
 
-  async function onDelete(item, {force = false} = {}) {
+  async function onDelete(item, {force = false, skipConfirm = false} = {}) {
     if (!canWrite || !item?.id) return;
-    const label = item.titleEn || item.filename || item.id;
-    if (!force && !window.confirm(adminText(`Delete “${label}”?`))) return;
+    if (!force && !skipConfirm) {
+      setConfirmDelete({item, force: false});
+      return;
+    }
     setError('');
     setMessage('');
     setUsageConflict(null);
@@ -223,60 +234,73 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
           </ul>
           <p style={{fontSize: 13, color: 'var(--cms-muted)'}}>{adminText("Prefer Replace File to update the binary without breaking pages, or remove references first. Force delete only if you accept broken images.")}</p>
           <div className="adm-actions">
-            <button type="button" className="adm-btn-ghost" onClick={() => setUsageConflict(null)}>{adminText("Cancel")}</button>
-            <button
-              type="button"
-              className="adm-btn-danger"
-              onClick={() => onDelete(usageConflict.item, {force: true})}
-            >{adminText("Force delete")}</button>
+            <FormButton variant="ghost" onClick={() => setUsageConflict(null)}>
+              {adminText('Cancel')}
+            </FormButton>
+            <FormButton
+              variant="danger"
+              onClick={() => onDelete(usageConflict.item, {force: true, skipConfirm: true})}
+            >
+              {adminText('Force delete')}
+            </FormButton>
           </div>
         </div>
       ) : null}
 
       <div className="adm-card" style={{marginBottom: 16}}>
-        <div className="adm-media-toolbar" style={{flexWrap: 'wrap', gap: 12}}>
-          <div className="adm-field" style={{marginBottom: 0, flex: 1, minWidth: 180}}>
-            <label htmlFor="media-page-search">{adminText("Search")}</label>
-            <input
+        <div className="adm-media-toolbar" style={{flexWrap: 'wrap', gap: 12, alignItems: 'end'}}>
+          <div style={{flex: 1, minWidth: 180}}>
+            <FormInput
               id="media-page-search"
+              label="Search"
               type="search"
               value={query}
-              placeholder={adminText("Search media…")}
-              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search media…"
+              onChange={(value) => setQuery(value)}
             />
           </div>
-          <div className="adm-field" style={{marginBottom: 0, minWidth: 140}}>
-            <label htmlFor="media-usage-filter">{adminText("Usage")}</label>
-            <select
+          <div style={{minWidth: 140}}>
+            <FormSelect
               id="media-usage-filter"
+              label="Usage"
               value={usageFilter}
-              onChange={(e) => setUsageFilter(e.target.value)}
-            >
-              <option value="">{adminText("All")}</option>
-              <option value="used">{adminText("Used")}</option>
-              <option value="unused">{adminText("Unused")}</option>
-            </select>
+              onChange={(value) => setUsageFilter(value)}
+              options={[
+                {value: '', label: 'All'},
+                {value: 'used', label: 'Used'},
+                {value: 'unused', label: 'Unused'},
+              ]}
+            />
           </div>
-          <div className="adm-field" style={{marginBottom: 0, minWidth: 140}}>
-            <label htmlFor="media-sort">{adminText("Sort")}</label>
-            <select id="media-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
-              <option value="newest">{adminText("Newest")}</option>
-              <option value="oldest">{adminText("Oldest")}</option>
-              <option value="name">{adminText("Name")}</option>
-              <option value="size">{adminText("Size")}</option>
-            </select>
+          <div style={{minWidth: 140}}>
+            <FormSelect
+              id="media-sort"
+              label="Sort"
+              value={sort}
+              onChange={(value) => setSort(value)}
+              options={[
+                {value: 'newest', label: 'Newest'},
+                {value: 'oldest', label: 'Oldest'},
+                {value: 'name', label: 'Name'},
+                {value: 'size', label: 'Size'},
+              ]}
+            />
           </div>
-          <div className="adm-actions" style={{alignSelf: 'end'}}>
-            <button
-              type="button"
-              className={view === 'grid' ? 'adm-btn' : 'adm-btn-ghost'}
+          <div className="adm-actions" style={{alignSelf: 'end', marginBottom: 4}}>
+            <FormButton
+              variant={view === 'grid' ? 'secondary' : 'ghost'}
+              size="sm"
               onClick={() => setView('grid')}
-            >{adminText("Grid")}</button>
-            <button
-              type="button"
-              className={view === 'list' ? 'adm-btn' : 'adm-btn-ghost'}
+            >
+              {adminText('Grid')}
+            </FormButton>
+            <FormButton
+              variant={view === 'list' ? 'secondary' : 'ghost'}
+              size="sm"
               onClick={() => setView('list')}
-            >{adminText("List")}</button>
+            >
+              {adminText('List')}
+            </FormButton>
           </div>
         </div>
 
@@ -296,16 +320,19 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
             }}
           >
             <p>
-              {adminText(uploading
-                ? `Uploading… ${progress}%`
-                : 'Drop multiple files here (JPEG, PNG, WebP, GIF, PDF · max 12 MB each).')}
+              {adminText(
+                uploading
+                  ? `Uploading… ${progress}%`
+                  : 'Drop multiple files here (JPEG, PNG, WebP, GIF, PDF · max 12 MB each).',
+              )}
             </p>
-            <button
-              type="button"
-              className="adm-btn"
+            <FormButton
+              variant="primary"
               disabled={uploading}
               onClick={() => inputRef.current?.click()}
-            >{adminText("Browse files")}</button>
+            >
+              {adminText('Browse files')}
+            </FormButton>
             <input
               ref={inputRef}
               type="file"
@@ -334,12 +361,22 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
           </strong>
 
           {filtered.length === 0 ? (
-            <div className="adm-empty">
-              <p>{adminText("No media yet. Upload files to build the library, then pick them from any editor.")}</p>
-              {canWrite ? (
-                <button type="button" className="adm-btn" onClick={() => inputRef.current?.click()}>{adminText("Upload media")}</button>
-              ) : null}
-            </div>
+            <EmptyState
+              icon={Image}
+              title={query ? 'No results' : 'No media yet'}
+              description={
+                query
+                  ? 'Try a different search term.'
+                  : 'Upload files to build the library, then pick them from any editor.'
+              }
+              actions={
+                canWrite && !query ? (
+                  <FormButton variant="primary" onClick={() => inputRef.current?.click()}>
+                    {adminText('Upload media')}
+                  </FormButton>
+                ) : null
+              }
+            />
           ) : view === 'grid' ? (
             <div className="adm-media-grid">
               {filtered.map((item) => (
@@ -412,11 +449,9 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
                     </td>
                     <td style={{textAlign: 'right'}}>
                       {canWrite ? (
-                        <button
-                          type="button"
-                          className="adm-btn-danger"
-                          onClick={() => onDelete(item)}
-                        >{adminText("Delete")}</button>
+                        <FormButton size="sm" variant="danger" onClick={() => onDelete(item)}>
+                          {adminText('Delete')}
+                        </FormButton>
                       ) : null}
                     </td>
                   </tr>
@@ -459,72 +494,60 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
                 </p>
               ) : null}
 
-              <div className="adm-field">
-                <label htmlFor="media-title-en">{adminText("Title (EN)")}</label>
-                <input
-                  id="media-title-en"
-                  value={selected.titleEn || ''}
-                  disabled={!canWrite}
-                  onChange={(e) => setSelected((cur) => ({...cur, titleEn: e.target.value}))}
-                />
-              </div>
-              <div className="adm-field">
-                <label htmlFor="media-title-ar">{adminText("Title (AR)")}</label>
-                <input
-                  id="media-title-ar"
-                  dir="rtl"
-                  value={selected.titleAr || ''}
-                  disabled={!canWrite}
-                  onChange={(e) => setSelected((cur) => ({...cur, titleAr: e.target.value}))}
-                />
-              </div>
-              <div className="adm-field">
-                <label htmlFor="media-alt-en">{adminText("Alt text (EN)")}</label>
-                <input
-                  id="media-alt-en"
-                  value={selected.altEn || ''}
-                  disabled={!canWrite}
-                  onChange={(e) => setSelected((cur) => ({...cur, altEn: e.target.value}))}
-                />
-              </div>
-              <div className="adm-field">
-                <label htmlFor="media-alt-ar">{adminText("Alt text (AR)")}</label>
-                <input
-                  id="media-alt-ar"
-                  dir="rtl"
-                  value={selected.altAr || ''}
-                  disabled={!canWrite}
-                  onChange={(e) => setSelected((cur) => ({...cur, altAr: e.target.value}))}
-                />
-              </div>
-              <div className="adm-field">
-                <label htmlFor="media-caption-en">{adminText("Caption (EN)")}</label>
-                <input
-                  id="media-caption-en"
-                  value={selected.captionEn || ''}
-                  disabled={!canWrite}
-                  onChange={(e) => setSelected((cur) => ({...cur, captionEn: e.target.value}))}
-                />
-              </div>
-              <div className="adm-field">
-                <label htmlFor="media-caption-ar">{adminText("Caption (AR)")}</label>
-                <input
-                  id="media-caption-ar"
-                  dir="rtl"
-                  value={selected.captionAr || ''}
-                  disabled={!canWrite}
-                  onChange={(e) => setSelected((cur) => ({...cur, captionAr: e.target.value}))}
-                />
-              </div>
-              <div className="adm-field">
-                <label htmlFor="media-folder">{adminText("Folder")}</label>
-                <input
-                  id="media-folder"
-                  value={selected.folder || ''}
-                  disabled={!canWrite}
-                  onChange={(e) => setSelected((cur) => ({...cur, folder: e.target.value}))}
-                />
-              </div>
+              <FormInput
+                id="media-title-en"
+                label="Title (EN)"
+                value={selected.titleEn || ''}
+                disabled={!canWrite}
+                onChange={(value) => setSelected((cur) => ({...cur, titleEn: value}))}
+              />
+              <FormInput
+                id="media-title-ar"
+                label="Title (AR)"
+                dir="rtl"
+                value={selected.titleAr || ''}
+                disabled={!canWrite}
+                onChange={(value) => setSelected((cur) => ({...cur, titleAr: value}))}
+              />
+              <FormInput
+                id="media-alt-en"
+                label="Alt text (EN)"
+                value={selected.altEn || ''}
+                disabled={!canWrite}
+                onChange={(value) => setSelected((cur) => ({...cur, altEn: value}))}
+              />
+              <FormInput
+                id="media-alt-ar"
+                label="Alt text (AR)"
+                dir="rtl"
+                value={selected.altAr || ''}
+                disabled={!canWrite}
+                onChange={(value) => setSelected((cur) => ({...cur, altAr: value}))}
+              />
+              <FormTextarea
+                id="media-caption-en"
+                label="Caption (EN)"
+                rows={2}
+                value={selected.captionEn || ''}
+                disabled={!canWrite}
+                onChange={(value) => setSelected((cur) => ({...cur, captionEn: value}))}
+              />
+              <FormTextarea
+                id="media-caption-ar"
+                label="Caption (AR)"
+                rows={2}
+                dir="rtl"
+                value={selected.captionAr || ''}
+                disabled={!canWrite}
+                onChange={(value) => setSelected((cur) => ({...cur, captionAr: value}))}
+              />
+              <FormInput
+                id="media-folder"
+                label="Folder"
+                value={selected.folder || ''}
+                disabled={!canWrite}
+                onChange={(value) => setSelected((cur) => ({...cur, folder: value}))}
+              />
 
               {isImageItem(selected) ? (
                 <>
@@ -536,7 +559,9 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
                   />
                   {canWrite ? (
                     <div className="adm-actions" style={{marginTop: 4}}>
-                      <button type="button" className="adm-btn-ghost" onClick={() => setCropOpen(true)}>{adminText("Crop as new file")}</button>
+                      <FormButton variant="ghost" onClick={() => setCropOpen(true)}>
+                        {adminText('Crop as new file')}
+                      </FormButton>
                     </div>
                   ) : null}
                 </>
@@ -560,26 +585,25 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
 
               {canWrite ? (
                 <div className="adm-actions" style={{flexWrap: 'wrap'}}>
-                  <button type="submit" className="adm-btn" disabled={savingMeta}>
-                    {adminText(savingMeta ? 'Saving…' : 'Save')}
-                  </button>
-                  <button
-                    type="button"
-                    className="adm-btn-ghost"
+                  <FormButton type="submit" variant="primary" loading={savingMeta}>
+                    {adminText('Save')}
+                  </FormButton>
+                  <FormButton
+                    variant="ghost"
                     onClick={() => replaceRef.current?.click()}
                     disabled={uploading}
-                  >{adminText("Replace file")}</button>
-                  <button
-                    type="button"
-                    className="adm-btn-ghost"
-                    onClick={() => copyUrl(selected.url)}
-                  >{adminText("Copy URL")}</button>
-                  <a className="adm-btn-ghost" href={selected.url} download>{adminText("Download")}</a>
-                  <button
-                    type="button"
-                    className="adm-btn-danger"
-                    onClick={() => onDelete(selected)}
-                  >{adminText("Delete")}</button>
+                  >
+                    {adminText('Replace file')}
+                  </FormButton>
+                  <FormButton variant="ghost" onClick={() => copyUrl(selected.url)}>
+                    {adminText('Copy URL')}
+                  </FormButton>
+                  <a className="fk-btn ghost" href={selected.url} download>
+                    {adminText('Download')}
+                  </a>
+                  <FormButton variant="danger" onClick={() => onDelete(selected)}>
+                    {adminText('Delete')}
+                  </FormButton>
                   <input
                     ref={replaceRef}
                     type="file"
@@ -595,9 +619,10 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
               ) : null}
             </form>
           ) : (
-            <div className="adm-empty">
-              <p>{adminText("Select an asset to edit metadata, focal point, and usage.")}</p>
-            </div>
+            <EmptyState
+              title="Select an asset"
+              description="Edit metadata, focal point, and usage from the details panel."
+            />
           )}
         </aside>
       </div>
@@ -613,6 +638,24 @@ export default function MediaLibraryPage({initialItems = [], canWrite = false}) 
           else if (url) {
             setSelected((cur) => (cur ? {...cur, url} : cur));
           }
+        }}
+      />
+
+      <ConfirmDialog
+        open={Boolean(confirmDelete)}
+        danger
+        title="Delete media?"
+        description={
+          confirmDelete?.item
+            ? `This will remove “${confirmDelete.item.titleEn || confirmDelete.item.filename || confirmDelete.item.id}” from the library.`
+            : ''
+        }
+        confirmLabel="Delete"
+        onCancel={() => setConfirmDelete(null)}
+        onConfirm={async () => {
+          const target = confirmDelete?.item;
+          setConfirmDelete(null);
+          if (target) await onDelete(target, {skipConfirm: true});
         }}
       />
     </div>

@@ -35,6 +35,7 @@ export default async function AdminTestimonialsPage() {
     >
       <CollectionTable
         resource="testimonials"
+        basePath="/admin/testimonials"
         items={items}
         titleKey="company"
         slugKey="id"

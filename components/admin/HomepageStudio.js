@@ -1,8 +1,20 @@
 'use client';
 
-import {useMemo, useState} from 'react';
+import {useMemo, useRef, useState} from 'react';
 import {useRouter} from 'next/navigation';
+import {
+  Eye,
+  EyeOff,
+  GripVertical,
+  LayoutList,
+  Monitor,
+  RotateCcw,
+  Rocket,
+  Smartphone,
+  Tablet,
+} from 'lucide-react';
 import MediaPicker from '@/components/admin/media/MediaPicker';
+import {adminText} from '@/lib/admin/translate';
 
 const SECTION_LABELS = {
   hero: 'Hero carousel',
@@ -104,12 +116,17 @@ function Pair({en, ar, enValue, arValue, onEn, onAr, multiline = false, disabled
 
 export default function HomepageStudio({initialValue, canWrite}) {
   const router = useRouter();
+  const [baseline, setBaseline] = useState(() => JSON.stringify(initialValue || {}));
   const [doc, setDoc] = useState(initialValue || {});
   const [tab, setTab] = useState('layout');
   const [slideIndex, setSlideIndex] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [dragIndex, setDragIndex] = useState(null);
+  const [overIndex, setOverIndex] = useState(null);
+  const [previewDevice, setPreviewDevice] = useState('desktop');
+  const dragFrom = useRef(null);
 
   const sections = useMemo(
     () => [...(doc.sections || [])].sort((a, b) => (a.order || 0) - (b.order || 0)),
@@ -119,6 +136,9 @@ export default function HomepageStudio({initialValue, canWrite}) {
   const slide = slides[slideIndex] || slides[0];
   const cards = doc.sectorCards || [];
   const faqs = doc.faqs || [];
+  const dirty = JSON.stringify(doc) !== baseline;
+  const visibleCount = sections.filter((section) => section.enabled !== false).length;
+  const hiddenCount = sections.length - visibleCount;
 
   function setSections(next) {
     setDoc((current) => ({
@@ -134,6 +154,69 @@ export default function HomepageStudio({initialValue, canWrite}) {
     const copy = [...sections];
     [copy[index], copy[next]] = [copy[next], copy[index]];
     setSections(copy);
+  }
+
+  function reorderSection(from, to) {
+    if (!canWrite || from === to || from < 0 || to < 0 || from >= sections.length || to >= sections.length) {
+      return;
+    }
+    const copy = [...sections];
+    const [item] = copy.splice(from, 1);
+    copy.splice(to, 0, item);
+    setSections(copy);
+  }
+
+  function onSectionDragStart(index, event) {
+    if (!canWrite) return;
+    dragFrom.current = index;
+    setDragIndex(index);
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', String(index));
+  }
+
+  function onSectionDragOver(index, event) {
+    if (!canWrite || dragFrom.current == null) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+    if (overIndex !== index) setOverIndex(index);
+  }
+
+  function onSectionDrop(index, event) {
+    event.preventDefault();
+    const from = dragFrom.current ?? Number(event.dataTransfer.getData('text/plain'));
+    reorderSection(from, index);
+    dragFrom.current = null;
+    setDragIndex(null);
+    setOverIndex(null);
+  }
+
+  function onSectionDragEnd() {
+    dragFrom.current = null;
+    setDragIndex(null);
+    setOverIndex(null);
+  }
+
+  function onSectionKeyDown(index, event) {
+    if (!canWrite) return;
+    if (event.altKey && event.key === 'ArrowUp') {
+      event.preventDefault();
+      moveSection(index, -1);
+    }
+    if (event.altKey && event.key === 'ArrowDown') {
+      event.preventDefault();
+      moveSection(index, 1);
+    }
+  }
+
+  function onDiscard() {
+    if (!dirty) return;
+    try {
+      setDoc(JSON.parse(baseline));
+      setMessage(adminText('Discarded'));
+      setError('');
+    } catch {
+      setDoc(initialValue || {});
+    }
   }
 
   function updateSection(index, patch) {
@@ -267,8 +350,10 @@ export default function HomepageStudio({initialValue, canWrite}) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Save failed');
-      setDoc(data.document || doc);
-      setMessage('Saved');
+      const nextDoc = data.document || doc;
+      setDoc(nextDoc);
+      setBaseline(JSON.stringify(nextDoc));
+      setMessage(adminText('Published'));
       router.refresh();
     } catch (err) {
       setError(err.message || 'Save failed');
@@ -278,8 +363,28 @@ export default function HomepageStudio({initialValue, canWrite}) {
   }
 
   return (
-    <div className="pcs">
-      <nav className="pcs-pages" aria-label="Homepage editors">
+    <div className="pcs hps-studio">
+      <header className="hps-head">
+        <div>
+          <h1>{adminText('Homepage')}</h1>
+          <p>{adminText('Arrange the sections visitors see on asasengg.ae. Drag to reorder — the preview updates instantly.')}</p>
+        </div>
+        <div className="hps-head-actions">
+          {dirty ? <span className="ov-pill amber">{adminText('Unsaved changes')}</span> : (
+            <span className="ov-pill green">{adminText('Saved')}</span>
+          )}
+          <button type="button" className="ov-btn" disabled={!canWrite || !dirty || saving} onClick={onDiscard}>
+            <RotateCcw size={16} aria-hidden />
+            {adminText('Discard')}
+          </button>
+          <button type="button" className="ov-btn primary" disabled={!canWrite || saving} onClick={onSave}>
+            <Rocket size={16} aria-hidden />
+            {saving ? adminText('Publishing…') : adminText('Publish changes')}
+          </button>
+        </div>
+      </header>
+
+      <nav className="pcs-pages hps-tabs" aria-label={adminText('Homepage editors')}>
         {TABS.map((item) => (
           <button
             key={item.id}
@@ -287,48 +392,142 @@ export default function HomepageStudio({initialValue, canWrite}) {
             className={tab === item.id ? 'is-active' : ''}
             onClick={() => setTab(item.id)}
           >
-            {item.label}
+            {adminText(item.label)}
           </button>
         ))}
       </nav>
 
-      <section className="pcs-editor">
-        <div className="pcs-body">
+      <section className={`pcs-editor${tab === 'layout' ? ' hps-layout-editor' : ''}`}>
+        <div className={`pcs-body${tab === 'layout' ? ' hps-layout-body' : ''}`}>
           {tab === 'layout' ? (
-            <div className="hps-list">
-              <p className="adm-section-help" style={{margin: 0}}>
-                Show or hide homepage blocks, then move them up or down. Visitors see the list from top to bottom.
-              </p>
-              {sections.map((section, index) => (
-                <div key={section.id || index} className="hps-row">
-                  <div>
-                    <strong>{SECTION_LABELS[section.id] || section.id}</strong>
-                    <small>{section.enabled === false ? 'Hidden on the website' : 'Visible on the website'}</small>
-                  </div>
-                  <label className="adm-switch">
-                    <input
-                      type="checkbox"
-                      checked={section.enabled !== false}
-                      disabled={!canWrite}
-                      onChange={(e) => updateSection(index, {enabled: e.target.checked})}
-                    />
-                    <span className="adm-switch-track" aria-hidden />
-                    <span>{section.enabled !== false ? 'On' : 'Off'}</span>
-                  </label>
-                  <div className="hps-move">
-                    <button type="button" disabled={!canWrite || index === 0} onClick={() => moveSection(index, -1)}>
-                      Up
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!canWrite || index === sections.length - 1}
-                      onClick={() => moveSection(index, 1)}
-                    >
-                      Down
-                    </button>
+            <div className="hps-layout">
+              <div className="hps-layout-list">
+                <div className="hps-meta">
+                  <span className="ov-chip on">
+                    <LayoutList size={16} aria-hidden />
+                    {adminText('Sections')}
+                    <em className="c">{sections.length}</em>
+                  </span>
+                  <span className="ov-chip">
+                    <Eye size={16} aria-hidden />
+                    {adminText(`${visibleCount} visible`)}
+                  </span>
+                  <span className="ov-chip">
+                    <EyeOff size={16} aria-hidden />
+                    {adminText(`${hiddenCount} hidden`)}
+                  </span>
+                  <span className="hps-meta-hint">{adminText('Alt + ↑ / ↓ to reorder')}</span>
+                </div>
+
+                <div className="hps-dnd" role="list" aria-label={adminText('Homepage sections')}>
+                  {sections.map((section, index) => {
+                    const enabled = section.enabled !== false;
+                    const dragging = dragIndex === index;
+                    const isOver = overIndex === index && dragIndex != null && dragIndex !== index;
+                    return (
+                      <div
+                        key={section.id || index}
+                        role="listitem"
+                        className={`hps-blk${enabled ? '' : ' is-off'}${dragging ? ' is-dragging' : ''}${isOver ? ' is-over' : ''}`}
+                        tabIndex={0}
+                        aria-grabbed={dragging}
+                        aria-label={adminText(SECTION_LABELS[section.id] || section.id)}
+                        onKeyDown={(event) => onSectionKeyDown(index, event)}
+                        onDragOver={(event) => onSectionDragOver(index, event)}
+                        onDrop={(event) => onSectionDrop(index, event)}
+                      >
+                        <button
+                          type="button"
+                          className="hps-grip"
+                          draggable={canWrite}
+                          aria-label={adminText('Drag to reorder')}
+                          disabled={!canWrite}
+                          onDragStart={(event) => onSectionDragStart(index, event)}
+                          onDragEnd={onSectionDragEnd}
+                        >
+                          <GripVertical size={20} aria-hidden />
+                        </button>
+                        <span className="hps-bn">{String(index + 1).padStart(2, '0')}</span>
+                        <span className={`hps-bic${index % 2 ? ' red' : ' navy'}`}>
+                          <LayoutList size={18} aria-hidden />
+                        </span>
+                        <div className="hps-bt">
+                          <b>{adminText(SECTION_LABELS[section.id] || section.id)}</b>
+                          <span>
+                            {enabled
+                              ? adminText('Visible on the website')
+                              : adminText('Hidden on the website')}
+                          </span>
+                        </div>
+                        <span className={`ov-pill ${enabled ? 'green' : 'gray'}`}>
+                          {enabled ? adminText('Visible') : adminText('Hidden')}
+                        </span>
+                        <label className="adm-switch">
+                          <input
+                            type="checkbox"
+                            checked={enabled}
+                            disabled={!canWrite}
+                            onChange={(e) => updateSection(index, {enabled: e.target.checked})}
+                          />
+                          <span className="adm-switch-track" aria-hidden />
+                        </label>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <aside className="hps-preview cms-card" aria-label={adminText('Live preview')}>
+                <div className="hps-preview-h">
+                  <h3>{adminText('Live preview')}</h3>
+                  <div className="hps-dev" role="group" aria-label={adminText('Preview device')}>
+                    {[
+                      ['desktop', Monitor],
+                      ['tablet', Tablet],
+                      ['mobile', Smartphone],
+                    ].map(([id, Icon]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        className={previewDevice === id ? 'is-on' : ''}
+                        aria-pressed={previewDevice === id}
+                        onClick={() => setPreviewDevice(id)}
+                      >
+                        <Icon size={15} aria-hidden />
+                      </button>
+                    ))}
                   </div>
                 </div>
-              ))}
+                <div className={`hps-browser is-${previewDevice}`}>
+                  <div className="hps-browser-bar">
+                    <i /><i /><i />
+                    <span>asasengg.ae/en</span>
+                  </div>
+                  <div className="hps-viewport">
+                    <div className="hps-site">
+                      <div className="hps-site-nav">
+                        <b>ASAS</b>
+                        <em>{adminText('Start a Project')}</em>
+                      </div>
+                      {sections
+                        .filter((section) => section.enabled !== false)
+                        .map((section) => (
+                          <div key={section.id} className={`hps-site-block is-${section.id}`}>
+                            <strong>{adminText(SECTION_LABELS[section.id] || section.id)}</strong>
+                          </div>
+                        ))}
+                      {!visibleCount ? (
+                        <div className="hps-site-empty">{adminText('All sections are hidden')}</div>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+                <p className="hps-preview-sync">
+                  {dirty
+                    ? adminText('Preview shows unsaved order and visibility.')
+                    : adminText('Preview matches the published homepage layout.')}
+                </p>
+              </aside>
             </div>
           ) : null}
 
@@ -641,12 +840,24 @@ export default function HomepageStudio({initialValue, canWrite}) {
           ) : null}
         </div>
 
-        <footer className="pcs-footer">
-          <span>{error || message || (canWrite ? 'Changes apply to the public homepage after save.' : 'View only')}</span>
-          <button type="button" onClick={onSave} disabled={!canWrite || saving}>
-            {saving ? 'Saving…' : 'Save homepage'}
-          </button>
-        </footer>
+        {tab !== 'layout' ? (
+          <footer className="pcs-footer">
+            <span>
+              {error ||
+                message ||
+                (canWrite
+                  ? adminText('Changes apply to the public homepage after publish.')
+                  : adminText('View only'))}
+            </span>
+            <button type="button" onClick={onSave} disabled={!canWrite || saving}>
+              {saving ? adminText('Publishing…') : adminText('Publish homepage')}
+            </button>
+          </footer>
+        ) : error || message ? (
+          <p className="hps-status" role="status">
+            {error || message}
+          </p>
+        ) : null}
       </section>
     </div>
   );

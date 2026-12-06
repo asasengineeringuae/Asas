@@ -1,8 +1,10 @@
 import '../fonts-arabic.css';
 import './admin.css';
 import './admin-system.css';
+import './admin-redesign.css';
 import './admin-ar.css';
 import './admin-inputs.css';
+import './form-kit.css';
 import '../corporate-print.css';
 import {ToastProvider} from '@/components/admin/ui/ToastProvider';
 import AdminLangRoot from '@/components/admin/ui/AdminLangRoot';

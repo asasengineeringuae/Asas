@@ -270,11 +270,14 @@ const NAV_GROUPS = [
 ];
 
 const MENU_FAMILIES = [
-  {id: 'website', label: 'Website', groupIds: ['content', 'crm', 'media', 'corporate', 'seo', 'site']},
-  {id: 'overview', label: 'Overview', groupIds: ['overview']},
-  {id: 'erp', label: 'ERP', groupIds: ['erp', 'erp-sales', 'erp-purchase', 'erp-finance', 'erp-people', 'erp-control']},
-  {id: 'ops', label: 'Operations', groupIds: ['operations', 'people']},
-  {id: 'admin', label: 'Settings', groupIds: ['settings', 'system']},
+  {id: 'overview', label: 'Overview', groupIds: ['overview'], icon: LayoutDashboard},
+  {id: 'website', label: 'Website', groupIds: ['content'], icon: Globe},
+  {id: 'crm', label: 'CRM', groupIds: ['crm'], icon: Inbox},
+  {id: 'media', label: 'Media', groupIds: ['media'], icon: Image},
+  {id: 'seo', label: 'SEO', groupIds: ['seo'], icon: Search},
+  {id: 'site', label: 'Site', groupIds: ['site'], icon: LayoutTemplate},
+  {id: 'admin', label: 'Settings', groupIds: ['settings'], icon: Settings},
+  {id: 'system', label: 'System', groupIds: ['system'], icon: Shield},
 ];
 
 const GROUP_ICONS = {
@@ -291,12 +294,37 @@ const GROUP_ICONS = {
   crm: MessageSquare,
   media: Image,
   corporate: IdCard,
-  seo: Globe,
+  seo: Search,
   site: LayoutTemplate,
   settings: Settings,
   system: Shield,
   more: FileText,
 };
+
+const RECENT_KEY = 'asas-admin-recent';
+
+function readRecent() {
+  try {
+    const raw = window.localStorage.getItem(RECENT_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.slice(0, 5) : [];
+  } catch {
+    return [];
+  }
+}
+
+function pushRecent(item) {
+  if (!item?.href || item.href.includes('#')) return;
+  try {
+    const next = [
+      {href: item.href, label: item.label},
+      ...readRecent().filter((entry) => entry.href !== item.href),
+    ].slice(0, 5);
+    window.localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+  } catch {
+    // ignore
+  }
+}
 
 const QUICK_CREATE_ACTIONS = [
   {label: 'Create project', href: '/admin/projects', hint: 'Projects', icon: FolderKanban},
@@ -380,18 +408,22 @@ export default function AdminAppShell({user, navItems = []}) {
   useAdminLang();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openId, setOpenId] = useState(null);
+  const [familyId, setFamilyId] = useState(null);
+  const [recent, setRecent] = useState([]);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(SIDEBAR_KEY, "expanded");
+      window.localStorage.setItem(SIDEBAR_KEY, 'expanded');
     } catch {
       // ignore
     }
+    const id = window.setTimeout(() => setRecent(readRecent()), 0);
+    return () => window.clearTimeout(id);
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
+    const id = window.setTimeout(() => setMobileOpen(false), 0);
+    return () => window.clearTimeout(id);
   }, [pathname]);
 
   useEffect(() => {
@@ -405,117 +437,171 @@ export default function AdminAppShell({user, navItems = []}) {
   const groups = useMemo(() => groupNavItems(navItems), [navItems]);
 
   function isItemActive(item) {
-    if (!item?.href || item.href.includes("#")) return false;
+    if (!item?.href || item.href.includes('#')) return false;
     return (
       pathname === item.href ||
-      (!["/admin/ops", "/admin/erp"].includes(item.href) && pathname.startsWith(`${item.href}/`))
+      (!['/admin/ops', '/admin/erp'].includes(item.href) && pathname.startsWith(`${item.href}/`))
     );
   }
 
   const usedFamilyIds = new Set(MENU_FAMILIES.flatMap((family) => family.groupIds));
   const leftoverGroups = groups.filter((group) => !usedFamilyIds.has(group.id));
-  const menuGroups = [
-    ...MENU_FAMILIES.flatMap((family) => family.groupIds.map((id) => groups.find((group) => group.id === id)).filter(Boolean)),
-    ...leftoverGroups,
-  ];
 
-  const routeGroupId = menuGroups.find((group) => group.items.some(isItemActive))?.id || null;
+  const railFamilies = useMemo(() => {
+    const base = MENU_FAMILIES.map((family) => ({
+      ...family,
+      groups: family.groupIds.map((id) => groups.find((group) => group.id === id)).filter(Boolean),
+    })).filter((family) => family.groups.length > 0);
 
-  useEffect(() => {
-    if (routeGroupId) setOpenId(routeGroupId);
-  }, [pathname, routeGroupId]);
-
-  useEffect(() => {
-    try {
-      if (openId) window.localStorage.setItem(MENU_OPEN_KEY, openId);
-    } catch {
-      // ignore
+    if (leftoverGroups.length) {
+      base.push({
+        id: 'more',
+        label: 'More',
+        groupIds: leftoverGroups.map((g) => g.id),
+        icon: FileText,
+        groups: leftoverGroups,
+      });
     }
-  }, [openId]);
+    return base;
+  }, [groups, leftoverGroups]);
 
-  function isGroupOpen(groupId) {
-    return (openId ?? routeGroupId) === groupId;
-  }
+  const routeFamilyId =
+    railFamilies.find((family) => family.groups.some((group) => group.items.some(isItemActive)))?.id ||
+    railFamilies[0]?.id ||
+    'overview';
 
-  function toggleGroup(groupId) {
-    setOpenId((prev) => ((prev ?? routeGroupId) === groupId ? "" : groupId));
-  }
+  useEffect(() => {
+    const id = window.setTimeout(() => setFamilyId(routeFamilyId), 0);
+    return () => window.clearTimeout(id);
+  }, [pathname, routeFamilyId]);
 
-  const sidebarClass = ["cms-navframe", mobileOpen ? "is-open" : ""]
-    .filter(Boolean)
-    .join(" ");
+  const activeFamilyId = familyId || routeFamilyId;
+  const activeFamily = railFamilies.find((family) => family.id === activeFamilyId) || railFamilies[0];
+  const panelItems = (activeFamily?.groups || []).flatMap((group) => group.items);
+
+  useEffect(() => {
+    const active = panelItems.find(isItemActive);
+    if (!active) return undefined;
+    const id = window.setTimeout(() => {
+      pushRecent(active);
+      setRecent(readRecent());
+    }, 0);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  const shellClass = ['adm-shell-nav', mobileOpen ? 'is-open' : ''].filter(Boolean).join(' ');
 
   return (
     <>
       {mobileOpen ? (
-        <div className="cms-overlay" style={{zIndex: 25}} onClick={() => setMobileOpen(false)} aria-hidden />
+        <div className="cms-overlay" style={{zIndex: 35}} onClick={() => setMobileOpen(false)} aria-hidden />
       ) : null}
 
-      <aside className={sidebarClass} aria-label={adminText("Admin navigation")} suppressHydrationWarning>
-        <div className="cms-menu-head">
-          <div className="cms-sidebar-logo" aria-hidden>
-            {adminText("AS")}
+      <div className={shellClass} aria-label={adminText('Admin navigation')}>
+        <aside className="adm-rail" aria-label={adminText('Main groups')}>
+          <div className="adm-rail-logo" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/asas-mark-header.png" alt="" />
           </div>
-          <strong>{adminText("Menu")}</strong>
-        </div>
-        <nav className="cms-menu-nav">
-          {menuGroups.map((group) => {
-            const open = isGroupOpen(group.id);
-            const GroupIcon = GROUP_ICONS[group.id] || iconFor(group.items[0]?.href);
-            const current = group.items.some(isItemActive);
-            return (
-              <div
-                key={group.id}
-                data-menu-group={group.id}
-                className={`cms-menu-dropdown${open ? " is-open" : ""}${current ? " is-current" : ""}`}
-              >
+          <div className="adm-rail-list">
+            {railFamilies.map((family) => {
+              const Icon = family.icon || GROUP_ICONS[family.groupIds[0]] || FileText;
+              const on = family.id === activeFamilyId;
+              return (
                 <button
+                  key={family.id}
                   type="button"
-                  className={`cms-menu-dropdown-btn${open ? " is-open" : ""}${current ? " is-current" : ""}`}
-                  aria-expanded={open}
-                  title={adminText(group.label)}
-                  onClick={() => toggleGroup(group.id)}
+                  className={`adm-rail-btn${on ? ' is-on' : ''}`}
+                  title={adminText(family.label)}
+                  aria-label={adminText(family.label)}
+                  aria-pressed={on}
+                  onClick={() => setFamilyId(family.id)}
                 >
-                  <GroupIcon size={16} aria-hidden />
-                  <span>{adminText(group.label)}</span>
-                  {open ? <ChevronDown className="cms-menu-chevron" size={16} aria-hidden /> : <ChevronRight className="cms-menu-chevron" size={16} aria-hidden />}
+                  <Icon size={21} strokeWidth={1.7} aria-hidden />
                 </button>
-                {open ? (
-                  <div className="cms-menu-dropdown-items">
-                    {group.items.map((item) => {
-                      const Icon = item.href.includes("#activity") ? Activity : iconFor(item.href);
-                      const active = isItemActive(item);
-                      return (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className={`cms-nav-link${active ? " is-active" : ""}${item.comingSoon ? " is-soon" : ""}`}
-                          title={adminText(item.label)}
-                          onClick={() => setMobileOpen(false)}
-                        >
-                          <Icon aria-hidden />
-                          <span>{adminText(item.label)}</span>
-                          {item.comingSoon ? <em>{adminText("Soon")}</em> : null}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
-        </nav>
-        <div className="cms-menu-foot">
-          <div className="cms-sidebar-avatar" aria-hidden>
-            {user?.photoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={user.photoUrl} alt="" />
-            ) : (
-              adminText(initials(user?.name))
-            )}
+              );
+            })}
           </div>
-        </div>
-      </aside>
+          <div className="adm-rail-bot">
+            <Link
+              href="/admin/profile"
+              className="adm-rail-btn"
+              title={adminText('My profile')}
+              aria-label={adminText('My profile')}
+              onClick={() => setMobileOpen(false)}
+            >
+              <UserRound size={21} strokeWidth={1.7} aria-hidden />
+            </Link>
+          </div>
+        </aside>
+
+        <aside className="adm-panel" aria-label={adminText(activeFamily?.label || 'Menu')}>
+          <div className="adm-panel-brand">
+            <b>ASAS</b>
+            <span>{adminText('Engineering · Admin')}</span>
+          </div>
+
+          <div className="adm-panel-scroll">
+            <div className="adm-panel-sec">{adminText(activeFamily?.label || 'Menu')}</div>
+            <nav className="adm-panel-nav">
+              {panelItems.map((item) => {
+                const Icon = item.href.includes('#activity') ? Activity : iconFor(item.href);
+                const active = isItemActive(item);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`adm-panel-link${active ? ' is-on' : ''}`}
+                    onClick={() => {
+                      pushRecent(item);
+                      setRecent(readRecent());
+                      setMobileOpen(false);
+                    }}
+                  >
+                    <Icon size={18} strokeWidth={1.8} aria-hidden />
+                    <span>{adminText(item.label)}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {recent.length ? (
+              <>
+                <div className="adm-panel-sec" style={{marginTop: 22}}>
+                  {adminText('Recent')}
+                </div>
+                <nav className="adm-panel-nav">
+                  {recent.map((item) => (
+                    <Link
+                      key={`recent-${item.href}`}
+                      href={item.href}
+                      className="adm-panel-link sm"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <Clock size={16} strokeWidth={1.8} aria-hidden />
+                      <span>{adminText(item.label)}</span>
+                    </Link>
+                  ))}
+                </nav>
+              </>
+            ) : null}
+          </div>
+
+          <div className="adm-status-card">
+            <div className="row">
+              <span className="adm-status-dot" aria-hidden />
+              <b>asasengg.ae</b>
+              <span className="adm-status-pill">{adminText('Live')}</span>
+            </div>
+            <div className="adm-status-muted">{adminText('Public website')}</div>
+            <div className="adm-status-bar" aria-hidden>
+              <i style={{width: '68%'}} />
+            </div>
+            <div className="adm-status-muted">{adminText('CMS connected')}</div>
+          </div>
+        </aside>
+      </div>
     </>
   );
 }
@@ -578,6 +664,20 @@ export function AdminTopbar({user, navItems = []}) {
     router.refresh();
   }
 
+  const pathname = usePathname();
+  const crumbParts = String(pathname || '')
+    .replace(/^\/admin\/?/, '')
+    .split('/')
+    .filter(Boolean);
+  const crumbRoot = crumbParts[0]
+    ? crumbParts[0].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+    : 'Overview';
+  const crumbLeaf = crumbParts.length > 1
+    ? crumbParts[crumbParts.length - 1].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+    : crumbParts[0]
+      ? crumbParts[0].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+      : 'Dashboard';
+
   return (
     <>
       <header className="cms-topbar">
@@ -589,7 +689,15 @@ export function AdminTopbar({user, navItems = []}) {
         >
           <Menu size={16} />
         </button>
-        <div className="cms-topbar-grow" />
+        <nav className="cms-breadcrumb" aria-label={adminText('Breadcrumb')}>
+          <span>{adminText(crumbRoot)}</span>
+          {crumbParts.length ? (
+            <>
+              <ChevronRight size={14} aria-hidden />
+              <span className="cms-breadcrumb-current">{adminText(crumbLeaf)}</span>
+            </>
+          ) : null}
+        </nav>
         <div className="cms-topbar-actions">
           <button
             type="button"
@@ -600,7 +708,7 @@ export function AdminTopbar({user, navItems = []}) {
             }}
           >
             <Search size={14} aria-hidden />
-            <span>{adminText("Search")}</span>
+            <span>{adminText("Search or jump to…")}</span>
             <kbd>{adminText("⌘K")}</kbd>
           </button>
           <button
@@ -638,7 +746,7 @@ export function AdminTopbar({user, navItems = []}) {
             aria-label={adminText("Preview website")}
           >
             <ExternalLink size={16} />
-            {adminText("Preview website")}
+            <span>{adminText("Preview website")}</span>
           </Link>
           <div className="cms-user-menu" ref={userMenuRef}>
             <button

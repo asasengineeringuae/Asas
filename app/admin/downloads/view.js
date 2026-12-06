@@ -39,6 +39,7 @@ export default async function AdminDownloadsPage() {
     >
       <CollectionTable
         resource="downloads"
+        basePath="/admin/downloads"
         items={items}
         titleKey="titleEn"
         slugKey="id"

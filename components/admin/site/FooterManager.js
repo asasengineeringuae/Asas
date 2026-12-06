@@ -1,16 +1,21 @@
 'use client';
+
 import {adminText} from '@/lib/admin/translate';
-
-
 import {useState} from 'react';
 import {useRouter} from 'next/navigation';
+import {Plus, Rocket, RotateCcw, Trash2} from 'lucide-react';
 
 export default function FooterManager({initialValue, canWrite = false}) {
   const router = useRouter();
+  const [baseline, setBaseline] = useState(() =>
+    JSON.stringify(initialValue || {companyLinks: [], cta: {}}),
+  );
   const [doc, setDoc] = useState(initialValue || {companyLinks: [], cta: {}});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+
+  const dirty = JSON.stringify(doc) !== baseline;
 
   function updateLink(index, patch) {
     setDoc((current) => {
@@ -18,6 +23,7 @@ export default function FooterManager({initialValue, canWrite = false}) {
       companyLinks[index] = {...companyLinks[index], ...patch};
       return {...current, companyLinks};
     });
+    setMessage('');
   }
 
   function addLink() {
@@ -35,6 +41,7 @@ export default function FooterManager({initialValue, canWrite = false}) {
         },
       ],
     }));
+    setMessage('');
   }
 
   function removeLink(index) {
@@ -42,6 +49,7 @@ export default function FooterManager({initialValue, canWrite = false}) {
       ...current,
       companyLinks: (current.companyLinks || []).filter((_, i) => i !== index),
     }));
+    setMessage('');
   }
 
   function moveLink(index, delta) {
@@ -56,6 +64,7 @@ export default function FooterManager({initialValue, canWrite = false}) {
         companyLinks: companyLinks.map((link, i) => ({...link, order: (i + 1) * 10})),
       };
     });
+    setMessage('');
   }
 
   function updateCta(patch) {
@@ -63,11 +72,23 @@ export default function FooterManager({initialValue, canWrite = false}) {
       ...current,
       cta: {...(current.cta || {}), ...patch},
     }));
+    setMessage('');
   }
 
-  async function onSave(event) {
-    event.preventDefault();
-    if (!canWrite) return;
+  function onDiscard() {
+    if (!dirty) return;
+    try {
+      setDoc(JSON.parse(baseline));
+      setMessage(adminText('Discarded'));
+      setError('');
+    } catch {
+      setDoc(initialValue || {companyLinks: [], cta: {}});
+    }
+  }
+
+  async function onPublish(event) {
+    event?.preventDefault?.();
+    if (!canWrite || !dirty) return;
     setSaving(true);
     setError('');
     setMessage('');
@@ -79,8 +100,10 @@ export default function FooterManager({initialValue, canWrite = false}) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Save failed');
-      setDoc(data.document);
-      setMessage('Footer saved.');
+      const next = data.document || doc;
+      setDoc(next);
+      setBaseline(JSON.stringify(next));
+      setMessage(adminText('Footer published'));
       router.refresh();
     } catch (err) {
       setError(err.message || 'Save failed');
@@ -94,136 +117,200 @@ export default function FooterManager({initialValue, canWrite = false}) {
   );
 
   return (
-    <form className="adm-card" onSubmit={onSave}>
-      {error ? <p className="adm-error">{adminText(error)}</p> : null}
-      {message ? <p className="adm-success">{adminText(message)}</p> : null}
-
-      <h2 className="adm-section-title" style={{marginTop: 0}}>{adminText("Company links")}</h2>
-      <p className="adm-section-help">{adminText("These links appear in the website footer. Logo is managed in Settings → Branding. Contact details come from Settings → Contact.")}</p>
-
-      <div className="adm-link-list">
-        {links.map((link, index) => {
-          const realIndex = (doc.companyLinks || []).findIndex((row) => row.id === link.id);
-          const i = realIndex >= 0 ? realIndex : index;
-          return (
-            <div key={link.id || index} className="adm-link-row">
-              <div className="adm-link-order">
-                <button type="button" className="adm-btn-ghost" disabled={!canWrite} onClick={() => moveLink(i, -1)} aria-label={adminText("Move up")}>
-                  ↑
-                </button>
-                <button type="button" className="adm-btn-ghost" disabled={!canWrite} onClick={() => moveLink(i, 1)} aria-label={adminText("Move down")}>
-                  ↓
-                </button>
-              </div>
-              <div className="adm-grid-2" style={{flex: 1}}>
-                <div className="adm-field" style={{marginBottom: 0}}>
-                  <label>{adminText("Label (English)")}</label>
-                  <input
-                    value={link.labelEn || ''}
-                    disabled={!canWrite}
-                    onChange={(e) => updateLink(i, {labelEn: e.target.value})}
-                  />
-                </div>
-                <div className="adm-field" style={{marginBottom: 0}}>
-                  <label>{adminText("Label (Arabic)")}</label>
-                  <input
-                    dir="rtl"
-                    value={link.labelAr || ''}
-                    disabled={!canWrite}
-                    onChange={(e) => updateLink(i, {labelAr: e.target.value})}
-                  />
-                </div>
-                <div className="adm-field" style={{marginBottom: 0}}>
-                  <label>{adminText("Page")}</label>
-                  <input
-                    value={link.path || ''}
-                    disabled={!canWrite}
-                    placeholder={adminText("about")}
-                    onChange={(e) => updateLink(i, {path: e.target.value})}
-                  />
-                </div>
-                <div className="adm-field" style={{marginBottom: 0, display: 'flex', alignItems: 'end'}}>
-                  <label className="adm-switch">
-                    <input
-                      type="checkbox"
-                      checked={!link.hidden}
-                      disabled={!canWrite}
-                      onChange={(e) => updateLink(i, {hidden: !e.target.checked})}
-                    />
-                    <span className="adm-switch-track" aria-hidden />
-                    <span>{adminText(link.hidden ? 'Hidden' : 'Visible')}</span>
-                  </label>
-                </div>
-              </div>
-              {canWrite ? (
-                <button type="button" className="adm-btn-danger" onClick={() => removeLink(i)}>{adminText("Remove")}</button>
-              ) : null}
-            </div>
-          );
-        })}
-      </div>
-
-      {canWrite ? (
-        <button type="button" className="adm-btn-ghost" style={{marginTop: 12}} onClick={addLink}>{adminText("Add link")}</button>
-      ) : null}
-
-      <h2 className="adm-section-title">{adminText("Call-to-action band")}</h2>
-      <p className="adm-section-help">{adminText("Optional. Leave blank to keep the default website wording.")}</p>
-      <div className="adm-grid-2">
-        <div className="adm-field">
-          <label>{adminText("Eyebrow (English)")}</label>
-          <input
-            value={doc.cta?.eyebrowEn || ''}
-            disabled={!canWrite}
-            onChange={(e) => updateCta({eyebrowEn: e.target.value})}
-          />
+    <div className="nv-studio">
+      <div className="nv-head">
+        <div>
+          <h1>{adminText('Footer')}</h1>
+          <p>
+            {adminText(
+              'Edit footer links and the call-to-action band. Logo lives in Branding.',
+            )}
+          </p>
         </div>
-        <div className="adm-field">
-          <label>{adminText("Eyebrow (Arabic)")}</label>
-          <input
-            dir="rtl"
-            value={doc.cta?.eyebrowAr || ''}
-            disabled={!canWrite}
-            onChange={(e) => updateCta({eyebrowAr: e.target.value})}
-          />
-        </div>
-        <div className="adm-field">
-          <label>{adminText("Title (English)")}</label>
-          <input
-            value={doc.cta?.titleEn || ''}
-            disabled={!canWrite}
-            onChange={(e) => updateCta({titleEn: e.target.value})}
-          />
-        </div>
-        <div className="adm-field">
-          <label>{adminText("Title (Arabic)")}</label>
-          <input
-            dir="rtl"
-            value={doc.cta?.titleAr || ''}
-            disabled={!canWrite}
-            onChange={(e) => updateCta({titleAr: e.target.value})}
-          />
-        </div>
-      </div>
-      <div className="adm-field">
-        <label>{adminText("Button page")}</label>
-        <input
-          value={doc.cta?.href || ''}
-          disabled={!canWrite}
-          placeholder={adminText("project-enquiry")}
-          onChange={(e) => updateCta({href: e.target.value})}
-        />
-      </div>
-
-      {canWrite ? (
-        <div style={{marginTop: 16}}>
-          <button type="submit" className="adm-btn" disabled={saving}>
-            {adminText(saving ? 'Saving…' : 'Save footer')}
+        <div className="nv-head-actions">
+          {dirty ? <span className="nv-pill amber">{adminText('Draft')}</span> : null}
+          {!dirty && message ? <span className="nv-pill green">{adminText('Published')}</span> : null}
+          <button
+            type="button"
+            className="nv-btn"
+            disabled={!canWrite || !dirty || saving}
+            onClick={onDiscard}
+          >
+            <RotateCcw size={16} />
+            {adminText('Revert')}
+          </button>
+          <button
+            type="button"
+            className="nv-btn primary"
+            disabled={!canWrite || !dirty || saving}
+            onClick={onPublish}
+          >
+            <Rocket size={16} />
+            {adminText(saving ? 'Publishing…' : 'Publish footer')}
           </button>
         </div>
-      ) : (
-        <p className="adm-section-help" style={{marginTop: 16}}>{adminText("Read-only for your role.")}</p>
-      )}
-    </form>
+      </div>
+
+      {error ? <p className="nv-msg is-error">{adminText(error)}</p> : null}
+      {message && !error ? <p className="nv-msg is-ok">{adminText(message)}</p> : null}
+
+      <div className="adm-card" style={{padding: 22}}>
+        <h2 className="adm-section-title" style={{marginTop: 0}}>
+          {adminText('Company links')}
+        </h2>
+        <p className="adm-section-help">
+          {adminText(
+            'These links appear in the website footer. Logo is managed in Settings → Branding. Contact details come from Settings → Contact.',
+          )}
+        </p>
+
+        <div className="adm-link-list">
+          {links.map((link, index) => {
+            const realIndex = (doc.companyLinks || []).findIndex((row) => row.id === link.id);
+            const i = realIndex >= 0 ? realIndex : index;
+            return (
+              <div key={link.id || index} className="adm-link-row">
+                <div className="adm-link-order">
+                  <button
+                    type="button"
+                    className="adm-btn-ghost"
+                    disabled={!canWrite}
+                    onClick={() => moveLink(i, -1)}
+                    aria-label={adminText('Move up')}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    className="adm-btn-ghost"
+                    disabled={!canWrite}
+                    onClick={() => moveLink(i, 1)}
+                    aria-label={adminText('Move down')}
+                  >
+                    ↓
+                  </button>
+                </div>
+                <div className="adm-grid-2" style={{flex: 1}}>
+                  <div className="adm-field" style={{marginBottom: 0}}>
+                    <label>{adminText('Label (English)')}</label>
+                    <input
+                      value={link.labelEn || ''}
+                      disabled={!canWrite}
+                      onChange={(e) => updateLink(i, {labelEn: e.target.value})}
+                    />
+                  </div>
+                  <div className="adm-field" style={{marginBottom: 0}}>
+                    <label>{adminText('Label (Arabic)')}</label>
+                    <input
+                      dir="rtl"
+                      value={link.labelAr || ''}
+                      disabled={!canWrite}
+                      onChange={(e) => updateLink(i, {labelAr: e.target.value})}
+                    />
+                  </div>
+                  <div className="adm-field" style={{marginBottom: 0}}>
+                    <label>{adminText('Page')}</label>
+                    <input
+                      value={link.path || ''}
+                      disabled={!canWrite}
+                      placeholder={adminText('about')}
+                      onChange={(e) => updateLink(i, {path: e.target.value})}
+                    />
+                  </div>
+                  <div
+                    className="adm-field"
+                    style={{marginBottom: 0, display: 'flex', alignItems: 'end'}}
+                  >
+                    <label className="adm-switch">
+                      <input
+                        type="checkbox"
+                        checked={!link.hidden}
+                        disabled={!canWrite}
+                        onChange={(e) => updateLink(i, {hidden: !e.target.checked})}
+                      />
+                      <span className="adm-switch-track" aria-hidden />
+                      <span>{adminText(link.hidden ? 'Hidden' : 'Visible')}</span>
+                    </label>
+                  </div>
+                </div>
+                {canWrite ? (
+                  <button
+                    type="button"
+                    className="nv-ibtn"
+                    onClick={() => removeLink(i)}
+                    aria-label={adminText('Remove')}
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+
+        {canWrite ? (
+          <button type="button" className="nv-add" style={{width: '100%', margin: '12px 0 0'}} onClick={addLink}>
+            <Plus size={16} />
+            {adminText('Add link')}
+          </button>
+        ) : null}
+
+        <h2 className="adm-section-title">{adminText('Call-to-action band')}</h2>
+        <p className="adm-section-help">
+          {adminText('Optional. Leave blank to keep the default website wording.')}
+        </p>
+        <div className="adm-grid-2">
+          <div className="adm-field">
+            <label>{adminText('Eyebrow (English)')}</label>
+            <input
+              value={doc.cta?.eyebrowEn || ''}
+              disabled={!canWrite}
+              onChange={(e) => updateCta({eyebrowEn: e.target.value})}
+            />
+          </div>
+          <div className="adm-field">
+            <label>{adminText('Eyebrow (Arabic)')}</label>
+            <input
+              dir="rtl"
+              value={doc.cta?.eyebrowAr || ''}
+              disabled={!canWrite}
+              onChange={(e) => updateCta({eyebrowAr: e.target.value})}
+            />
+          </div>
+          <div className="adm-field">
+            <label>{adminText('Title (English)')}</label>
+            <input
+              value={doc.cta?.titleEn || ''}
+              disabled={!canWrite}
+              onChange={(e) => updateCta({titleEn: e.target.value})}
+            />
+          </div>
+          <div className="adm-field">
+            <label>{adminText('Title (Arabic)')}</label>
+            <input
+              dir="rtl"
+              value={doc.cta?.titleAr || ''}
+              disabled={!canWrite}
+              onChange={(e) => updateCta({titleAr: e.target.value})}
+            />
+          </div>
+        </div>
+        <div className="adm-field">
+          <label>{adminText('Button page')}</label>
+          <input
+            value={doc.cta?.href || ''}
+            disabled={!canWrite}
+            placeholder={adminText('project-enquiry')}
+            onChange={(e) => updateCta({href: e.target.value})}
+          />
+        </div>
+
+        {!canWrite ? (
+          <p className="adm-section-help" style={{marginTop: 16}}>
+            {adminText('Read-only for your role.')}
+          </p>
+        ) : null}
+      </div>
+    </div>
   );
 }

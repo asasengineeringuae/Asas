@@ -20,6 +20,9 @@ import {
   listEnquiries,
   listMedia,
 } from '@/lib/cms/content-service';
+import {getAllPageSeo} from '@/lib/cms/seo/page-seo-store';
+import {seoChecklist} from '@/lib/cms/seo/model';
+import {readAdminLangCookie} from '@/lib/admin/locale';
 import AdminShell from '@/components/admin/AdminShell';
 import DashboardHome from '@/components/admin/ui/DashboardHome';
 
@@ -107,9 +110,12 @@ export default async function AdminDashboardPage() {
   const openJobs = jobs.filter((job) => String(job.status || '').toLowerCase() === 'open').length;
   const since30 = daysAgo(30);
   const since7 = daysAgo(7);
+  const since90 = daysAgo(90);
   const enquiries30 = enquiries.filter((item) => itemDate(item) >= since30).length;
   const enquiries7 = enquiries.filter((item) => itemDate(item) >= since7).length;
+  const enquiries90 = enquiries.filter((item) => itemDate(item) >= since90).length;
   const applications30 = applications.filter((item) => itemDate(item) >= since30).length;
+  const publishedProjects = projects.filter(isPublished).length;
 
   const pipeline = {
     new: 0,
@@ -180,45 +186,6 @@ export default async function AdminDashboardPage() {
   const enquiryTrend =
     enquiries30 === 0 ? 0 : Math.round(((enquiries7 * (30 / 7) - enquiries30) / Math.max(enquiries30, 1)) * 100);
 
-  const kpis = [
-    {
-      id: 'content',
-      label: 'Total content',
-      value: contentTotal,
-      trend: publishedTotal ? `+${Math.min(99, Math.round((publishedTotal / contentTotal) * 100))}% published` : 'No publish mix yet',
-      trendPositive: true,
-      href: '/admin/projects',
-      icon: 'folder',
-    },
-    {
-      id: 'enquiries',
-      label: 'Enquiries',
-      value: enquiries.length,
-      trend: newEnquiries ? `${newEnquiries} new waiting` : `${enquiries30} in last 30 days`,
-      trendPositive: newEnquiries === 0,
-      href: '/admin/crm/enquiries',
-      icon: 'message',
-    },
-    {
-      id: 'cards',
-      label: 'Card views',
-      value: cardTotals.views,
-      trend: `${cardTotals.published} published cards`,
-      trendPositive: true,
-      href: '/admin/corporate/employee-cards',
-      icon: 'users',
-    },
-    {
-      id: 'health',
-      label: 'Health score',
-      value: healthScore,
-      trend: healthIssueTotal ? `${healthIssueTotal} issues` : 'All clear',
-      trendPositive: healthIssueTotal === 0,
-      href: '/admin/reports',
-      icon: 'pulse',
-    },
-  ];
-
   const overview = monthBuckets([...enquiries, ...applications, ...activity]);
   const highlightIndex = overview.values.indexOf(Math.max(...overview.values, 0));
 
@@ -252,6 +219,48 @@ export default async function AdminDashboardPage() {
 
   const spark = monthBuckets(enquiries).values;
 
+  const latestEnquiries = [...enquiries]
+    .sort((a, b) => itemDate(b) - itemDate(a))
+    .slice(0, 6)
+    .map((item) => ({
+      id: item.id || `${item.email}-${item.createdAt}`,
+      name: item.name || item.fullName || '',
+      email: item.email || '',
+      subject: item.subject || item.message?.slice?.(0, 48) || '',
+      service: item.service || item.serviceLabel || '',
+      status: item.status || 'new',
+      at: item.createdAt || item.submittedAt || item.updatedAt || null,
+    }));
+
+  const sectorMap = new Map();
+  for (const item of enquiries) {
+    const label = String(item.serviceLabel || item.service || item.sector || 'General').trim() || 'General';
+    sectorMap.set(label, (sectorMap.get(label) || 0) + 1);
+  }
+  const sectorBreakdown = [...sectorMap.entries()]
+    .map(([label, count]) => ({label, count}))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6);
+
+  let seoScore = null;
+  try {
+    const {entries} = await getAllPageSeo();
+    const list = Object.values(entries || {});
+    if (list.length) {
+      const checks = list.map((entry) => seoChecklist(entry));
+      const avgChecks =
+        checks.reduce((sum, row) => sum + Number(row.score || 0), 0) / checks.length;
+      const maxChecks = checks[0]?.max || 13;
+      seoScore = {
+        avg: Math.round((avgChecks / maxChecks) * 100),
+        avgChecks: Math.round(avgChecks * 10) / 10,
+        maxChecks,
+      };
+    }
+  } catch {
+    seoScore = null;
+  }
+
   const reports = {
     healthScore,
     healthIssues,
@@ -259,12 +268,14 @@ export default async function AdminDashboardPage() {
     pipeline,
     publish: {
       published: publishedTotal,
+      publishedProjects,
       drafts: draftTotal,
       testimonials: testimonials.length,
       applications: applications.length,
       applications30,
       enquiries30,
       enquiries7,
+      enquiries90,
       clients: clients.length,
       media: media.length,
       users: users.length,
@@ -289,20 +300,19 @@ export default async function AdminDashboardPage() {
     String(user?.name || '')
       .trim()
       .split(/\s+/)[0] || 'Admin';
+  const lang = await readAdminLangCookie();
 
   return (
-    <AdminShell
-      user={user}
-      navItems={navItems}
-      title={adminText("Dashboard")}
-      subtitle={adminText("Analytics overview for content, CRM, and digital cards")}
-    >
+    <AdminShell user={user} navItems={navItems}>
       <DashboardHome
         firstName={firstName}
-        kpis={kpis}
         reports={reports}
         newEnquiries={newEnquiries}
         activity={activity}
+        latestEnquiries={latestEnquiries}
+        sectorBreakdown={sectorBreakdown}
+        seoScore={seoScore}
+        lang={lang}
         roleLabel={ROLE_LABELS[user.role] || user.role}
       />
     </AdminShell>

@@ -1,11 +1,12 @@
 
-import {adminText} from '@/lib/admin/translate';
 import {Suspense} from 'react';
+import {adminText} from '@/lib/admin/translate';
 import {requireAdminPage} from '@/lib/cms/guard';
 import {hasPermission, PERMS} from '@/lib/cms/permissions';
 import {getSeoSettings} from '@/lib/cms/seo-store';
 import AdminShell from '@/components/admin/AdminShell';
 import SeoControlCenter from '@/components/admin/seo/SeoControlCenter';
+import './seo-studio.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,16 +19,11 @@ export default async function AdminSeoPage({searchParams}) {
   const initialTab = typeof params?.tab === 'string' ? params.tab : 'overview';
 
   return (
-    <AdminShell
-      user={user}
-      navItems={navItems}
-      title={adminText("SEO Control Center")}
-      subtitle={adminText("Page metadata, redirects, sitemap, and robots for the public site")}
-    >
+    <AdminShell user={user} navItems={navItems}>
       <Suspense
         fallback={
-          <div className="cms-card">
-            <p style={{margin: 0, color: 'var(--cms-muted)'}}>{adminText("Loading SEO Control Center…")}</p>
+          <div className="seo-card seo-loading">
+            {adminText('Loading SEO Control Center…')}
           </div>
         }
       >

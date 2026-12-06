@@ -47,6 +47,7 @@ export default async function AdminVideosPage() {
     >
       <CollectionTable
         resource="videos"
+        basePath="/admin/videos"
         items={items}
         titleKey="title"
         slugKey="slug"

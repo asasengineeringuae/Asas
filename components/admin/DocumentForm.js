@@ -1,10 +1,17 @@
 'use client';
+
 import {adminText} from '@/lib/admin/translate';
-
-
 import {useMemo, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import MediaPicker from '@/components/admin/media/MediaPicker';
+import {
+  FormButton,
+  FormInput,
+  FormSelect,
+  FormTextarea,
+  FormToggle,
+} from '@/components/admin/ui/form/FormControls';
+import {useToast} from '@/components/admin/ui/ToastProvider';
 
 function getByPath(obj, path) {
   if (!path) return obj;
@@ -65,6 +72,8 @@ export default function DocumentForm({
   sectorCardsEditor = false,
 }) {
   const router = useRouter();
+  const {toast} = useToast();
+  const [baseline, setBaseline] = useState(() => JSON.stringify(initialValue || {}));
   const [doc, setDoc] = useState(initialValue || {});
   const [jsonDrafts, setJsonDrafts] = useState(() => {
     const map = {};
@@ -76,6 +85,7 @@ export default function DocumentForm({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const dirty = JSON.stringify(doc) !== baseline;
 
   const fieldRows = useMemo(() => {
     const map = Object.fromEntries(fields.map((f) => [f.key, f]));
@@ -197,11 +207,15 @@ export default function DocumentForm({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Save failed');
-      setDoc(data.document);
+      const next = data.document || payload;
+      setDoc(next);
+      setBaseline(JSON.stringify(next));
       setMessage('Saved.');
+      toast({title: 'Saved', variant: 'success'});
       router.refresh();
     } catch (err) {
       setError(err.message || 'Save failed');
+      toast({title: 'Save failed', description: err.message, variant: 'error'});
     } finally {
       setSaving(false);
     }
@@ -223,67 +237,56 @@ export default function DocumentForm({
 
     if (field.type === 'checkbox') {
       return (
-        <label className="adm-check" style={{marginTop: 0}}>
-          <input
-            type="checkbox"
+        <div style={{marginBottom: 14}}>
+          <FormToggle
+            id={`df-${field.key}`}
+            label={field.label}
             checked={Boolean(getByPath(doc, field.key))}
-            onChange={(e) => setField(field.key, e.target.checked)}
             disabled={disabled}
+            onChange={(next) => setField(field.key, next)}
           />
-          {adminText(field.label)}
-        </label>
+        </div>
       );
     }
 
     if (field.type === 'json') {
       return (
-        <div className="adm-field">
-          <label htmlFor={`df-${field.key}`}>{adminText(field.label)}</label>
-          <textarea
-            id={`df-${field.key}`}
-            rows={field.rows || 8}
-            value={jsonDrafts[field.key] ?? toUiValue(doc, field)}
-            onChange={(e) => setJsonDrafts((prev) => ({...prev, [field.key]: e.target.value}))}
-            disabled={disabled}
-            style={{fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: 12}}
-          />
-        </div>
+        <FormTextarea
+          id={`df-${field.key}`}
+          label={field.label}
+          rows={field.rows || 8}
+          value={jsonDrafts[field.key] ?? toUiValue(doc, field)}
+          disabled={disabled}
+          onChange={(next) => setJsonDrafts((prev) => ({...prev, [field.key]: next}))}
+          style={{fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: 12}}
+        />
       );
     }
 
     if (field.type === 'textarea') {
       return (
-        <div className="adm-field">
-          <label htmlFor={`df-${field.key}`}>{adminText(field.label)}</label>
-          <textarea
-            id={`df-${field.key}`}
-            rows={field.rows || 4}
-            value={toUiValue(doc, field)}
-            dir={field.dir}
-            onChange={(e) => setField(field.key, e.target.value)}
-            disabled={disabled}
-          />
-        </div>
+        <FormTextarea
+          id={`df-${field.key}`}
+          label={field.label}
+          rows={field.rows || 4}
+          value={toUiValue(doc, field)}
+          dir={field.dir}
+          disabled={disabled}
+          onChange={(next) => setField(field.key, next)}
+        />
       );
     }
 
     if (field.type === 'select') {
       return (
-        <div className="adm-field">
-          <label htmlFor={`df-${field.key}`}>{adminText(field.label)}</label>
-          <select
-            id={`df-${field.key}`}
-            value={toUiValue(doc, field)}
-            onChange={(e) => setField(field.key, e.target.value)}
-            disabled={disabled}
-          >
-            {(field.options || []).map((opt) => (
-              <option key={String(opt.value)} value={opt.value}>
-                {adminText(opt.label)}
-              </option>
-            ))}
-          </select>
-        </div>
+        <FormSelect
+          id={`df-${field.key}`}
+          label={field.label}
+          value={toUiValue(doc, field)}
+          options={field.options || []}
+          disabled={disabled}
+          onChange={(next) => setField(field.key, next)}
+        />
       );
     }
 
@@ -308,24 +311,28 @@ export default function DocumentForm({
     }
 
     return (
-      <div className="adm-field">
-        <label htmlFor={`df-${field.key}`}>{adminText(field.label)}</label>
-        <input
-          id={`df-${field.key}`}
-          type={field.type === 'number' ? 'number' : 'text'}
-          value={toUiValue(doc, field)}
-          dir={field.dir}
-          onChange={(e) =>
-            setField(field.key, field.type === 'number' ? e.target.value : e.target.value)
-          }
-          disabled={disabled}
-        />
-      </div>
+      <FormInput
+        id={`df-${field.key}`}
+        label={field.label}
+        type={
+          field.type === 'number'
+            ? 'number'
+            : field.type === 'email'
+              ? 'email'
+              : field.type === 'url'
+                ? 'url'
+                : 'text'
+        }
+        value={toUiValue(doc, field)}
+        dir={field.dir}
+        disabled={disabled}
+        onChange={(next) => setField(field.key, next)}
+      />
     );
   }
 
   return (
-    <form className="adm-card" onSubmit={onSubmit}>
+    <form className="adm-card" onSubmit={onSubmit} style={{padding: 22}}>
       {title ? (
         <h2 className="adm-section-title" style={{marginTop: 0}}>
           {adminText(title)}
@@ -726,13 +733,17 @@ export default function DocumentForm({
       )}
 
       {canWrite ? (
-        <div style={{marginTop: 16}}>
-          <button type="submit" className="adm-btn" disabled={saving}>
-            {adminText(saving ? 'Saving…' : 'Save')}
-          </button>
+        <div className="fk-action-bar">
+          {dirty ? <span className="fk-dirty">{adminText('Unsaved changes')}</span> : null}
+          <span className="spacer" />
+          <FormButton type="submit" variant="primary" loading={saving} disabled={!dirty}>
+            {adminText('Save')}
+          </FormButton>
         </div>
       ) : (
-        <p style={{marginTop: 16, color: '#5b6472', fontSize: 14}}>{adminText("Read-only for your role.")}</p>
+        <p style={{marginTop: 16, color: 'var(--cms-muted)', fontSize: 14}}>
+          {adminText('Read-only for your role.')}
+        </p>
       )}
     </form>
   );

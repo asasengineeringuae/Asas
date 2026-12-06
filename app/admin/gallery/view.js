@@ -32,6 +32,7 @@ export default async function AdminGalleryPage() {
     >
       <CollectionTable
         resource="gallery"
+        basePath="/admin/gallery"
         items={items}
         titleKey="title"
         slugKey="slug"

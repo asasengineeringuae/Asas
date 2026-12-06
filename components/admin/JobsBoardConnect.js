@@ -2,16 +2,24 @@
 
 import {useState} from 'react';
 import {useRouter} from 'next/navigation';
+import {RefreshCw, Save} from 'lucide-react';
 import {adminText} from '@/lib/admin/translate';
+import {
+  FormActionBar,
+  FormButton,
+  FormInput,
+  FormSelect,
+  FormToggle,
+} from '@/components/admin/ui/form/FormControls';
 
 const JOB_BOARD_PROVIDERS = [
-  {id: 'auto', label: 'Auto-detect from URL'},
-  {id: 'indeed', label: 'Indeed XML feed'},
-  {id: 'greenhouse', label: 'Greenhouse job board'},
-  {id: 'lever', label: 'Lever job board'},
-  {id: 'workable', label: 'Workable job board'},
-  {id: 'rss', label: 'RSS / Atom'},
-  {id: 'json', label: 'JSON feed'},
+  {value: 'auto', label: 'Auto-detect from URL'},
+  {value: 'indeed', label: 'Indeed XML feed'},
+  {value: 'greenhouse', label: 'Greenhouse job board'},
+  {value: 'lever', label: 'Lever job board'},
+  {value: 'workable', label: 'Workable job board'},
+  {value: 'rss', label: 'RSS / Atom'},
+  {value: 'json', label: 'JSON feed'},
 ];
 
 export default function JobsBoardConnect({config: initial}) {
@@ -56,103 +64,104 @@ export default function JobsBoardConnect({config: initial}) {
   }
 
   return (
-    <section className="cms-card" style={{marginBottom: 24}}>
-      <h2 style={{marginTop: 0}}>{adminText('Job board connection')}</h2>
-      <p className="ecs-help">
-        {adminText(
-          'Indeed does not give a public “pull my ads” API. Use an Indeed XML feed from your ATS, or connect Greenhouse, Lever, or Workable — those boards can post to Indeed and this site at the same time.',
-        )}
-      </p>
-
-      <div className="adm-field">
-        <label>
-          <input
-            type="checkbox"
-            checked={Boolean(config.enabled)}
-            onChange={(event) => setField('enabled', event.target.checked)}
-          />{' '}
-          {adminText('Enable sync')}
-        </label>
+    <section className="careers-card careers-board">
+      <div className="careers-card-head">
+        <div>
+          <h2>{adminText('Job board connection')}</h2>
+          <p>
+            {adminText(
+              'Connect an Indeed XML feed from your ATS, or sync Greenhouse, Lever, or Workable so open roles stay up to date here.',
+            )}
+          </p>
+        </div>
+        <span className={`careers-chip${config.enabled ? ' is-live' : ' is-off'}`}>
+          {adminText(config.enabled ? 'Sync on' : 'Sync off')}
+        </span>
       </div>
 
-      <div className="adm-field">
-        <label>{adminText('Source')}</label>
-        <select value={config.provider || 'auto'} onChange={(event) => setField('provider', event.target.value)}>
-          {JOB_BOARD_PROVIDERS.map((item) => (
-            <option key={item.id} value={item.id}>
-              {adminText(item.label)}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="adm-field">
-        <label>{adminText('Feed URL (Indeed XML, RSS, or JSON)')}</label>
-        <input
-          dir="ltr"
-          value={config.feedUrl || ''}
-          onChange={(event) => setField('feedUrl', event.target.value)}
-          placeholder="https://…/indeed.xml"
+      <div className="careers-board-toggles">
+        <FormToggle
+          id="jobs-board-enabled"
+          checked={Boolean(config.enabled)}
+          onChange={(value) => setField('enabled', value)}
+          label="Enable sync"
+        />
+        <FormToggle
+          id="jobs-board-close-missing"
+          checked={config.closeMissing !== false}
+          onChange={(value) => setField('closeMissing', value)}
+          label="Close imported roles that disappeared from the feed"
         />
       </div>
 
-      <div className="adm-field">
-        <label>{adminText('Greenhouse board token')}</label>
-        <input
+      <div className="careers-board-grid">
+        <FormSelect
+          id="jobs-board-provider"
+          label="Source"
+          value={config.provider || 'auto'}
+          onChange={(value) => setField('provider', value)}
+          options={JOB_BOARD_PROVIDERS}
+        />
+        <div className="careers-board-feed">
+          <FormInput
+            id="jobs-board-feed"
+            label="Feed URL (Indeed XML, RSS, or JSON)"
+            dir="ltr"
+            value={config.feedUrl || ''}
+            onChange={(value) => setField('feedUrl', value)}
+            placeholder="https://…/indeed.xml"
+          />
+        </div>
+        <FormInput
+          id="jobs-board-greenhouse"
+          label="Greenhouse board token"
           dir="ltr"
           value={config.greenhouseBoard || ''}
-          onChange={(event) => setField('greenhouseBoard', event.target.value)}
+          onChange={(value) => setField('greenhouseBoard', value)}
           placeholder="your-company"
         />
-      </div>
-      <div className="adm-field">
-        <label>{adminText('Lever company slug')}</label>
-        <input
+        <FormInput
+          id="jobs-board-lever"
+          label="Lever company slug"
           dir="ltr"
           value={config.leverCompany || ''}
-          onChange={(event) => setField('leverCompany', event.target.value)}
+          onChange={(value) => setField('leverCompany', value)}
           placeholder="your-company"
         />
-      </div>
-      <div className="adm-field">
-        <label>{adminText('Workable account')}</label>
-        <input
+        <FormInput
+          id="jobs-board-workable"
+          label="Workable account"
           dir="ltr"
           value={config.workableAccount || ''}
-          onChange={(event) => setField('workableAccount', event.target.value)}
+          onChange={(value) => setField('workableAccount', value)}
           placeholder="your-account"
         />
       </div>
 
-      <div className="adm-field">
-        <label>
-          <input
-            type="checkbox"
-            checked={config.closeMissing !== false}
-            onChange={(event) => setField('closeMissing', event.target.checked)}
-          />{' '}
-          {adminText('Close imported roles that disappeared from the feed')}
-        </label>
+      <div className="careers-board-status" role="status">
+        {config.lastSyncAt ? (
+          <span>
+            {adminText('Last sync:')} {config.lastSyncAt}
+            {config.lastSyncCount != null ? ` · ${config.lastSyncCount}` : ''}
+          </span>
+        ) : (
+          <span>{adminText('No sync yet')}</span>
+        )}
+        {config.lastSyncError ? <span className="is-err">{config.lastSyncError}</span> : null}
+        {message ? <span className="is-ok">{message}</span> : null}
+        {error ? <span className="is-err">{error}</span> : null}
       </div>
 
-      {config.lastSyncAt ? (
-        <p className="ecs-help">
-          {adminText('Last sync:')} {config.lastSyncAt}
-          {config.lastSyncCount != null ? ` · ${config.lastSyncCount}` : ''}
-        </p>
-      ) : null}
-      {config.lastSyncError ? <p className="ecs-help">{config.lastSyncError}</p> : null}
-      {message ? <p className="ecs-help">{message}</p> : null}
-      {error ? <p className="ecs-help">{error}</p> : null}
-
-      <div style={{display: 'flex', gap: 10, flexWrap: 'wrap'}}>
-        <button type="button" className="adm-btn-ghost" disabled={Boolean(busy)} onClick={() => post('save')}>
+      <FormActionBar>
+        <FormButton variant="ghost" disabled={Boolean(busy)} onClick={() => post('save')}>
+          <Save size={15} />
           {busy === 'save' ? adminText('Saving…') : adminText('Save connection')}
-        </button>
-        <button type="button" className="adm-btn" disabled={Boolean(busy)} onClick={() => post('sync')}>
+        </FormButton>
+        <FormButton variant="primary" disabled={Boolean(busy)} onClick={() => post('sync')}>
+          <RefreshCw size={15} />
           {busy === 'sync' ? adminText('Syncing…') : adminText('Sync jobs now')}
-        </button>
-      </div>
+        </FormButton>
+      </FormActionBar>
     </section>
   );
 }

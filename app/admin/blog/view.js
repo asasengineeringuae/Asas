@@ -57,6 +57,7 @@ export default async function AdminBlogPage() {
     >
       <CollectionTable
         resource="blog-posts"
+        basePath="/admin/blog"
         items={items}
         titleKey="title"
         slugKey="slug"

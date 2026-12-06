@@ -4,6 +4,8 @@ import {useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {adminText} from '@/lib/admin/translate';
 import MediaPicker from '@/components/admin/media/MediaPicker';
+import {FormButton} from '@/components/admin/ui/form/FormControls';
+import {useToast} from '@/components/admin/ui/ToastProvider';
 
 const SITE_ORIGIN = 'https://www.asasengg.ae';
 
@@ -13,6 +15,16 @@ export function toPublicUrl(href) {
   if (/^(https?:|mailto:|tel:)/i.test(value)) return value;
   if (value.startsWith('/')) return `${SITE_ORIGIN}${value}`;
   return value;
+}
+
+function toColorInputValue(value) {
+  const raw = String(value || '').trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(raw)) return raw.toLowerCase();
+  if (/^#[0-9a-fA-F]{3}$/.test(raw)) {
+    const [, a, b, c] = raw;
+    return `#${a}${a}${b}${b}${c}${c}`.toLowerCase();
+  }
+  return '#e8e8e8';
 }
 
 function newLink(index) {
@@ -30,6 +42,7 @@ function newLink(index) {
 
 export default function LinkInBioEditor({initialValue, canWrite}) {
   const router = useRouter();
+  const {toast} = useToast();
   const [doc, setDoc] = useState(() => {
     const next = initialValue || {links: []};
     return {
@@ -103,9 +116,11 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
         links: (saved.links || []).map((link) => ({...link, href: toPublicUrl(link.href)})),
       });
       setMessage(adminText('Link page saved.'));
+      toast({title: 'Link page saved', variant: 'success'});
       router.refresh();
     } catch (err) {
       setError(err.message || 'Save failed');
+      toast({title: 'Save failed', description: err.message, variant: 'error'});
     } finally {
       setSaving(false);
     }
@@ -125,12 +140,12 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
         </p>
         <div className="adm-field">
           <label>{adminText('Live URL')}</label>
-          <div style={{display: 'flex', gap: 8, flexWrap: 'wrap'}}>
+          <div className="links-editor-url">
             <input value={publicPage} readOnly />
-            <button type="button" className="adm-btn-ghost" onClick={() => copyUrl(publicPage)}>
+            <FormButton type="button" variant="ghost" onClick={() => copyUrl(publicPage)}>
               {adminText('Copy')}
-            </button>
-            <a className="adm-btn-ghost" href={publicPage} target="_blank" rel="noreferrer">
+            </FormButton>
+            <a className="fk-btn ghost" href={publicPage} target="_blank" rel="noreferrer">
               {adminText('Open')}
             </a>
           </div>
@@ -156,11 +171,24 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
           </div>
           <div className="adm-field">
             <label>{adminText('Background colour')}</label>
-            <input
-              value={doc.background || '#e8e8e8'}
-              disabled={!canWrite}
-              onChange={(e) => patch({background: e.target.value})}
-            />
+            <div className="links-editor-color">
+              <input
+                type="color"
+                className="links-editor-color-swatch"
+                value={toColorInputValue(doc.background)}
+                disabled={!canWrite}
+                aria-label={adminText('Pick background colour')}
+                onChange={(e) => patch({background: e.target.value})}
+              />
+              <input
+                className="links-editor-color-hex"
+                value={doc.background || '#e8e8e8'}
+                disabled={!canWrite}
+                placeholder="#e8e8e8"
+                spellCheck={false}
+                onChange={(e) => patch({background: e.target.value})}
+              />
+            </div>
           </div>
           <div className="adm-field">
             <label>{adminText('Title (English)')}</label>
@@ -206,7 +234,7 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
           canWrite={canWrite}
           enableFocal={false}
         />
-        <label className="links-editor-active" style={{marginTop: 8, width: 'fit-content'}}>
+        <label className="links-editor-active links-editor-profile-status">
           <input
             type="checkbox"
             checked={doc.published !== false}
@@ -244,37 +272,39 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
                   <span className="links-editor-clicks">
                     {adminText('Clicks')}: {Number(link.clicks) || 0}
                   </span>
-                  <div className="links-editor-move">
-                    <button
-                      type="button"
-                      className="adm-btn-ghost"
-                      disabled={!canWrite}
-                      onClick={() => moveLink(index, -1)}
-                    >
-                      ↑
-                    </button>
-                    <button
-                      type="button"
-                      className="adm-btn-ghost"
-                      disabled={!canWrite}
-                      onClick={() => moveLink(index, 1)}
-                    >
-                      ↓
-                    </button>
+                  <div className="links-editor-toolbar-actions">
+                    <div className="links-editor-move">
+                      <button
+                        type="button"
+                        className="adm-btn-ghost"
+                        disabled={!canWrite}
+                        onClick={() => moveLink(index, -1)}
+                      >
+                        ↑
+                      </button>
+                      <button
+                        type="button"
+                        className="adm-btn-ghost"
+                        disabled={!canWrite}
+                        onClick={() => moveLink(index, 1)}
+                      >
+                        ↓
+                      </button>
+                    </div>
+                    {canWrite ? (
+                      <button
+                        type="button"
+                        className="adm-btn-danger"
+                        onClick={() => patch({links: links.filter((_, i) => i !== index)})}
+                      >
+                        {adminText('Remove')}
+                      </button>
+                    ) : null}
                   </div>
-                  {canWrite ? (
-                    <button
-                      type="button"
-                      className="adm-btn-danger"
-                      onClick={() => patch({links: links.filter((_, i) => i !== index)})}
-                    >
-                      {adminText('Remove')}
-                    </button>
-                  ) : null}
                 </header>
 
                 <div className="adm-grid-2">
-                  <div className="adm-field" style={{marginBottom: 0}}>
+                  <div className="adm-field">
                     <label>{adminText('Title (English)')}</label>
                     <input
                       value={link.titleEn || ''}
@@ -282,7 +312,7 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
                       onChange={(e) => patchLink(index, {titleEn: e.target.value})}
                     />
                   </div>
-                  <div className="adm-field" style={{marginBottom: 0}}>
+                  <div className="adm-field">
                     <label>{adminText('Title (Arabic)')}</label>
                     <input
                       dir="rtl"
@@ -302,14 +332,14 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
                       placeholder="https://www.asasengg.ae/downloads/asas-company-profile.pdf"
                       onChange={(e) => patchLink(index, {href: e.target.value})}
                     />
-                    <button
+                    <FormButton
                       type="button"
-                      className="adm-btn-ghost"
+                      variant="ghost"
                       disabled={!href}
                       onClick={() => copyUrl(href)}
                     >
                       {adminText('Copy')}
-                    </button>
+                    </FormButton>
                   </div>
                 </div>
 
@@ -327,22 +357,22 @@ export default function LinkInBioEditor({initialValue, canWrite}) {
         </div>
 
         {canWrite ? (
-          <button
+          <FormButton
             type="button"
-            className="adm-btn-ghost"
-            style={{marginTop: 12}}
+            variant="ghost"
+            className="links-editor-add"
             onClick={() => patch({links: [...links, newLink(links.length)]})}
           >
             {adminText('Add link')}
-          </button>
+          </FormButton>
         ) : null}
       </section>
 
       {canWrite ? (
-        <div>
-          <button type="submit" className="adm-btn" disabled={saving}>
-            {adminText(saving ? 'Saving…' : 'Save link page')}
-          </button>
+        <div className="links-editor-foot">
+          <FormButton type="submit" variant="primary" loading={saving}>
+            {adminText('Save link page')}
+          </FormButton>
         </div>
       ) : (
         <p className="adm-section-help">{adminText('Read-only for your role.')}</p>

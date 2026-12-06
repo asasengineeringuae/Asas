@@ -74,6 +74,7 @@ export default async function AdminSectorsPage() {
     >
       <CollectionTable
         resource="sectors"
+        basePath="/admin/sectors"
         items={items}
         titleKey="title"
         slugKey="slug"

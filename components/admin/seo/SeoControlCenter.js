@@ -1,11 +1,20 @@
 'use client';
+
 import {adminText} from '@/lib/admin/translate';
-
-
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import Link from 'next/link';
 import {useRouter, useSearchParams} from 'next/navigation';
-import {AlertTriangle, Search} from 'lucide-react';
+import {
+  AlertTriangle,
+  Check,
+  FileText,
+  ListChecks,
+  Minus,
+  RefreshCw,
+  Search,
+  WandSparkles,
+  X,
+} from 'lucide-react';
 import MediaPicker from '@/components/admin/media/MediaPicker';
 import EmptyState from '@/components/admin/ui/EmptyState';
 import StatusBadge from '@/components/admin/ui/StatusBadge';
@@ -29,20 +38,66 @@ function pathLabel(path) {
   return path ? `/${path}` : '/';
 }
 
-function statusForEntry(entry) {
-  if (!entry) return 'draft';
-  const checklist = seoChecklist(entry);
-  if (entry.robotsIndex === false) return 'archived';
-  if (checklist.score >= checklist.max - 1) return 'published';
-  if (entry.titleEn || entry.descriptionEn) return 'review';
-  return 'draft';
+function metaFieldStatus(value, {goodMin, goodMax} = {}) {
+  const text = String(value || '').trim();
+  if (!text) return 'bad';
+  if (goodMin != null && (text.length < goodMin || text.length > goodMax)) return 'warn';
+  return 'ok';
 }
 
-function statusLabel(status) {
-  if (status === 'published') return 'Healthy';
-  if (status === 'review') return 'Needs work';
-  if (status === 'archived') return 'Noindex';
-  return 'Incomplete';
+function ScoreRing({score = 0}) {
+  const pct = Math.max(0, Math.min(100, Number(score) || 0)) / 100;
+  const r = 57;
+  const c = 2 * Math.PI * r;
+  const offset = c * (1 - pct);
+  return (
+    <svg width="128" height="128" viewBox="0 0 128 128" style={{direction: 'ltr'}} aria-hidden>
+      <defs>
+        <linearGradient id="seo-score-ring" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#070463" />
+          <stop offset="1" stopColor="#A02315" />
+        </linearGradient>
+      </defs>
+      <circle cx="64" cy="64" r={r} fill="none" stroke="var(--cms-border)" strokeWidth="14" />
+      <circle
+        cx="64"
+        cy="64"
+        r={r}
+        fill="none"
+        stroke="url(#seo-score-ring)"
+        strokeWidth="14"
+        strokeLinecap="round"
+        strokeDasharray={c}
+        strokeDashoffset={offset}
+        transform="rotate(-90 64 64)"
+      />
+      <text
+        x="50%"
+        y="50%"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize="38"
+        fontWeight="700"
+        fill="var(--cms-text)"
+        fontFamily="Montserrat, Inter, sans-serif"
+      >
+        {Math.round(Number(score) || 0)}
+      </text>
+    </svg>
+  );
+}
+
+function OkMark({status}) {
+  const Icon = status === 'ok' ? Check : status === 'warn' ? Minus : X;
+  return (
+    <span className={`seo-okk${status === 'ok' ? '' : ` ${status}`}`}>
+      <Icon size={15} strokeWidth={status === 'ok' ? 2.6 : 2.2} />
+    </span>
+  );
+}
+
+function issueCountForRow(issues, key) {
+  return issues.filter((issue) => issue.key === key).length;
 }
 
 function newRedirect() {
@@ -328,10 +383,12 @@ export default function SeoControlCenter({
   const [redirects, setRedirects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
+  const [pageFilter, setPageFilter] = useState('all');
   const [pagesMode, setPagesMode] = useState('table'); // table | bulk
   const [selectedKey, setSelectedKey] = useState(null);
   const [draft, setDraft] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [rescanning, setRescanning] = useState(false);
 
   const selectTab = useCallback(
     (nextTab) => {
@@ -363,14 +420,55 @@ export default function SeoControlCenter({
 
   const filteredPages = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return pageRows;
-    return pageRows.filter((row) =>
-      [row.key, row.path, row.labelEn, row.labelAr, row.titleEn, row.titleAr]
+    return pageRows.filter((row) => {
+      if (pageFilter === 'missingTitle' && String(row.titleEn || '').trim()) return false;
+      if (pageFilter === 'noOg' && String(row.ogImage || '').trim()) return false;
+      if (pageFilter === 'needsDescription' && String(row.descriptionEn || '').trim()) return false;
+      if (!q) return true;
+      return [row.key, row.path, row.labelEn, row.labelAr, row.titleEn, row.titleAr]
         .join(' ')
         .toLowerCase()
-        .includes(q),
-    );
-  }, [pageRows, query]);
+        .includes(q);
+    });
+  }, [pageRows, query, pageFilter]);
+
+  const filterCounts = useMemo(() => {
+    let missingTitle = 0;
+    let noOg = 0;
+    let needsDescription = 0;
+    for (const row of pageRows) {
+      if (!String(row.titleEn || '').trim()) missingTitle += 1;
+      if (!String(row.ogImage || '').trim()) noOg += 1;
+      if (!String(row.descriptionEn || '').trim()) needsDescription += 1;
+    }
+    return {all: pageRows.length, missingTitle, noOg, needsDescription};
+  }, [pageRows]);
+
+  const severity = useMemo(() => {
+    const list = audit?.issues || [];
+    const counts = {critical: 0, high: 0, medium: 0, low: 0};
+    for (const issue of list) {
+      if (issue.severity === 'error') {
+        if (/missing title|canonical/i.test(issue.issue || '')) counts.critical += 1;
+        else counts.high += 1;
+      } else if (issue.severity === 'warn') {
+        counts.medium += 1;
+      } else {
+        counts.low += 1;
+      }
+    }
+    const total = counts.critical + counts.high + counts.medium + counts.low || 1;
+    return {
+      ...counts,
+      total: counts.critical + counts.high + counts.medium + counts.low,
+      pct: {
+        critical: (counts.critical / total) * 100,
+        high: (counts.high / total) * 100,
+        medium: (counts.medium / total) * 100,
+        low: (counts.low / total) * 100,
+      },
+    };
+  }, [audit]);
 
   const openEditor = useCallback(
     (key) => {
@@ -571,18 +669,148 @@ export default function SeoControlCenter({
   const disallowAll = settings.robotsIndex === false;
   const sitemapIncluded = pageRows.filter((row) => row.sitemapInclude !== false).length;
   const sitemapExcluded = pageRows.length - sitemapIncluded;
+  const maxScore = summary.maxScore || 13;
+  const avgScore = summary.avgScore ?? 0;
+  const overallScore = maxScore ? Math.round((avgScore / maxScore) * 100) : 0;
+  const scoreLabel =
+    overallScore >= 80 ? 'Good' : overallScore >= 60 ? 'Fair' : overallScore >= 40 ? 'Needs work' : 'Poor';
+
+  const overviewPages = filteredPages.slice(0, 6);
+
+  async function onRescan() {
+    setRescanning(true);
+    try {
+      await loadAll();
+      toast({title: 'Site re-scanned', variant: 'success'});
+    } finally {
+      setRescanning(false);
+    }
+  }
+
+  function renderPagesTable(rows, {showActions = true} = {}) {
+    return (
+      <table className="seo-table">
+        <thead>
+          <tr>
+            <th>{adminText('Page')}</th>
+            <th className="ctr">{adminText('Title')}</th>
+            <th className="ctr">{adminText('Description')}</th>
+            <th className="ctr">{adminText('OG image')}</th>
+            <th>{adminText('Checklist')}</th>
+            <th>{adminText('Issues')}</th>
+            {showActions ? <th /> : null}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => {
+            const checklist = seoChecklist(row);
+            const issueCount = issueCountForRow(issues, row.key);
+            const titleStatus = metaFieldStatus(row.titleEn, {goodMin: 30, goodMax: 60});
+            const descStatus = metaFieldStatus(row.descriptionEn, {goodMin: 120, goodMax: 160});
+            const ogStatus = String(row.ogImage || '').trim() ? 'ok' : 'bad';
+            const pct = checklist.max ? Math.round((checklist.score / checklist.max) * 100) : 0;
+            return (
+              <tr key={row.key} onClick={() => openEditor(row.key)}>
+                <td style={{width: '34%'}}>
+                  <div className="seo-pg">
+                    <span className="seo-pgi">
+                      <FileText size={16} />
+                    </span>
+                    <div>
+                      <b>{adminText(row.labelEn || row.key)}</b>
+                      <span>{adminText(pathLabel(row.path))}</span>
+                    </div>
+                  </div>
+                </td>
+                <td className="ctr">
+                  <OkMark status={titleStatus} />
+                </td>
+                <td className="ctr">
+                  <OkMark status={descStatus} />
+                </td>
+                <td className="ctr">
+                  <OkMark status={ogStatus} />
+                </td>
+                <td style={{width: '19%'}}>
+                  <div className="seo-meter">
+                    <div className="bar">
+                      <i style={{width: `${pct}%`}} />
+                    </div>
+                    <span className="num">
+                      {adminText(checklist.score)}/{adminText(checklist.max)}
+                    </span>
+                  </div>
+                </td>
+                <td style={{width: 90}}>
+                  <span
+                    className={`seo-pill ${
+                      issueCount >= 5 ? 'red' : issueCount >= 2 ? 'amber' : issueCount ? 'green' : 'navy'
+                    }`}
+                  >
+                    {adminText(issueCount)} {adminText(issueCount === 1 ? 'issue' : 'issues')}
+                  </span>
+                </td>
+                {showActions ? (
+                  <td style={{width: 110, textAlign: 'end'}}>
+                    <button
+                      type="button"
+                      className="seo-btn sm"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openEditor(row.key);
+                      }}
+                    >
+                      <WandSparkles size={14} />
+                      {adminText('Fix')}
+                    </button>
+                  </td>
+                ) : null}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    );
+  }
 
   if (loading && !audit) {
     return (
-      <div className="cms-card">
-        <p style={{margin: 0, color: 'var(--cms-muted)'}}>{adminText("Loading SEO Control Center…")}</p>
+      <div className="seo-card seo-loading">
+        {adminText('Loading SEO Control Center…')}
       </div>
     );
   }
 
   return (
-    <div className="cms-stack cms-seo-center">
-      <div className="cms-pipeline" role="tablist" aria-label={adminText("SEO sections")}>
+    <div className="seo-studio">
+      <div className="seo-head">
+        <div>
+          <h1>{adminText('SEO Control Center')}</h1>
+          <p>
+            {adminText('Search health for all')} {adminText(summary.total ?? pageRows.length)}{' '}
+            {adminText('tracked pages on asasengg.ae.')}
+          </p>
+        </div>
+        <div className="seo-head-actions">
+          <button type="button" className="seo-btn" onClick={onRescan} disabled={rescanning || loading}>
+            <RefreshCw size={16} />
+            {adminText(rescanning ? 'Scanning…' : 'Re-scan site')}
+          </button>
+          <button
+            type="button"
+            className="seo-btn primary"
+            onClick={() => {
+              setPageFilter('missingTitle');
+              selectTab(issues.length ? 'issues' : 'pages');
+            }}
+          >
+            <WandSparkles size={16} />
+            {adminText('Auto-fix issues')}
+          </button>
+        </div>
+      </div>
+
+      <div className="seo-tabs" role="tablist" aria-label={adminText('SEO sections')}>
         {TABS.map((item) => (
           <button
             key={item.id}
@@ -594,107 +822,250 @@ export default function SeoControlCenter({
           >
             {adminText(item.label)}
             {item.id === 'issues' && issues.length ? (
-              <span className="cms-seo-tab-count">{adminText(issues.length)}</span>
+              <span className={`seo-tab-count${issues.length > 50 ? ' is-alert' : ''}`}>
+                {adminText(issues.length)}
+              </span>
             ) : null}
           </button>
         ))}
       </div>
 
       {tab === 'overview' ? (
-        <div className="cms-stack">
-          <div className="cms-stat-grid">
-            <div className="cms-stat-card">
-              <span>{adminText("Pages tracked")}</span>
-              <strong>{adminText(summary.total ?? pageRows.length)}</strong>
-              <em>{adminText("SEO targets")}</em>
+        <div className="seo-stack">
+          <div className="seo-top3">
+            <div className="seo-card seo-score-card">
+              <div className="seo-score-card-h">
+                <b>{adminText('Overall SEO score')}</b>
+              </div>
+              <div className="seo-ring-wrap">
+                <ScoreRing score={overallScore} />
+                <div className="seo-ring-text">
+                  <b>{adminText(scoreLabel)}</b>
+                  <span>
+                    {adminText('Avg checklist')} {adminText(avgScore)} / {adminText(maxScore)}
+                    <br />
+                    {adminText(summary.noindex || 0)} {adminText('noindex')} ·{' '}
+                    {adminText(summary.withOg || 0)} {adminText('with OG')}
+                  </span>
+                </div>
+              </div>
             </div>
-            <div className="cms-stat-card">
-              <span>{adminText("Open issues")}</span>
-              <strong>{adminText(summary.issues ?? issues.length)}</strong>
-              <em>{adminText(summary.withIssues || 0)}{adminText(" pages affected")}</em>
-            </div>
-            <div className="cms-stat-card">
-              <span>{adminText("Missing titles")}</span>
-              <strong>{adminText(summary.missingTitle ?? 0)}</strong>
-              <em>{adminText("English title gaps")}</em>
-            </div>
-            <div className="cms-stat-card">
-              <span>{adminText("Avg checklist")}</span>
-              <strong>
-                {adminText(summary.avgScore ?? 0)}
-                <span style={{fontSize: 16, color: 'var(--cms-muted)'}}>
-                  /{adminText(summary.maxScore ?? 9)}
+
+            <div className="seo-card">
+              <div className="seo-card-h">
+                <h3>{adminText('Issues by severity')}</h3>
+                <span className="seo-pill red sm nodot">
+                  {adminText(severity.total)} {adminText('open')}
                 </span>
-              </strong>
-              <em>{adminText(summary.noindex || 0)}{adminText(" noindex · ")}{adminText(summary.withOg || 0)}{adminText(" with OG")}</em>
+              </div>
+              <div className="seo-sevbar" aria-hidden>
+                <i style={{width: `${severity.pct.critical}%`, background: '#A02315'}} />
+                <i style={{width: `${severity.pct.high}%`, background: '#E0573F'}} />
+                <i style={{width: `${severity.pct.medium}%`, background: '#E9A23B'}} />
+                <i style={{width: `${severity.pct.low}%`, background: '#9AA0D9'}} />
+              </div>
+              <div className="seo-sev-row">
+                <i style={{background: '#A02315'}} />
+                <div>
+                  <b>{adminText('Critical')}</b>
+                  <span>{adminText('Missing titles, broken canonicals')}</span>
+                </div>
+                <em>{adminText(severity.critical)}</em>
+              </div>
+              <div className="seo-sev-row">
+                <i style={{background: '#E0573F'}} />
+                <div>
+                  <b>{adminText('High')}</b>
+                  <span>{adminText('Missing meta descriptions')}</span>
+                </div>
+                <em>{adminText(severity.high)}</em>
+              </div>
+              <div className="seo-sev-row">
+                <i style={{background: '#E9A23B'}} />
+                <div>
+                  <b>{adminText('Medium')}</b>
+                  <span>{adminText('No OG image, short titles')}</span>
+                </div>
+                <em>{adminText(severity.medium)}</em>
+              </div>
+              <div className="seo-sev-row">
+                <i style={{background: '#9AA0D9'}} />
+                <div>
+                  <b>{adminText('Low')}</b>
+                  <span>{adminText('Alt text, heading order')}</span>
+                </div>
+                <em>{adminText(severity.low)}</em>
+              </div>
+            </div>
+
+            <div className="seo-kpi-grid">
+              <div className="seo-card seo-kpi">
+                <span className="seo-kico navy">
+                  <FileText size={19} />
+                </span>
+                <div>
+                  <div className="seo-kpi-label">{adminText('Pages tracked')}</div>
+                  <div className="seo-kpi-value">{adminText(summary.total ?? pageRows.length)}</div>
+                  <div className="seo-kpi-foot">{adminText('SEO targets')}</div>
+                </div>
+              </div>
+              <div className="seo-card seo-kpi">
+                <span className="seo-kico red">
+                  <AlertTriangle size={19} />
+                </span>
+                <div>
+                  <div className="seo-kpi-label">{adminText('Open issues')}</div>
+                  <div className="seo-kpi-value">{adminText(summary.issues ?? issues.length)}</div>
+                  <div className="seo-kpi-foot">
+                    {adminText(summary.withIssues || 0)} {adminText('pages affected')}
+                  </div>
+                </div>
+              </div>
+              <div className="seo-card seo-kpi">
+                <span className="seo-kico red">
+                  <X size={19} />
+                </span>
+                <div>
+                  <div className="seo-kpi-label">{adminText('Missing titles')}</div>
+                  <div className="seo-kpi-value">{adminText(summary.missingTitle ?? 0)}</div>
+                  <div className="seo-kpi-foot">{adminText('Fix with one click')}</div>
+                </div>
+              </div>
+              <div className="seo-card seo-kpi">
+                <span className="seo-kico amber">
+                  <ListChecks size={19} />
+                </span>
+                <div>
+                  <div className="seo-kpi-label">{adminText('Avg checklist')}</div>
+                  <div className="seo-kpi-value">
+                    {adminText(avgScore)}/{adminText(maxScore)}
+                  </div>
+                  <div className="seo-kpi-foot">
+                    {adminText(summary.noindex || 0)} {adminText('noindex')} ·{' '}
+                    {adminText(summary.withOg || 0)} {adminText('with OG')}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
           {disallowAll ? (
-            <div className="cms-seo-alert is-danger">
+            <div className="seo-alert is-danger">
               <AlertTriangle size={18} />
               <div>
-                <strong>{adminText("Site-wide indexing is disabled")}</strong>
-                <p>{adminText("Robots currently disallow all crawlers. Review the Robots tab.")}</p>
+                <strong>{adminText('Site-wide indexing is disabled')}</strong>
+                <p>{adminText('Robots currently disallow all crawlers. Review the Robots tab.')}</p>
               </div>
-              <button type="button" className="cms-btn-ghost" onClick={() => selectTab('robots')}>{adminText("Open robots")}</button>
+              <button type="button" className="seo-btn sm" onClick={() => selectTab('robots')}>
+                {adminText('Open robots')}
+              </button>
             </div>
           ) : null}
 
-          <div className="cms-card">
-            <h2 className="cms-dash-section-title" style={{marginTop: 0}}>{adminText("Quick actions")}</h2>
-            <div className="cms-actions">
-              <button type="button" className="cms-btn" onClick={() => selectTab('pages')}>{adminText("Edit page SEO")}</button>
-              <button type="button" className="cms-btn-ghost" onClick={() => selectTab('issues')}>{adminText("Review issues")}</button>
-              <button type="button" className="cms-btn-ghost" onClick={() => selectTab('defaults')}>{adminText("Global defaults")}</button>
-              <Link href="/sitemap.xml" className="cms-btn-ghost" target="_blank">{adminText("Open sitemap.xml")}</Link>
+          <div className="seo-card seo-table-card">
+            <div className="seo-toolbar">
+              <label className="seo-search">
+                <Search size={16} aria-hidden />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={adminText('Filter pages…')}
+                />
+              </label>
+              {[
+                ['all', 'All', filterCounts.all],
+                ['missingTitle', 'Missing title', filterCounts.missingTitle],
+                ['noOg', 'No OG image', filterCounts.noOg],
+                ['needsDescription', 'Needs description', filterCounts.needsDescription],
+              ].map(([id, label, count]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`seo-chip${pageFilter === id ? ' on' : ''}`}
+                  onClick={() => setPageFilter(id)}
+                >
+                  {adminText(label)}
+                  <span className="c">{adminText(count)}</span>
+                </button>
+              ))}
+              <span className="seo-toolbar-meta">
+                {adminText('Showing')} {adminText(overviewPages.length)} {adminText('of')}{' '}
+                {adminText(filteredPages.length)}
+              </span>
             </div>
+            {!overviewPages.length ? (
+              <div className="seo-loading">{adminText('No matching pages')}</div>
+            ) : (
+              renderPagesTable(overviewPages)
+            )}
           </div>
         </div>
       ) : null}
 
       {tab === 'issues' ? (
-        <div className="cms-stack">
+        <div className="seo-stack">
           {!issues.length ? (
             <EmptyState
-              title={adminText("No SEO issues")}
-              description={adminText("All tracked pages pass the current audit checks.")}
+              title={adminText('No SEO issues')}
+              description={adminText('All tracked pages pass the current audit checks.')}
             />
           ) : (
-            <div className="cms-card" style={{padding: 0, overflow: 'hidden'}}>
-              <table className="cms-table">
+            <div className="seo-card" style={{padding: 0, overflow: 'hidden'}}>
+              <table className="seo-table">
                 <thead>
                   <tr>
-                    <th>{adminText("Severity")}</th>
-                    <th>{adminText("Page")}</th>
-                    <th>{adminText("Locale")}</th>
-                    <th>{adminText("Issue")}</th>
+                    <th>{adminText('Severity')}</th>
+                    <th>{adminText('Page')}</th>
+                    <th>{adminText('Locale')}</th>
+                    <th>{adminText('Issue')}</th>
                     <th />
                   </tr>
                 </thead>
                 <tbody>
                   {issues.map((issue, index) => (
-                    <tr key={`${issue.key}-${issue.issue}-${index}`}>
+                    <tr
+                      key={`${issue.key}-${issue.issue}-${index}`}
+                      onClick={() => openEditor(issue.key)}
+                    >
                       <td>
-                        <StatusBadge status={issue.severity === 'error' ? 'rejected' : issue.severity === 'warn' ? 'review' : 'new'}>
+                        <StatusBadge
+                          status={
+                            issue.severity === 'error'
+                              ? 'rejected'
+                              : issue.severity === 'warn'
+                                ? 'review'
+                                : 'new'
+                          }
+                        >
                           {adminText(issue.severity)}
                         </StatusBadge>
                       </td>
                       <td>
-                        <strong>{adminText(issue.path ? pathLabel(issue.path) : issue.key)}</strong>
-                        <div style={{color: 'var(--cms-muted)', fontSize: 12}}>{adminText(issue.type)}</div>
+                        <div className="seo-pg">
+                          <span className="seo-pgi">
+                            <FileText size={16} />
+                          </span>
+                          <div>
+                            <b>{adminText(issue.path ? pathLabel(issue.path) : issue.key)}</b>
+                            <span>{adminText(issue.type)}</span>
+                          </div>
+                        </div>
                       </td>
                       <td>{adminText(issue.locale || '—')}</td>
                       <td>{adminText(issue.issue)}</td>
-                      <td>
-                        <a
-                          href={`#${encodeURIComponent(issue.key)}`}
-                          className="cms-btn-ghost"
+                      <td style={{textAlign: 'end'}}>
+                        <button
+                          type="button"
+                          className="seo-btn sm"
                           onClick={(e) => {
-                            e.preventDefault();
+                            e.stopPropagation();
                             openEditor(issue.key);
                           }}
-                        >{adminText("Fix")}</a>
+                        >
+                          <WandSparkles size={14} />
+                          {adminText('Fix')}
+                        </button>
                       </td>
                     </tr>
                   ))}
@@ -706,90 +1077,74 @@ export default function SeoControlCenter({
       ) : null}
 
       {tab === 'pages' ? (
-        <div className="cms-stack">
-          <div className="cms-crm-toolbar">
-            <label className="cms-crm-search">
-              <Search size={16} aria-hidden />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={adminText("Search pages, paths, titles…")}
-                disabled={pagesMode === 'bulk'}
-              />
-            </label>
-            <div className="cms-seo-toggle" role="group" aria-label={adminText("Pages view")}>
-              <button
-                type="button"
-                className={pagesMode === 'table' ? 'is-active' : ''}
-                onClick={() => setPagesMode('table')}
-              >{adminText("Table")}</button>
-              <button
-                type="button"
-                className={pagesMode === 'bulk' ? 'is-active' : ''}
-                onClick={() => setPagesMode('bulk')}
-              >{adminText("Bulk edit")}</button>
+        <div className="seo-stack">
+          <div className="seo-card seo-table-card">
+            <div className="seo-toolbar">
+              <label className="seo-search">
+                <Search size={16} aria-hidden />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={adminText('Search pages, paths, titles…')}
+                  disabled={pagesMode === 'bulk'}
+                />
+              </label>
+              {[
+                ['all', 'All', filterCounts.all],
+                ['missingTitle', 'Missing title', filterCounts.missingTitle],
+                ['noOg', 'No OG image', filterCounts.noOg],
+                ['needsDescription', 'Needs description', filterCounts.needsDescription],
+              ].map(([id, label, count]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`seo-chip${pageFilter === id ? ' on' : ''}`}
+                  onClick={() => setPageFilter(id)}
+                  disabled={pagesMode === 'bulk'}
+                >
+                  {adminText(label)}
+                  <span className="c">{adminText(count)}</span>
+                </button>
+              ))}
+              <div className="seo-toggle" role="group" aria-label={adminText('Pages view')}>
+                <button
+                  type="button"
+                  className={pagesMode === 'table' ? 'is-active' : ''}
+                  onClick={() => setPagesMode('table')}
+                >
+                  {adminText('Table')}
+                </button>
+                <button
+                  type="button"
+                  className={pagesMode === 'bulk' ? 'is-active' : ''}
+                  onClick={() => setPagesMode('bulk')}
+                >
+                  {adminText('Bulk edit')}
+                </button>
+              </div>
+              {pagesMode === 'table' ? (
+                <span className="seo-toolbar-meta">
+                  {adminText(filteredPages.length)} {adminText('of')} {adminText(pageRows.length)}
+                </span>
+              ) : null}
             </div>
-            {pagesMode === 'table' ? (
-              <span style={{color: 'var(--cms-muted)', fontSize: 13}}>
-                {adminText(filteredPages.length)}{adminText(" of ")}{adminText(pageRows.length)}
-              </span>
-            ) : null}
-          </div>
 
-          {pagesMode === 'bulk' ? (
-            <SeoBulkEditor
-              key={pageRows.map((r) => `${r.key}:${r.updatedAt || ''}`).join('|')}
-              rows={pageRows}
-              canWrite={canWrite}
-              onSaved={() => loadAll()}
-            />
-          ) : !filteredPages.length ? (
-            <EmptyState title={adminText("No matching pages")} description={adminText("Try a different search.")} />
-          ) : (
-            <div className="cms-card" style={{padding: 0, overflow: 'hidden'}}>
-              <table className="cms-table">
-                <thead>
-                  <tr>
-                    <th>{adminText("Page")}</th>
-                    <th>{adminText("Type")}</th>
-                    <th>{adminText("Title EN")}</th>
-                    <th>{adminText("Status")}</th>
-                    <th>{adminText("Score")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredPages.map((row) => {
-                    const status = statusForEntry(row);
-                    const checklist = seoChecklist(row);
-                    return (
-                      <tr
-                        key={row.key}
-                        className="cms-crm-row"
-                        onClick={() => openEditor(row.key)}
-                        style={{cursor: 'pointer'}}
-                      >
-                        <td>
-                          <strong>{adminText(row.labelEn || row.key)}</strong>
-                          <div style={{color: 'var(--cms-muted)', fontSize: 12}}>
-                            {adminText(pathLabel(row.path))}
-                          </div>
-                        </td>
-                        <td>{adminText(row.type)}</td>
-                        <td>{row.titleEn || '—'}</td>
-                        <td>
-                          <StatusBadge status={status}>{adminText(statusLabel(status))}</StatusBadge>
-                        </td>
-                        <td>
-                          {adminText(checklist.score)}/{adminText(checklist.max)}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
+            {pagesMode === 'bulk' ? (
+              <div style={{padding: '0 22px 22px'}}>
+                <SeoBulkEditor
+                  key={pageRows.map((r) => `${r.key}:${r.updatedAt || ''}`).join('|')}
+                  rows={pageRows}
+                  canWrite={canWrite}
+                  onSaved={() => loadAll()}
+                />
+              </div>
+            ) : !filteredPages.length ? (
+              <div className="seo-loading">{adminText('No matching pages')}</div>
+            ) : (
+              renderPagesTable(filteredPages)
+            )}
+          </div>
         </div>
       ) : null}
 
@@ -937,67 +1292,100 @@ export default function SeoControlCenter({
       ) : null}
 
       {tab === 'sitemap' ? (
-        <div className="cms-stack">
-          <div className="cms-stat-grid">
-            <div className="cms-stat-card">
-              <span>{adminText("Included")}</span>
-              <strong>{adminText(sitemapIncluded)}</strong>
-              <em>{adminText("sitemapInclude = true")}</em>
+        <div className="seo-stack">
+          <div className="seo-kpi-grid" style={{gridTemplateColumns: 'repeat(4, minmax(0, 1fr))'}}>
+            <div className="seo-card seo-kpi">
+              <span className="seo-kico navy">
+                <FileText size={19} />
+              </span>
+              <div>
+                <div className="seo-kpi-label">{adminText('Included')}</div>
+                <div className="seo-kpi-value">{adminText(sitemapIncluded)}</div>
+                <div className="seo-kpi-foot">{adminText('sitemapInclude = true')}</div>
+              </div>
             </div>
-            <div className="cms-stat-card">
-              <span>{adminText("Excluded")}</span>
-              <strong>{adminText(sitemapExcluded)}</strong>
-              <em>{adminText("opted out of sitemap")}</em>
+            <div className="seo-card seo-kpi">
+              <span className="seo-kico red">
+                <X size={19} />
+              </span>
+              <div>
+                <div className="seo-kpi-label">{adminText('Excluded')}</div>
+                <div className="seo-kpi-value">{adminText(sitemapExcluded)}</div>
+                <div className="seo-kpi-foot">{adminText('opted out of sitemap')}</div>
+              </div>
             </div>
-            <div className="cms-stat-card">
-              <span>{adminText("Locales")}</span>
-              <strong>2</strong>
-              <em>{adminText("en · ar")}</em>
+            <div className="seo-card seo-kpi">
+              <span className="seo-kico amber">
+                <ListChecks size={19} />
+              </span>
+              <div>
+                <div className="seo-kpi-label">{adminText('Locales')}</div>
+                <div className="seo-kpi-value">2</div>
+                <div className="seo-kpi-foot">{adminText('en · ar')}</div>
+              </div>
             </div>
-            <a className="cms-stat-card" href="/sitemap.xml" target="_blank" rel="noreferrer">
-              <span>{adminText("Public file")}</span>
-              <strong style={{fontSize: 18}}>{adminText("/sitemap.xml")}</strong>
-              <em>{adminText("Open in new tab")}</em>
+            <a className="seo-card seo-kpi" href="/sitemap.xml" target="_blank" rel="noreferrer">
+              <span className="seo-kico navy">
+                <Search size={19} />
+              </span>
+              <div>
+                <div className="seo-kpi-label">{adminText('Public file')}</div>
+                <div className="seo-kpi-value" style={{fontSize: 18}}>
+                  {adminText('/sitemap.xml')}
+                </div>
+                <div className="seo-kpi-foot">{adminText('Open in new tab')}</div>
+              </div>
             </a>
           </div>
-          <div className="cms-card">
-            <p style={{margin: 0, color: 'var(--cms-muted)'}}>{adminText("The live sitemap is generated from public routes. Per-page")}{adminText(' ')}
-              <code>sitemapInclude</code>{adminText(" flags are managed in the page SEO editor.")}</p>
+          <div className="seo-card" style={{padding: 22}}>
+            <p style={{margin: 0, color: 'var(--cms-muted)'}}>
+              {adminText('The live sitemap is generated from public routes. Per-page')}{' '}
+              <code>sitemapInclude</code> {adminText('flags are managed in the page SEO editor.')}
+            </p>
           </div>
         </div>
       ) : null}
 
       {tab === 'robots' ? (
-        <div className="cms-stack">
+        <div className="seo-stack">
           {disallowAll ? (
-            <div className="cms-seo-alert is-danger">
+            <div className="seo-alert is-danger">
               <AlertTriangle size={18} />
               <div>
-                <strong>{adminText("Disallow all is active")}</strong>
-                <p>{adminText("Global ")}<code>robotsIndex</code>{adminText(" is false — crawlers receive")}{adminText(' ')}
+                <strong>{adminText('Disallow all is active')}</strong>
+                <p>
+                  {adminText('Global')} <code>robotsIndex</code> {adminText('is false — crawlers receive')}{' '}
                   <code>Disallow: /</code>.
                 </p>
               </div>
             </div>
           ) : (
-            <div className="cms-seo-alert is-ok">
+            <div className="seo-alert is-ok">
               <div>
-                <strong>{adminText("Indexing allowed")}</strong>
-                <p>{adminText("Public pages may be crawled; /admin and /api/admin remain disallowed.")}</p>
+                <strong>{adminText('Indexing allowed')}</strong>
+                <p>
+                  {adminText('Public pages may be crawled; /admin and /api/admin remain disallowed.')}
+                </p>
               </div>
             </div>
           )}
 
-          <div className="cms-card">
-            <h2 className="cms-dash-section-title" style={{marginTop: 0}}>{adminText("Effective robots rules")}</h2>
-            <pre className="cms-seo-robots-pre">
+          <div className="seo-card" style={{padding: 22}}>
+            <h2 className="cms-dash-section-title" style={{marginTop: 0}}>
+              {adminText('Effective robots rules')}
+            </h2>
+            <pre className="seo-robots-pre">
               {disallowAll
-                ? `User-agent: *\nDisallow: /\n\nSitemap: ${(settings.canonicalBase || adminText('https://www.asasengg.ae')).replace(/\/$/, '')}/sitemap.xml`
-                : `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/admin\n\nSitemap: ${(settings.canonicalBase || adminText('https://www.asasengg.ae')).replace(/\/$/, '')}/sitemap.xml`}
+                ? `User-agent: *\nDisallow: /\n\nSitemap: ${(settings.canonicalBase || 'https://www.asasengg.ae').replace(/\/$/, '')}/sitemap.xml`
+                : `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/admin\n\nSitemap: ${(settings.canonicalBase || 'https://www.asasengg.ae').replace(/\/$/, '')}/sitemap.xml`}
             </pre>
-            <div className="cms-actions" style={{marginTop: 16}}>
-              <button type="button" className="cms-btn-ghost" onClick={() => selectTab('defaults')}>{adminText("Edit global robots toggles")}</button>
-              <Link href="/robots.txt" className="cms-btn-ghost" target="_blank">{adminText("Open /robots.txt")}</Link>
+            <div className="seo-head-actions" style={{marginTop: 16, marginInlineStart: 0}}>
+              <button type="button" className="seo-btn" onClick={() => selectTab('defaults')}>
+                {adminText('Edit global robots toggles')}
+              </button>
+              <Link href="/robots.txt" className="seo-btn" target="_blank">
+                {adminText('Open /robots.txt')}
+              </Link>
             </div>
           </div>
         </div>

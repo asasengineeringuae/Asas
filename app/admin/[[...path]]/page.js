@@ -1,4 +1,5 @@
 import {createPageGateway} from '@/lib/routing/gateway';
+import {CMS_COLLECTIONS} from '@/lib/admin/cms-collections';
 import '../erp/erp.css';
 import '../ops/operations.css';
 import '../admin-inputs.css';
@@ -76,6 +77,18 @@ const {generateMetadata, Page} = createPageGateway((params) => {
   }
   if (parts[0] === 'team' && parts.length === 2 && parts[1] !== 'new') {
     return {load: () => import('../team/[id]/view.js'), params: {id: parts[1]}};
+  }
+  if (CMS_COLLECTIONS[parts[0]] && parts[1] === 'new' && parts.length === 2) {
+    return {
+      load: () => import('../collection/new/view.js'),
+      params: {collection: parts[0]},
+    };
+  }
+  if (CMS_COLLECTIONS[parts[0]] && parts.length === 2 && parts[1] !== 'new') {
+    return {
+      load: () => import('../collection/[id]/view.js'),
+      params: {collection: parts[0], id: parts[1]},
+    };
   }
   if (parts[0] === 'corporate' && parts[1] === 'employee-cards' && parts.length === 3 && parts[2] !== 'new') {
     return {load: () => import('../corporate/employee-cards/[id]/view.js'), params: {id: parts[2]}};

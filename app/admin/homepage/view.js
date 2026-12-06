@@ -1,5 +1,4 @@
 
-import {adminText} from '@/lib/admin/translate';
 import {requireAdminPage} from '@/lib/cms/guard';
 import {hasPermission, PERMS} from '@/lib/cms/permissions';
 import {getHomepage} from '@/lib/cms/content-service';
@@ -16,12 +15,7 @@ export default async function AdminHomepagePage() {
   const canWrite = hasPermission(session.role, PERMS.HOMEPAGE_WRITE);
 
   return (
-    <AdminShell
-      user={user}
-      navItems={navItems}
-      title={adminText('Homepage')}
-      subtitle={adminText('Layout, hero slides, about, sectors, and FAQs')}
-    >
+    <AdminShell user={user} navItems={navItems}>
       <HomepageStudio initialValue={document} canWrite={canWrite} />
     </AdminShell>
   );

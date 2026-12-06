@@ -1,9 +1,17 @@
 'use client';
 
 import {useRef, useState} from 'react';
-import {FileSpreadsheet, FileText, ListFilter, Search, Upload} from 'lucide-react';
+import {FileSpreadsheet, FileText, ListFilter, Printer, Search, Upload} from 'lucide-react';
 import {adminText} from '@/lib/admin/translate';
-import {downloadExcel, downloadPdf, mapImportedRows, parseTableFile} from '@/lib/admin/table-io';
+import {
+  datedExportName,
+  downloadCsv,
+  downloadExcel,
+  downloadPdf,
+  mapImportedRows,
+  parseTableFile,
+  printTable,
+} from '@/lib/admin/table-io';
 
 export default function TableDataBar({
   query,
@@ -30,9 +38,21 @@ export default function TableDataBar({
     setError('');
     setBusy('excel');
     try {
-      await downloadExcel(filename, exportColumns, rows);
+      await downloadExcel(datedExportName(filename, 'xlsx'), exportColumns, rows);
     } catch (err) {
       setError(err.message || 'Excel export failed');
+    } finally {
+      setBusy('');
+    }
+  }
+
+  async function exportCsv() {
+    setError('');
+    setBusy('csv');
+    try {
+      downloadCsv(datedExportName(filename, 'csv'), exportColumns, rows);
+    } catch (err) {
+      setError(err.message || 'CSV export failed');
     } finally {
       setBusy('');
     }
@@ -42,11 +62,20 @@ export default function TableDataBar({
     setError('');
     setBusy('pdf');
     try {
-      await downloadPdf(filename, title, exportColumns, rows);
+      await downloadPdf(datedExportName(filename, 'pdf'), title, exportColumns, rows);
     } catch (err) {
       setError(err.message || 'PDF export failed');
     } finally {
       setBusy('');
+    }
+  }
+
+  function exportPrint() {
+    setError('');
+    try {
+      printTable(title, exportColumns, rows);
+    } catch (err) {
+      setError(err.message || 'Print failed');
     }
   }
 
@@ -106,9 +135,27 @@ export default function TableDataBar({
           <FileSpreadsheet size={15} />
           {adminText(busy === 'excel' ? 'Preparing…' : 'Excel')}
         </button>
-        <button type="button" className="table-data-btn table-data-btn-pdf" disabled={busy === 'pdf'} onClick={exportPdf}>
+        <button
+          type="button"
+          className="table-data-btn table-data-btn-csv"
+          disabled={busy === 'csv'}
+          onClick={exportCsv}
+        >
+          <FileText size={15} />
+          {adminText(busy === 'csv' ? 'Preparing…' : 'CSV')}
+        </button>
+        <button
+          type="button"
+          className="table-data-btn table-data-btn-pdf"
+          disabled={busy === 'pdf'}
+          onClick={exportPdf}
+        >
           <FileText size={15} />
           {adminText(busy === 'pdf' ? 'Preparing…' : 'PDF')}
+        </button>
+        <button type="button" className="table-data-btn table-data-btn-print" onClick={exportPrint}>
+          <Printer size={15} />
+          {adminText('Print')}
         </button>
         {canImport && onImport ? (
           <>

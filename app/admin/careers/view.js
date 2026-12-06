@@ -8,6 +8,7 @@ import AdminShell from '@/components/admin/AdminShell';
 import CollectionTable from '@/components/admin/CollectionTable';
 import JobsBoardConnect from '@/components/admin/JobsBoardConnect';
 import JobApplyLinks from '@/components/admin/JobApplyLinks';
+import './careers-studio.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,32 +51,35 @@ export default async function AdminCareersPage() {
     <AdminShell
       user={user}
       navItems={navItems}
-      title={adminText("Careers")}
+      title={adminText('Careers')}
       subtitle={adminText(`${items.length} roles`)}
     >
-      <JobApplyLinks jobs={items} />
-      {canWrite ? <JobsBoardConnect config={board} /> : null}
-      <CollectionTable
-        resource="jobs"
-        items={items}
-        titleKey="title"
-        slugKey="slug"
-        canWrite={canWrite}
-        fields={FIELDS}
-        createDefaults={{
-          status: 'open',
-          type: 'full-time',
-          responsibilities: [],
-          responsibilitiesAr: [],
-          requirements: [],
-          requirementsAr: [],
-        }}
-      />
-      <p className="ecs-help">
-        {adminText(
-          'Each saved job gets its own public page at /en/careers/{slug} with the details and apply form.',
-        )}
-      </p>
+      <div className="careers-studio">
+        <JobApplyLinks jobs={items} />
+        {canWrite ? <JobsBoardConnect config={board} /> : null}
+        <CollectionTable
+          resource="jobs"
+          basePath="/admin/careers"
+          items={items}
+          titleKey="title"
+          slugKey="slug"
+          canWrite={canWrite}
+          fields={FIELDS}
+          createDefaults={{
+            status: 'open',
+            type: 'full-time',
+            responsibilities: [],
+            responsibilitiesAr: [],
+            requirements: [],
+            requirementsAr: [],
+          }}
+        />
+        <p className="careers-note">
+          {adminText(
+            'Each saved job gets its own public page at /en/careers/{slug} with the details and apply form.',
+          )}
+        </p>
+      </div>
     </AdminShell>
   );
 }

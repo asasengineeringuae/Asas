@@ -259,12 +259,17 @@ const RESOURCES = {
   },
 };
 
-function refreshPublicSite() {
+function refreshPublicSite(extraPaths = []) {
   after(() => {
     try {
       revalidatePath('/');
       revalidatePath('/en');
       revalidatePath('/ar');
+      revalidatePath('/en/projects');
+      revalidatePath('/ar/projects');
+      for (const path of extraPaths) {
+        if (path) revalidatePath(path);
+      }
     } catch {
       // Public cache refresh must not block CMS saves.
     }
@@ -323,7 +328,14 @@ async function writeHandler(request, method) {
         entity: name,
         entityId: result?.id || result?.slug || 'item',
       });
-      refreshPublicSite();
+      const slug = result?.slug || item?.slug;
+      refreshPublicSite(
+        name === 'projects' && slug
+          ? [`/en/projects/${slug}`, `/ar/projects/${slug}`]
+          : name === 'sectors' && slug
+            ? [`/en/sectors/${slug}`, `/ar/sectors/${slug}`]
+            : [],
+      );
       return NextResponse.json({resource: name, item: result});
     }
 

@@ -152,6 +152,17 @@ const DEFAULT_SCOPE_BY_CATEGORY = {
 };
 
 function extractFacts(project, ar, category, services) {
+  const override = Array.isArray(project.technicalDetails) ? project.technicalDetails : [];
+  if (override.length) {
+    return override
+      .map((row) => ({
+        label: ar ? row.labelAr || row.label : row.label || row.labelAr,
+        value: ar ? row.valueAr || row.value : row.value || row.valueAr,
+        wide: false,
+      }))
+      .filter((row) => row.label && row.value);
+  }
+
   const text = `${project.description || ''} ${project.descriptionAr || ''}`;
   const metrics = [];
   const details = [];
@@ -214,23 +225,35 @@ function extractFacts(project, ar, category, services) {
     if (fallback) addDetail(ar ? 'النطاق' : 'Scope', ar ? fallback.ar : fallback.en, true);
   } else if (project.configurationLevels || (typeof project.scope === 'string' && project.scope && !project.scope.includes('·'))) {
     // Show floor/configuration summary when available (profile configuration_levels).
-    addDetail(ar ? 'التكوين' : 'Configuration', project.configurationLevels || project.scope);
+    const configValue = project.configurationLevels
+      || (ar ? project.scopeAr || project.scope : project.scope);
+    addDetail(ar ? 'التكوين' : 'Configuration', configValue);
   }
 
   return [...metrics, ...details];
 }
 
 function splitTitle(title) {
+  // Keep the full title visible in the hero (including suffixes like ", C61").
+  // Prefer a soft wrap on comma/em-dash without dropping any segment.
   if (!title) return [''];
   if (title.includes(',')) {
     const [a, ...rest] = title.split(',');
-    return [`${a.trim()},`, rest.join(',').trim()].filter(Boolean);
+    const second = rest.join(',').trim();
+    return second ? [`${a.trim()},`, second] : [title];
   }
   if (title.includes('—')) {
     const [a, ...rest] = title.split('—');
-    return [a.trim(), rest.join('—').trim()].filter(Boolean);
+    const second = rest.join('—').trim();
+    return second ? [a.trim(), second] : [title];
   }
   return [title];
+}
+
+function sectionEnabled(project, key) {
+  const sections = project?.sections;
+  if (!sections || typeof sections !== 'object') return true;
+  return sections[key] !== false;
 }
 
 function PeerPager({locale, peers, peerIndex, ar}) {
@@ -297,12 +320,30 @@ export default function ProjectDetailView({
       : ['Category', 'Location', 'Scope', 'Type', 'Area', 'Status', 'Role', 'Plot / Sector'],
   );
   const factPreview = facts.filter((fact) => !skipMetaLabels.has(fact.label)).slice(0, 3);
-  const kindLabel = project.kind
-    ? ar
+  const kindLabel = (() => {
+    const override = ar ? project.typeLabelAr || project.typeLabel : project.typeLabel || project.typeLabelAr;
+    if (override) return override;
+    if (!project.kind) return '';
+    return ar
       ? projectKinds[project.kind]?.ar || project.kind
-      : projectKinds[project.kind]?.en || project.kind
-    : '';
+      : projectKinds[project.kind]?.en || project.kind;
+  })();
   const lede = String(description || '').replace(/[.。]\s*$/, '');
+  const showDesign = sectionEnabled(project, 'design');
+  const showPhilosophy = sectionEnabled(project, 'philosophy') && !project.hideDisciplines;
+  const showTechnical = sectionEnabled(project, 'technical');
+  const showGallery = sectionEnabled(project, 'gallery');
+  const showRelated = sectionEnabled(project, 'related');
+  const philosophyItems = Array.isArray(project.disciplines) && project.disciplines.length
+    ? project.disciplines.map((row, index) => ({
+        icon: DISCIPLINES[index % DISCIPLINES.length]?.icon || Layers,
+        name: ar ? row.titleAr || row.title : row.title || row.titleAr,
+        copy: ar ? row.textAr || row.text : row.text || row.textAr,
+      })).filter((row) => row.name && row.copy)
+    : DISCIPLINES.map((item) => {
+        const [name, copy] = ar ? item.ar : item.en;
+        return {icon: item.icon, name, copy};
+      });
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -575,7 +616,13 @@ export default function ProjectDetailView({
 
       <nav className="pd-tabs" data-sticky-subnav aria-label={ar ? 'أقسام الصفحة' : 'Page sections'}>
         <div className="pd-tabs-inner">
-          {TABS.map((tab) => (
+          {TABS.filter((tab) => {
+            if (tab.id === 'design') return showDesign || showPhilosophy;
+            if (tab.id === 'technical') return showTechnical;
+            if (tab.id === 'gallery') return showGallery && gallery.length > 0;
+            if (tab.id === 'related') return showRelated && related.length > 0;
+            return true;
+          }).map((tab) => (
             <a
               key={tab.id}
               href={`#${tab.id}`}
@@ -592,8 +639,10 @@ export default function ProjectDetailView({
         </div>
       </nav>
 
+      {(showDesign || showPhilosophy) && (
       <section className="pd-section" id="design" ref={designRef}>
         <div className="pd-shell">
+          {showDesign ? (
           <div className="pd-design-grid">
             <div className="pd-design-copy">
               <p className="pd-kicker">
@@ -633,28 +682,32 @@ export default function ProjectDetailView({
               )}
             </div>
           </div>
+          ) : null}
+          {showPhilosophy ? (
           <div className="pd-discipline-grid">
-            {DISCIPLINES.map((item, i) => {
+            {philosophyItems.map((item, i) => {
               const Icon = item.icon;
-              const [name, copy] = ar ? item.ar : item.en;
               return (
                 <motion.article
-                  key={name}
+                  key={`${item.name}-${i}`}
                   initial={reduced ? false : {opacity: 0, y: 24}}
                   animate={designInView || reduced ? {opacity: 1, y: 0} : undefined}
                   transition={{duration: 0.6, delay: 0.15 + i * 0.08, ease: EASE}}
                 >
                   <Icon size={22} aria-hidden="true" />
                   <span>{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{name}</h3>
-                  <p>{copy}</p>
+                  <h3>{item.name}</h3>
+                  <p>{item.copy}</p>
                 </motion.article>
               );
             })}
           </div>
+          ) : null}
         </div>
       </section>
+      )}
 
+      {showTechnical ? (
       <section className="pd-section pd-tech" id="technical">
         <div className="pd-shell pd-tech-bleed">
           <header className="pd-tech-head">
@@ -717,6 +770,7 @@ export default function ProjectDetailView({
           </div>
         </div>
       </section>
+      ) : null}
 
       {Array.isArray(project.videos) && project.videos.length ? (
         <section className="pd-section" id="videos">
@@ -751,6 +805,7 @@ export default function ProjectDetailView({
         </section>
       ) : null}
 
+      {showGallery && gallery.length > 0 ? (
       <section className="pd-section" id="gallery">
         <div className="pd-shell">
           <div className="pd-gallery-head">
@@ -793,8 +848,9 @@ export default function ProjectDetailView({
           </div>
         </div>
       </section>
+      ) : null}
 
-      {related.length > 0 && (
+      {showRelated && related.length > 0 && (
         <section className="pd-section pd-related" id="related">
           <div className="pd-shell">
             <div className="pd-related-head">

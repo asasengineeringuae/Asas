@@ -28,6 +28,9 @@ export function toFieldValue(item, field) {
     if (Array.isArray(raw)) return raw.join('\n');
     return raw == null ? '' : String(raw);
   }
+  if (field.type === 'tags' || field.type === 'repeater' || field.type === 'gallery') {
+    return Array.isArray(raw) ? raw : [];
+  }
   if (field.type === 'json') {
     return JSON.stringify(raw ?? null, null, 2);
   }
@@ -58,33 +61,35 @@ export function fromFieldValue(value, field) {
     const num = Number(value);
     return Number.isFinite(num) ? num : value;
   }
-  if (field.type === 'relations') {
+  if (field.type === 'relations' || field.type === 'tags' || field.type === 'repeater' || field.type === 'gallery') {
     return Array.isArray(value) ? value : [];
   }
   return value;
 }
 
 export function blankItem(fields, createDefaults = {}) {
-  const base = {...createDefaults};
+  let base = {...createDefaults};
   for (const field of fields) {
     if (getValue(base, field.key) !== undefined) continue;
     if (field.type === 'checkbox') {
-      base[field.key] = false;
+      base = setValue(base, field.key, false);
     } else if (field.type === 'number') {
-      base[field.key] = field.defaultValue ?? 0;
+      base = setValue(base, field.key, field.defaultValue ?? 0);
     } else if (field.type === 'select') {
-      base[field.key] = field.options?.[0]?.value ?? '';
+      base = setValue(base, field.key, field.options?.[0]?.value ?? '');
     } else if (
       field.type === 'paragraphs' ||
       field.type === 'list' ||
       field.type === 'relations' ||
-      field.type === 'gallery'
+      field.type === 'gallery' ||
+      field.type === 'tags' ||
+      field.type === 'repeater'
     ) {
-      base[field.key] = [];
+      base = setValue(base, field.key, []);
     } else if (field.type === 'json') {
-      base[field.key] = field.defaultValue ?? null;
+      base = setValue(base, field.key, field.defaultValue ?? null);
     } else {
-      base[field.key] = '';
+      base = setValue(base, field.key, '');
     }
   }
   return base;
@@ -107,7 +112,7 @@ export function draftToPayload(draft, fields) {
       const text = draft[`__text_${field.key}`] ?? toFieldValue(draft, field);
       payload = setValue(payload, field.key, fromFieldValue(text, field));
     }
-    if (field.type === 'relations') {
+    if (field.type === 'relations' || field.type === 'tags' || field.type === 'repeater' || field.type === 'gallery') {
       const raw = getValue(draft, field.key);
       payload = setValue(payload, field.key, fromFieldValue(raw, field));
     }
@@ -145,6 +150,20 @@ export function findArabicPair(field, fieldMap) {
   const ar = fieldMap[`${key}Ar`];
   if (ar && ar.type === field.type) return ar;
   return null;
+}
+
+export function groupFieldsBySection(fields = []) {
+  const sections = [];
+  const indexById = new Map();
+  for (const field of fields) {
+    const id = field.section || 'Content';
+    if (!indexById.has(id)) {
+      indexById.set(id, sections.length);
+      sections.push({id, label: field.sectionLabel || id, fields: []});
+    }
+    sections[indexById.get(id)].fields.push(field);
+  }
+  return sections;
 }
 
 export function partitionTranslationFields(fields) {

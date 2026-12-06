@@ -51,11 +51,11 @@ export async function generateMetadata({params}) {
     locale,
     path: `projects/${slug}`,
     type: 'project',
-    fallbackTitle: project.title,
-    fallbackTitleAr: project.titleAr,
-    fallbackDescription: project.description || '',
-    fallbackDescriptionAr: project.descriptionAr || '',
-    fallbackImage: project.cover || project.image || project.visual?.src || '',
+    fallbackTitle: project.seoTitle || project.title,
+    fallbackTitleAr: project.seoTitleAr || project.titleAr,
+    fallbackDescription: project.seoDescription || project.description || '',
+    fallbackDescriptionAr: project.seoDescriptionAr || project.descriptionAr || '',
+    fallbackImage: project.ogImage || project.cover || project.image || project.visual?.src || '',
     schemaType: 'CreativeWork',
   });
 }
@@ -78,14 +78,18 @@ export default async function Project({params}) {
   const category =
     sectorMap[projectSectors[0]] ||
     projectCategories.find((item) => item.slug === project.category);
-  const related = projects
+  const relatedManual = Array.isArray(project.relatedProjectSlugs)
+    ? project.relatedProjectSlugs.map((slug) => projects.find((item) => item.slug === slug)).filter(Boolean)
+    : [];
+  const relatedAuto = projects
     .filter((item) => {
       if (item.slug === project.slug) return false;
       const otherSectors = Array.isArray(item.sectors) ? item.sectors : [];
       if (projectSectors.length && otherSectors.some((id) => projectSectors.includes(id))) return true;
       return item.category && item.category === project.category;
     })
-    .slice(0, 6)
+    .slice(0, 6);
+  const related = (relatedManual.length ? relatedManual : relatedAuto)
     .map((item) => ({
       ...item,
       categoryLabel:

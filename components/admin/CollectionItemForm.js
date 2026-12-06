@@ -8,6 +8,8 @@ import MediaPicker from '@/components/admin/media/MediaPicker';
 import GalleryMediaEditor from '@/components/admin/media/GalleryMediaEditor';
 import RelationPicker from '@/components/admin/ui/RelationPicker';
 import TranslationTabs from '@/components/admin/ui/TranslationTabs';
+import TagListField from '@/components/admin/fields/TagListField';
+import RepeaterField from '@/components/admin/fields/RepeaterField';
 import {useToast} from '@/components/admin/ui/ToastProvider';
 import {
   FormButton,
@@ -20,6 +22,7 @@ import {
   draftToPayload,
   formatFileSize,
   getValue,
+  groupFieldsBySection,
   partitionTranslationFields,
   prepareDraft,
   setValue,
@@ -56,9 +59,12 @@ export default function CollectionItemForm({
 
   const pinnedFields = useMemo(() => fields.filter((field) => field.alwaysVisible), [fields]);
   const tabFields = useMemo(() => fields.filter((field) => !field.alwaysVisible), [fields]);
+  const useSections = useMemo(() => tabFields.some((field) => field.section), [tabFields]);
+  const sectionGroups = useMemo(() => groupFieldsBySection(tabFields), [tabFields]);
   const translationGroups = useMemo(() => partitionTranslationFields(tabFields), [tabFields]);
   const hasTranslations =
-    translationGroups.enFields.length > 0 || translationGroups.arFields.length > 0;
+    !useSections &&
+    (translationGroups.enFields.length > 0 || translationGroups.arFields.length > 0);
 
   function setField(key, value) {
     setDraft((current) => setValue(current || {}, key, value));
@@ -173,6 +179,44 @@ export default function CollectionItemForm({
       );
     }
 
+    if (field.type === 'tags') {
+      const selected = getValue(draft, field.key);
+      return (
+        <TagListField
+          label={field.label}
+          value={Array.isArray(selected) ? selected : []}
+          onChange={(next) => setField(field.key, next)}
+          disabled={disabled}
+          dir={field.dir}
+          hint={field.hint}
+          pasteHint={field.pasteHint}
+          presets={field.presets || []}
+          pairValue={field.pairKey ? getValue(draft, field.pairKey) : undefined}
+          onCopyFromPair={
+            field.pairKey
+              ? (pair) => setField(field.key, pair)
+              : undefined
+          }
+          copyLabel={field.copyLabel}
+        />
+      );
+    }
+
+    if (field.type === 'repeater') {
+      const selected = getValue(draft, field.key);
+      return (
+        <RepeaterField
+          label={field.label}
+          value={Array.isArray(selected) ? selected : []}
+          onChange={(next) => setField(field.key, next)}
+          disabled={disabled}
+          columns={field.columns || []}
+          addLabel={field.addLabel}
+          hint={field.hint}
+        />
+      );
+    }
+
     if (
       field.type === 'textarea' ||
       field.type === 'paragraphs' ||
@@ -229,28 +273,48 @@ export default function CollectionItemForm({
       ) : null}
 
       <div className="cif-body">
-        <div className="cms-form-section">
-          <h3>{adminText(mode === 'create' ? 'New content' : 'Content')}</h3>
-          <p className="cms-form-section-desc">
-            {adminText('Update the fields for this record. Required fields are marked in the form.')}
-          </p>
-          {pinnedFields.map((field) => (
-            <div key={field.key}>{renderFieldInput(field)}</div>
-          ))}
-          {hasTranslations ? (
-            <TranslationTabs
-              enFields={translationGroups.enFields}
-              arFields={translationGroups.arFields}
-              generalFields={translationGroups.generalFields}
-              values={draft}
-              renderField={renderFieldInput}
-            />
-          ) : (
-            translationGroups.generalFields.map((field) => (
+        {pinnedFields.length ? (
+          <div className="cms-form-section">
+            <h3>{adminText(mode === 'create' ? 'New content' : 'Pinned')}</h3>
+            {pinnedFields.map((field) => (
               <div key={field.key}>{renderFieldInput(field)}</div>
-            ))
-          )}
-        </div>
+            ))}
+          </div>
+        ) : null}
+
+        {useSections ? (
+          sectionGroups.map((section) => (
+            <div key={section.id} className="cms-form-section">
+              <h3>{adminText(section.label)}</h3>
+              <p className="cms-form-section-desc">
+                {adminText('Leave override fields empty to keep the current automatic page content.')}
+              </p>
+              {section.fields.map((field) => (
+                <div key={field.key}>{renderFieldInput(field)}</div>
+              ))}
+            </div>
+          ))
+        ) : (
+          <div className="cms-form-section">
+            <h3>{adminText(mode === 'create' ? 'New content' : 'Content')}</h3>
+            <p className="cms-form-section-desc">
+              {adminText('Update the fields for this record. Required fields are marked in the form.')}
+            </p>
+            {hasTranslations ? (
+              <TranslationTabs
+                enFields={translationGroups.enFields}
+                arFields={translationGroups.arFields}
+                generalFields={translationGroups.generalFields}
+                values={draft}
+                renderField={renderFieldInput}
+              />
+            ) : (
+              translationGroups.generalFields.map((field) => (
+                <div key={field.key}>{renderFieldInput(field)}</div>
+              ))
+            )}
+          </div>
+        )}
 
         <details
           className="adm-advanced-json"

@@ -303,12 +303,14 @@ html[dir='rtl'] .pd-main-nav button:first-child:hover {
   font-weight: 600 !important;
   line-height: 0.95 !important;
   letter-spacing: -0.025em !important;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   word-break: normal;
+  overflow: visible;
 }
 
 .pd-hero-copy h1 span {
   display: block;
+  overflow: visible;
 }
 
 .pd-lede {

@@ -422,8 +422,10 @@ html[dir='rtl'] .site-footer.asas-footer .footer-action-link svg.reverse-arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 72px;
-  padding: 8px 10px;
+  height: auto;
+  min-height: 88px;
+  padding: 10px 12px;
+  overflow: visible;
   border: 1px solid var(--ft-divider);
   border-radius: 8px;
   background: #fff;
@@ -440,11 +442,19 @@ html[dir='rtl'] .site-footer.asas-footer .footer-action-link svg.reverse-arrow {
   box-shadow: 0 10px 24px rgba(7, 4, 99, 0.1);
 }
 
+.site-footer.asas-footer .footer-accreditation-badge img,
 .site-footer.asas-footer .footer-accreditation-img {
   width: auto !important;
-  height: 52px !important;
-  object-fit: contain;
+  max-width: 118px !important;
+  height: 72px !important;
+  max-height: 72px !important;
+  object-fit: contain !important;
+  object-position: center center !important;
   display: block;
+}
+
+.site-footer.asas-footer .footer-accreditation-badge > span {
+  display: contents !important;
 }
 
 /* Bottom bar */
@@ -568,12 +578,15 @@ html[dir='rtl'] .site-footer.asas-footer .footer-action-link svg.reverse-arrow {
   }
 
   .site-footer.asas-footer .footer-accreditation-badge {
-    height: 64px;
-    padding: 6px 8px;
+    height: auto;
+    min-height: 76px;
+    padding: 8px 10px;
   }
 
   .site-footer.asas-footer .footer-accreditation-img {
-    height: 46px !important;
+    height: 58px !important;
+    max-height: 58px !important;
+    max-width: 100px !important;
   }
 
   .site-footer.asas-footer .footnote {

@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import {ArrowRight, Mail, MapPin, MessageCircle, Phone} from 'lucide-react';
 import {company, offices} from '@/data/company';
@@ -17,30 +16,10 @@ const OFFICE_LABEL_KEYS = {
 };
 
 const CERTIFICATION_BADGES = [
-  {
-    src: '/assets/asas/certifications/iso-9001-2015.webp',
-    altKey: 'iso9001Alt',
-    width: 96,
-    height: 80,
-  },
-  {
-    src: '/assets/asas/certifications/iso-14001-2015.webp',
-    altKey: 'iso14001Alt',
-    width: 96,
-    height: 80,
-  },
-  {
-    src: '/assets/asas/certifications/iso-45001-2018.webp',
-    altKey: 'iso45001Alt',
-    width: 96,
-    height: 80,
-  },
-  {
-    src: '/assets/asas/certifications/uscb-5169.webp',
-    altKey: 'uscbAlt',
-    width: 80,
-    height: 80,
-  },
+  {src: '/assets/asas/certifications/iso-9001-2015.webp?v=2', altKey: 'iso9001Alt'},
+  {src: '/assets/asas/certifications/iso-14001-2015.webp?v=2', altKey: 'iso14001Alt'},
+  {src: '/assets/asas/certifications/iso-45001-2018.webp?v=2', altKey: 'iso45001Alt'},
+  {src: '/assets/asas/certifications/uscb-5169.webp?v=2', altKey: 'uscbAlt'},
 ];
 
 const CERTIFICATES_PDF = '/downloads/asas-iso-certificates.pdf';
@@ -254,12 +233,12 @@ export default function Footer({
                   className="footer-accreditation-badge"
                   title={t(badge.altKey, locale)}
                 >
-                  <Image
+                  <img
                     src={badge.src}
                     alt={t(badge.altKey, locale)}
-                    width={badge.width}
-                    height={badge.height}
                     className="footer-accreditation-img"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </a>
               </li>

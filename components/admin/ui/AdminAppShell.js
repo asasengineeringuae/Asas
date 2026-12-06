@@ -331,8 +331,6 @@ const QUICK_CREATE_ACTIONS = [
   {label: 'New blog post', href: '/admin/blog', hint: 'Blog', icon: Newspaper},
   {label: 'Upload media', href: '/admin/media', hint: 'Media', icon: Image},
   {label: 'Add team member', href: '/admin/team/new', hint: 'Team', icon: Users},
-  {label: 'New letterhead', href: '/admin/corporate/letterheads?new=1', hint: 'Corporate Tools', icon: FileText},
-  {label: 'Employee Cards', href: '/admin/corporate/employee-cards/new', hint: 'Corporate Tools', icon: IdCard},
   {label: 'New page', href: '/admin/pages', hint: 'Pages', icon: FileText},
   {label: 'Site settings', href: '/admin/settings', hint: 'Settings', icon: Settings},
 ];

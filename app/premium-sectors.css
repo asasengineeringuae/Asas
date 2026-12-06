@@ -114,7 +114,7 @@ html[dir='rtl'] .asas-sec-orb svg.reverse-arrow {
   transform: scaleX(-1);
 }
 
-/* Mosaic: featured + side, then 4 equal */
+/* Mosaic: featured + side, then remaining equals (up to all sectors) */
 .asas-sectors-mosaic {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
@@ -141,7 +141,7 @@ html[dir='rtl'] .asas-sec-orb svg.reverse-arrow {
 }
 
 .asas-sec-slot--quad {
-  min-height: 340px;
+  min-height: 300px;
 }
 
 .asas-sec-card {

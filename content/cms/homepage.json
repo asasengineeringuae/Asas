@@ -346,6 +346,17 @@
       "tone": "dark"
     },
     {
+      "key": "industrial-showrooms",
+      "image": "/assets/asas/generated/ready/SECTOR-HERO-industrial-showrooms.webp",
+      "label": "Industrial",
+      "labelAr": "الصناعي",
+      "title": "Industrial & showrooms",
+      "titleAr": "المنشآت الصناعية وصالات العرض",
+      "copy": "Warehouses, factories and showroom structures",
+      "copyAr": "مستودعات ومصانع ومنشآت صالات العرض",
+      "tone": "dark"
+    },
+    {
       "key": "infrastructure-urban-planning",
       "image": "/assets/asas/roles/asas-role-home-sector-infrastructure.webp",
       "label": "Infrastructure",
@@ -379,6 +390,17 @@
       "tone": "dark"
     },
     {
+      "key": "hospitality",
+      "image": "/assets/asas/projects-client/hotel-abu-dhabi-island-e10/hotel-abu-dhabi-island-e10-01.jpg",
+      "label": "Hospitality",
+      "labelAr": "الضيافة",
+      "title": "Hotels & hospitality",
+      "titleAr": "الفنادق والضيافة",
+      "copy": "Hotels and hospitality facilities across disciplines",
+      "copyAr": "فنادق ومرافق ضيافة عبر التخصصات",
+      "tone": "light"
+    },
+    {
       "key": "interior-hospitality-retail",
       "image": "/assets/asas/roles/asas-role-home-sector-interiors.webp",
       "label": "Interiors",
@@ -388,6 +410,28 @@
       "copy": "Residential, hospitality and retail interiors",
       "copyAr": "تصميمات سكنية وضيافة وتجزئة",
       "tone": "dark"
+    },
+    {
+      "key": "mosques-places-of-worship",
+      "image": "/assets/asas/projects-client/mosque-mbz-city/mosque-mbz-city-01.jpg",
+      "label": "Mosques",
+      "labelAr": "المساجد",
+      "title": "Mosques & worship",
+      "titleAr": "المساجد ودور العبادة",
+      "copy": "Mosque design including architecture, structure and MEP",
+      "copyAr": "تصميم المساجد شاملاً المعماري والإنشائي والكهروميكانيك",
+      "tone": "dark"
+    },
+    {
+      "key": "labour-community",
+      "image": "/assets/asas/projects-client/labor-community-meg/labor-community-meg-01.jpg",
+      "label": "Labour",
+      "labelAr": "مجمع العمال",
+      "title": "Labour community",
+      "titleAr": "مجمع العمال",
+      "copy": "Labour accommodation communities and site layout",
+      "copyAr": "مجمعات سكن عمال ومخططات الموقع",
+      "tone": "light"
     }
   ],
   "about": {

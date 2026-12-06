@@ -339,10 +339,14 @@ export const companyDocumentImage = roleImages.DOWNLOADS_HERO;
 export const homeSectorImages = {
   'towers-high-rise': roleImages.HOME_SECTOR_TOWERS,
   'commercial-residential-buildings': roleImages.HOME_SECTOR_BUILDINGS,
+  'industrial-showrooms': roleImages.SECTOR_INDUSTRIAL,
   'infrastructure-urban-planning': roleImages.HOME_SECTOR_INFRASTRUCTURE,
   education: roleImages.HOME_SECTOR_EDUCATION,
   'villas-compounds-palaces': roleImages.HOME_SECTOR_VILLAS,
+  hospitality: roleImages.SECTOR_HOSPITALITY,
   'interior-hospitality-retail': roleImages.HOME_SECTOR_INTERIORS,
+  'mosques-places-of-worship': roleImages.SECTOR_MOSQUES,
+  'labour-community': roleImages.SECTOR_LABOUR,
 };
 
 export const homeDisciplineImages = {

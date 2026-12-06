@@ -9,14 +9,18 @@ import {ActionButton} from '@/components/ActionButton';
 
 const EASE = [0.16, 1, 0.3, 1];
 
-/** Reference layout order: featured towers, side infrastructure, then four equals */
+/** Reference layout order: featured towers, side infrastructure, then remaining equals */
 const LAYOUT_KEYS = [
   'towers-high-rise',
   'infrastructure-urban-planning',
   'commercial-residential-buildings',
+  'industrial-showrooms',
   'education',
   'villas-compounds-palaces',
+  'hospitality',
   'interior-hospitality-retail',
+  'mosques-places-of-worship',
+  'labour-community',
 ];
 
 function TechOverlay({x, y}) {
@@ -203,7 +207,9 @@ export default function SectorShowcase({locale, cards, eyebrow, title, copy, cta
 
   const ordered = useMemo(() => {
     const byKey = Object.fromEntries(cards.map((card) => [card.key, card]));
-    return LAYOUT_KEYS.map((key) => byKey[key]).filter(Boolean);
+    const known = LAYOUT_KEYS.map((key) => byKey[key]).filter(Boolean);
+    const extras = cards.filter((card) => card?.key && !LAYOUT_KEYS.includes(card.key));
+    return [...known, ...extras];
   }, [cards]);
 
   const featured = ordered[0];

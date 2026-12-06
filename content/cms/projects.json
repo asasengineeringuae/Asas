@@ -1782,10 +1782,10 @@
     "slug": "public-bathroom-louvre-saadiyat",
     "title": "Public Bathroom — Louvre Museum, Saadiyat",
     "titleAr": "حمامات عامة — متحف اللوفر، السعديات",
-    "category": "infrastructure",
-    "sector": "infrastructure",
+    "category": "buildings",
+    "sector": "buildings",
     "sectors": [
-      "infrastructure-urban-planning"
+      "commercial-residential-buildings"
     ],
     "location": "Saadiyat Island, Sector SDN1, Plot P12",
     "locationAr": "جزيرة السعديات، القطاع SDN1، قطعة P12",
@@ -5130,7 +5130,21 @@
       "Infrastructure Approvals (IDAS)",
       "Town Planning Approvals (TPD)"
     ],
-    "scopeOfWorkAr": [],
+    "scopeOfWorkAr": [
+      "تصميم البنية التحتية",
+      "التصميم الهندسي للطرق",
+      "تصميم رصف الطرق",
+      "تصميم التسوية ومناسيب الأرض",
+      "اللوحات المرورية وعلامات الطرق",
+      "تصميم تصريف مياه الأمطار",
+      "تصميم إنارة الطرق",
+      "تصميم تنسيق المواقع (اللاندسكيب)",
+      "تنسيق وحماية شبكات المرافق",
+      "مخططات نظم المعلومات الجغرافية (GIS)",
+      "شهادات عدم الممانعة (NOCs)",
+      "اعتمادات البنية التحتية (IDAS)",
+      "اعتمادات التخطيط العمراني (TPD)"
+    ],
     "services": [],
     "sector": "infrastructure",
     "sectors": [
@@ -5197,7 +5211,21 @@
       "Infrastructure Approvals (IDAS)",
       "Town Planning Approvals (TPD)"
     ],
-    "scopeOfWorkAr": [],
+    "scopeOfWorkAr": [
+      "تصميم البنية التحتية",
+      "التصميم الهندسي للطرق",
+      "تصميم رصف الطرق",
+      "تصميم التسوية ومناسيب الأرض",
+      "اللوحات المرورية وعلامات الطرق",
+      "تصميم تصريف مياه الأمطار",
+      "تصميم إنارة الطرق",
+      "تصميم تنسيق المواقع (اللاندسكيب)",
+      "تنسيق وحماية شبكات المرافق",
+      "مخططات نظم المعلومات الجغرافية (GIS)",
+      "شهادات عدم الممانعة (NOCs)",
+      "اعتمادات البنية التحتية (IDAS)",
+      "اعتمادات التخطيط العمراني (TPD)"
+    ],
     "services": [],
     "sector": "infrastructure",
     "sectors": [
@@ -5264,7 +5292,21 @@
       "Infrastructure Approvals (IDAS)",
       "Town Planning Approvals (TPD)"
     ],
-    "scopeOfWorkAr": [],
+    "scopeOfWorkAr": [
+      "تصميم البنية التحتية",
+      "التصميم الهندسي للطرق",
+      "تصميم رصف الطرق",
+      "تصميم التسوية ومناسيب الأرض",
+      "اللوحات المرورية وعلامات الطرق",
+      "تصميم تصريف مياه الأمطار",
+      "تصميم إنارة الطرق",
+      "تصميم تنسيق المواقع (اللاندسكيب)",
+      "تنسيق وحماية شبكات المرافق",
+      "مخططات نظم المعلومات الجغرافية (GIS)",
+      "شهادات عدم الممانعة (NOCs)",
+      "اعتمادات البنية التحتية (IDAS)",
+      "اعتمادات التخطيط العمراني (TPD)"
+    ],
     "services": [],
     "sector": "infrastructure",
     "sectors": [
@@ -5331,7 +5373,21 @@
       "Infrastructure Approvals (IDAS)",
       "Town Planning Approvals (TPD)"
     ],
-    "scopeOfWorkAr": [],
+    "scopeOfWorkAr": [
+      "تصميم البنية التحتية",
+      "التصميم الهندسي للطرق",
+      "تصميم رصف الطرق",
+      "تصميم التسوية ومناسيب الأرض",
+      "اللوحات المرورية وعلامات الطرق",
+      "تصميم تصريف مياه الأمطار",
+      "تصميم إنارة الطرق",
+      "تصميم تنسيق المواقع (اللاندسكيب)",
+      "تنسيق وحماية شبكات المرافق",
+      "مخططات نظم المعلومات الجغرافية (GIS)",
+      "شهادات عدم الممانعة (NOCs)",
+      "اعتمادات البنية التحتية (IDAS)",
+      "اعتمادات التخطيط العمراني (TPD)"
+    ],
     "services": [],
     "sector": "infrastructure",
     "sectors": [

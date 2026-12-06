@@ -33,6 +33,7 @@ import './premium-chrome.css';
 import './premium-footer.css';
 import './premium-sectors.css';
 import './premium-project-detail.css';
+import './project-scope-tags.css';
 import './premium-projects.css';
 import './premium-services.css';
 import './premium-service-detail.css';

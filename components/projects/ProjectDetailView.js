@@ -543,6 +543,7 @@ export default function ProjectDetailView({
               ))}
               {services.length > 0 && (
                 <motion.div
+                  className="pd-meta-scope"
                   initial={reduced ? false : {opacity: 0, y: 10}}
                   animate={{opacity: 1, y: 0}}
                   transition={{duration: 0.45, delay: 0.56, ease: EASE}}
@@ -551,9 +552,12 @@ export default function ProjectDetailView({
                   <div>
                     <dt>{ar ? 'نطاق العمل' : 'Scope of work'}</dt>
                     <dd>
-                      <ul>
+                      <ul className="pd-scope-tags">
                         {services.map((service) => (
-                          <li key={service}>{service}</li>
+                          <li key={service} className="pd-scope-tag">
+                            <span className="pd-scope-tag-dot" aria-hidden="true" />
+                            {service}
+                          </li>
                         ))}
                       </ul>
                     </dd>

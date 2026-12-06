@@ -1,0 +1,74 @@
+/* Scope-of-work chips on public project detail (hero meta only) */
+
+.pd-meta ul.pd-scope-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pd-meta .pd-scope-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0;
+  padding-block: 5px;
+  padding-inline: 10px 11px;
+  border: 1px solid color-mix(in srgb, var(--pd-navy, #070463) 28%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pd-navy, #070463) 7%, #fff);
+  color: var(--pd-navy, #070463);
+  font-family: Inter, var(--asas-font, "Segoe UI"), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pd-scope-tag-dot {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pd-orange, #a02315);
+}
+
+.pd-meta .pd-scope-tag:hover {
+  border-color: var(--pd-orange, #a02315);
+  background: color-mix(in srgb, var(--pd-navy, #070463) 10%, #fff);
+}
+
+html[dir='rtl'] .pd-meta .pd-scope-tag {
+  font-family: var(--asas-font-ar, Alexandria, "Noto Sans Arabic"), "Segoe UI", Tahoma, sans-serif;
+}
+
+/* Keep long wrapping tag rows visible inside the clipped hero copy column */
+.pd-hero-copy:has(.pd-meta-scope) {
+  overflow: visible;
+  max-height: none;
+}
+
+.pd-meta-scope {
+  align-items: start;
+}
+
+html[data-theme='dark'] .pd-meta .pd-scope-tag {
+  border-color: color-mix(in srgb, #c9d2e8 35%, transparent);
+  background: color-mix(in srgb, #c9d2e8 12%, transparent);
+  color: #e8ecf6;
+}
+
+html[data-theme='dark'] .pd-meta .pd-scope-tag:hover {
+  border-color: var(--pd-orange, #a02315);
+  background: color-mix(in srgb, #c9d2e8 18%, transparent);
+}
+
+html[data-theme='dark'] .pd-scope-tag-dot {
+  background: var(--pd-orange, #a02315);
+}
